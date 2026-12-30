@@ -23,12 +23,13 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 
 ---
 
-## Diseño & Atmósfera Colombiana
+## Diseño & Atmósfera 100 % Colombiana
 
-- **Estética *Eje Cafetero & Guatapé Zócalo*:** Papel artesanal de café (`#FFFDF7`), fondo tejido tipo *Mochila Wayuu*, esquinas ilustradas con orquídeas *Cattleya Trianae* y cerezas de café, y barra de respuesta inspirada en la **filigrana de Mompox** y la **esmeralda de Muzo**.
-- **Acuarelas con desvanecido orgánico (sin bordes duros):** Ilustraciones personalizadas del **Valle de Cocora & Finca Cafetera**, **Pueblo Patrimonio & Chiva Andina** y **Cartagena & Costa de Tayrona** con brisa tropical sutil (`60fps`, respetando `prefers-reduced-motion`).
-- **Reloj Medallón de *El Dorado* + Marimba de Chonta:** Temporizador de 25 segundos (o *Modo relajado*) colgado de un cordón tejido de *Sombrero Vueltiao*, con acordes sintetizados de **Marimba de Chonta del Pacífico** en Web Audio API.
-- **Mapa Ilustrado Interactivo:** Recorre 350 km desde **Popayán → Salento → Medellín → Villa de Leyva → Barichara → Santa Marta → Parque Tayrona**.
+- **Identidad *Pueblo Patrimonio, Guatapé Zócalo & Mochila Wayuu*:** Lienzo de piedra arenisca de Barichara y *Costal de Café* (`#F1E6D2`), cenefa tejida de **Sombrero Vueltiao (*caña flecha*)** en el encabezado, cintas geométricas tejidas de **Mochila Wayuu**, sellos precolombinos en las esquinas inferiores y tipografía latina **`Yeseva One` + `Outfit` + `Space Mono`**.
+- **Barra Superior *Ruta de la Chiva*:** Encabezado en índigo colonial de Cartagena (`#12355B`) con el clásico **Poste de Kilometraje vial colombiano** (`KM 50 / 350`), barra empedrada de avance y **7 baldosas cuadradas tipo *Zócalo*** con los pueblos de la ruta (`Popayán`, `Salento`, `Medellín`, `Villa de Leyva`, `Barichara`, `Santa Marta`, `Parque Tayrona`).
+- **Entrada *Placa de Finca Cafetera* + Reloj *Sombrero Vueltiao*:** Caja de respuesta biselada en terracota de Barichara y oro de El Dorado con emblema cafetero, botón **Esmeralda de Muzo** (`Probar →`), y un reloj circular tejido de *Sombrero Vueltiao* integrado que reproduce acordes sintetizados de **Marimba de Chonta del Pacífico** en Web Audio API.
+- **6 Medallones Ilustrados de Fauna Colombiana + Acuarelas con Brisa Tropical:** Medallones pintados a mano con anillos geométricos Wayuu (*Copetón, Iguana Verde, Guacamaya, Oso de Anteojos, Jaguar, Cóndor de los Andes*) y acuarelas de 4 lados desvanecidos del **Valle de Cocora**, **Pueblo Patrimonio & Chiva Andina** y **Cartagena & Costa de Tayrona** (`60fps`, respetando `prefers-reduced-motion`).
+- **Mapa Ilustrado Interactivo:** Recorre 350 km reales desde **Popayán → Salento → Medellín → Villa de Leyva → Barichara → Santa Marta → Parque Tayrona**.
 
 ---
 
