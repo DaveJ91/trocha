@@ -769,7 +769,7 @@
     .vignette-img {
       width: 100%;
       height: auto;
-      max-height: 220px;
+      max-height: 260px;
       object-fit: contain;
       object-position: bottom;
       display: block;
@@ -1541,8 +1541,12 @@
 
     const SCENES = {
       cocora: { src: "art/scene-cocora-coffee.webp", captionEs: "Eje Cafetero & Valle de Cocora", captionEn: "Coffee Axis & Cocora Valley" },
-      caribe: { src: "art/scene-cartagena-tayrona.webp", captionEs: "Cartagena & Costa de Tayrona", captionEn: "Cartagena & Tayrona Coast" },
+      fonda: { src: "art/scene-fonda-paisa.webp", captionEs: "Fonda Cafetera & Mesa Colombiana", captionEn: "Coffee Fonda & Traditional Table" },
+      cumbia: { src: "art/scene-cumbia-vallenato.webp", captionEs: "Noche de Cumbia & Vallenato", captionEn: "Cumbia & Vallenato Night" },
+      mercado: { src: "art/scene-plaza-mercado.webp", captionEs: "Plaza de Mercado & Palenquera", captionEn: "Tropical Market & Palenquera" },
       pueblo: { src: "art/scene-chiva-pueblo.webp", captionEs: "Pueblo Patrimonio & Chiva Andina", captionEn: "Heritage Village & Chiva Bus" },
+      cano: { src: "art/scene-cano-cristales.webp", captionEs: "Caño Cristales & Páramo Andino", captionEn: "Caño Cristales & Andean Páramo" },
+      caribe: { src: "art/scene-cartagena-tayrona.webp", captionEs: "Cartagena & Costa de Tayrona", captionEn: "Cartagena & Tayrona Coast" },
     };
 
     const QUESTIONS = [
@@ -1563,7 +1567,7 @@
         ],
       },
       {
-        id: "co-2", scene: "pueblo",
+        id: "co-2", scene: "fonda",
         catEs: "Gastronomía & Antojos", catEn: "Food & Street Snacks",
         promptEs: "Nombra un plato típico o antojo colombiano",
         promptEn: "Name a classic Colombian dish or street snack",
@@ -1579,7 +1583,7 @@
         ],
       },
       {
-        id: "co-3", scene: "caribe",
+        id: "co-3", scene: "cumbia",
         catEs: "Música, Ritmos & Artistas", catEn: "Music, Rhythms & Icons",
         promptEs: "Nombra un ritmo tradicional o gran artista de Colombia",
         promptEn: "Name a Colombian musical rhythm or iconic artist",
@@ -1595,7 +1599,7 @@
         ],
       },
       {
-        id: "co-4", scene: "cocora",
+        id: "co-4", scene: "mercado",
         catEs: "Frutas Tropicales", catEn: "Tropical Market Fruits",
         promptEs: "Nombra una fruta típica de los mercados de Colombia",
         promptEn: "Name a tropical fruit found in Colombian markets",
@@ -1627,7 +1631,7 @@
         ],
       },
       {
-        id: "co-6", scene: "caribe",
+        id: "co-6", scene: "cano",
         catEs: "Naturaleza, Parques & Ríos", catEn: "Nature, Parks & Rivers",
         promptEs: "Nombra un parque nacional, río o maravilla natural de Colombia",
         promptEn: "Name a Colombian national park, river, or natural wonder",
@@ -1643,7 +1647,7 @@
         ],
       },
       {
-        id: "co-7", scene: "cocora",
+        id: "co-7", scene: "caribe",
         catEs: "Dichos & Vida Cotidiana", catEn: "Colombian Slang & Everyday Life",
         promptEs: "Nombra una palabra coloquial o expresión muy colombiana",
         promptEn: "Name a classic Colombian slang word or everyday expression",
