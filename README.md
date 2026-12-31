@@ -42,18 +42,20 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 
 ---
 
-## Fauna & Niveles de Rareza (máx. 350 km)
+## Álbum de Fauna & 18 Medallones Coleccionables (máx. 350 km)
 
-| Nivel | Fauna Colombiana | Distancia | Significado |
-|---:|---|---:|---|
-| 0 | 🌫️ **Perdido en la neblina** | `0 km` | Tiempo agotado / saltada |
-| 1 | 🐦 **Copetón** | `+5 km` | Muy común · Parques de Bogotá |
-| 2 | 🦎 **Iguana Verde** | `+12 km` | Popular · Plazas de Cartagena |
-| 3 | 🦜 **Guacamaya** | `+20 km` | Medio · Llanos & Amazonía |
-| 4 | 🐻 **Oso de Anteojos** | `+28 km` | Raro · Páramo de Chingaza |
-| 5 | 🐆 **Jaguar** | `+38 km` | Muy raro · Selva profunda |
-| 6 | 🦅 **Cóndor de los Andes** | `+50 km` | Rareza · Rey de la Cordillera |
-| Bonus | 🐸✨ **Leyenda El Dorado** | Trofeo | `260+ km` o `3× Cóndor` en un recorrido |
+Cada nivel de rareza tiene **3 especies colombianas distintas** (18 medallones pintados a mano + *Perdido en la Neblina* + trofeo *Leyenda El Dorado*) para que cada etapa otorgue un medallón diferente que se guarda en tu **Álbum de Fauna**:
+
+| Nivel | Especies Coleccionables (3 por nivel) | Distancia |
+|---:|---|---:|
+| 0 | ☁️ **Perdido en la neblina** | `0 km` |
+| 1 | 🐦 **Copetón** · 🦋 **Mariposa Amarilla** · 🐿️ **Ardilla Andina** | `+5 km` |
+| 2 | 🦎 **Iguana Verde** · 🦫 **Chigüiro** · 🦩 **Flamenco Guajiro** | `+12 km` |
+| 3 | 🦜 **Guacamaya** · 🐦 **Tucán del Caribe** · 🦥 **Oso Perezoso** | `+20 km` |
+| 4 | 🐻 **Oso de Anteojos** · 🐒 **Tití Cabeciblanco** · ✨ **Colibrí Esmeralda** | `+28 km` |
+| 5 | 🐆 **Jaguar** · 🐬 **Delfín Rosado** · 🐋 **Ballena Jorobada** | `+38 km` |
+| 6 | 🦅 **Cóndor de los Andes** · 🐸 **Rana Dorada** · 🦅 **Águila Arpía** | `+50 km` |
+| Bonus | 🏆 **Leyenda El Dorado** *(Rana Muisca de Oro)* | `260+ km` o `3× Nivel 6` |
 
 ---
 

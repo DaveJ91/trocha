@@ -418,6 +418,7 @@
       gap: 12px;
     }
     .wildlife-card {
+      position: relative;
       border: 1.5px solid #d9c096;
       border-bottom: 3px solid var(--tile-accent, #c83e2b);
       border-radius: 12px;
@@ -429,6 +430,37 @@
       cursor: pointer;
       transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease;
     }
+    .wildlife-card .found-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--co-emerald);
+      color: #fffbf2;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .album-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #fff6d9;
+      border: 1.5px solid rgba(232, 168, 23, 0.7);
+      color: #7a4b06;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.18s var(--ease-spring);
+    }
+    .album-toggle-btn:hover { background: #ffeaa8; transform: translate3d(0, -1px, 0); }
     .wildlife-card:hover { transform: translate3d(0, -4px, 0); box-shadow: 0 8px 18px rgba(74, 42, 25, 0.12); }
     .wildlife-img { width: 58px; height: 58px; object-fit: contain; display: block; filter: drop-shadow(0 2px 4px rgba(22, 50, 79, 0.16)); }
     .wildlife-name { font-family: var(--font-display); font-size: 12.5px; text-align: center; line-height: 1.15; }
@@ -1495,8 +1527,10 @@
 
         <div class="wildlife-strip">
           <div class="strip-head">
-            <span id="ladderTitle">Fauna colombiana por etapa (más rara = más kilómetros)</span>
-            <span style="color:var(--co-terracotta)" id="ladderTap">¡Toca un medallón para escuchar la marimba!</span>
+            <span id="ladderTitle">Fauna colombiana por etapa (18 medallones coleccionables)</span>
+            <button type="button" class="album-toggle-btn" id="btnToggleAlbum">
+              📖 <span id="albumToggleLabel">Ver los 18 medallones (0/18)</span>
+            </button>
           </div>
           <div class="wildlife-grid" id="wildlifeGrid"></div>
         </div>
@@ -1971,6 +2005,66 @@
       5: { emoji: "🐆", badge: "art/badges/jaguar.webp", km: 38, nameEs: "Jaguar", nameEn: "Jaguar", subEs: "Muy raro · Selva profunda", subEn: "Very rare · Deep rainforest", bg: "#e7eff7", ink: "#12355b", accent: "#12355b" },
       6: { emoji: "🦅", badge: "art/badges/condor.webp", km: 50, nameEs: "Cóndor de los Andes", nameEn: "Andean Condor", subEs: "Rareza · Rey de la Cordillera", subEn: "Ultra-rare · King of the Andes", bg: "#fff6d9", ink: "#7a4b06", accent: "#e8a817" },
     };
+
+    // 18 Collectible Hand-Painted Colombian Wildlife Medallions (3 distinct species per tier!)
+    const TIER_SPECIES = {
+      0: [
+        { id: "neblina", tier: 0, emoji: "☁️", badge: "art/badges/neblina.webp", nameEs: "Perdido en la neblina", nameEn: "Lost in the Mist", subEs: "Sin acierto", subEn: "No match" },
+      ],
+      1: [
+        { id: "copeton", tier: 1, emoji: "🐦", badge: "art/badges/copeton.webp", nameEs: "Copetón", nameEn: "Andean Sparrow", subEs: "Muy común · Parques de Bogotá", subEn: "Very common · Bogotá parks" },
+        { id: "mariposa", tier: 1, emoji: "🦋", badge: "art/badges/mariposa.webp", nameEs: "Mariposa Amarilla", nameEn: "Yellow Macondo Butterfly", subEs: "Muy común · Jardines de Macondo", subEn: "Very common · Macondo gardens" },
+        { id: "ardilla", tier: 1, emoji: "🐿️", badge: "art/badges/ardilla.webp", nameEs: "Ardilla Andina", nameEn: "Andean Squirrel", subEs: "Muy común · Cafetales", subEn: "Very common · Coffee farms" },
+      ],
+      2: [
+        { id: "iguana", tier: 2, emoji: "🦎", badge: "art/badges/iguana.webp", nameEs: "Iguana Verde", nameEn: "Caribbean Iguana", subEs: "Popular · Plazas de Cartagena", subEn: "Popular · Cartagena plazas" },
+        { id: "chiguiro", tier: 2, emoji: "🦫", badge: "art/badges/chiguiro.webp", nameEs: "Chigüiro", nameEn: "Llanos Capybara", subEs: "Popular · Ríos del Llano", subEn: "Popular · Eastern Llanos" },
+        { id: "flamenco", tier: 2, emoji: "🦩", badge: "art/badges/flamenco.webp", nameEs: "Flamenco Guajiro", nameEn: "Guajira Flamingo", subEs: "Popular · Lagunas de La Guajira", subEn: "Popular · La Guajira lagoons" },
+      ],
+      3: [
+        { id: "guacamaya", tier: 3, emoji: "🦜", badge: "art/badges/guacamaya.webp", nameEs: "Guacamaya", nameEn: "Scarlet Macaw", subEs: "Medio · Selvas & Llanos", subEn: "Medium · Jungles & Llanos" },
+        { id: "tucan", tier: 3, emoji: "🐦", badge: "art/badges/tucan.webp", nameEs: "Tucán del Caribe", nameEn: "Caribbean Toucan", subEs: "Medio · Sierra Nevada", subEn: "Medium · Sierra Nevada" },
+        { id: "perezoso", tier: 3, emoji: "🦥", badge: "art/badges/perezoso.webp", nameEs: "Oso Perezoso", nameEn: "Three-Toed Sloth", subEs: "Medio · Bosques de Niebla", subEn: "Medium · Cloud Forests" },
+      ],
+      4: [
+        { id: "oso", tier: 4, emoji: "🐻", badge: "art/badges/oso.webp", nameEs: "Oso de Anteojos", nameEn: "Spectacled Bear", subEs: "Raro · Páramo de Chingaza", subEn: "Rare · Chingaza Páramo" },
+        { id: "titi", tier: 4, emoji: "🐒", badge: "art/badges/titi.webp", nameEs: "Tití Cabeciblanco", nameEn: "Cotton-Top Tamarin", subEs: "Raro · Bosques del Caribe", subEn: "Rare · Caribbean forests" },
+        { id: "colibri", tier: 4, emoji: "✨", badge: "art/badges/colibri.webp", nameEs: "Colibrí Esmeralda", nameEn: "Emerald Hummingbird", subEs: "Raro · Niebla Andina", subEn: "Rare · Andean cloud mist" },
+      ],
+      5: [
+        { id: "jaguar", tier: 5, emoji: "🐆", badge: "art/badges/jaguar.webp", nameEs: "Jaguar", nameEn: "Jaguar", subEs: "Muy raro · Selva profunda", subEn: "Very rare · Deep rainforest" },
+        { id: "delfin", tier: 5, emoji: "🐬", badge: "art/badges/delfin.webp", nameEs: "Delfín Rosado", nameEn: "Amazon Pink Dolphin", subEs: "Muy raro · Río Amazonas", subEn: "Very rare · Amazon River" },
+        { id: "ballena", tier: 5, emoji: "🐋", badge: "art/badges/ballena.webp", nameEs: "Ballena Jorobada", nameEn: "Pacific Humpback Whale", subEs: "Muy raro · Costa Pacífica", subEn: "Very rare · Pacific Coast" },
+      ],
+      6: [
+        { id: "condor", tier: 6, emoji: "🦅", badge: "art/badges/condor.webp", nameEs: "Cóndor de los Andes", nameEn: "Andean Condor", subEs: "Rareza · Rey de la Cordillera", subEn: "Ultra-rare · King of the Andes" },
+        { id: "rana", tier: 6, emoji: "🐸", badge: "art/badges/rana.webp", nameEs: "Rana Dorada", nameEn: "Chocó Golden Frog", subEs: "Rareza · Tesoro del Chocó", subEn: "Ultra-rare · Chocó Treasure" },
+        { id: "arpia", tier: 6, emoji: "🦅", badge: "art/badges/arpia.webp", nameEs: "Águila Arpía", nameEn: "Harpy Eagle", subEs: "Rareza · Guardiana Amazónica", subEn: "Ultra-rare · Amazon Guardian" },
+      ],
+    };
+
+    const ALL_COLLECTIBLE_SPECIES = [1, 2, 3, 4, 5, 6].flatMap((t) => TIER_SPECIES[t]);
+    const SPECIES_BY_ID = Object.fromEntries(
+      Object.values(TIER_SPECIES).flat().map((s) => [s.id, s])
+    );
+
+    function pickSpeciesForStage(tier, stIdx, dayNum, existingResults) {
+      const pool = TIER_SPECIES[tier] || TIER_SPECIES[0];
+      if (pool.length <= 1) return pool[0];
+      const used = new Set((existingResults || []).map((r) => r.speciesId).filter(Boolean));
+      const start = (stIdx + dayNum) % pool.length;
+      for (let off = 0; off < pool.length; off++) {
+        const cand = pool[(start + off) % pool.length];
+        if (!used.has(cand.id)) return cand;
+      }
+      return pool[start];
+    }
+
+    function getSpeciesForResult(res, stIdx = 0) {
+      if (res && res.speciesId && SPECIES_BY_ID[res.speciesId]) return SPECIES_BY_ID[res.speciesId];
+      const pool = TIER_SPECIES[res ? res.tier : 0] || TIER_SPECIES[0];
+      return pool[stIdx % pool.length];
+    }
 
     // 3 Geographically Accurate True-North Heinrich Berann Colombian Routes (350 km each!)
     const ROUTES = [
@@ -4272,25 +4366,52 @@
         : `🏆 Reto de <strong>${ACTIVE_CHALLENGE.name}</strong>: ¿Puedes superar sus <strong>${ACTIVE_CHALLENGE.km} km</strong> en Trocha #${ACTIVE_CHALLENGE.day}?`;
     }
 
+    let albumExpanded = false;
+
+    function getDiscoveredSpecies() {
+      const st = loadPlayerState();
+      return new Set(st.discovered || []);
+    }
+    function markSpeciesDiscovered(speciesId) {
+      if (!speciesId || speciesId === "neblina") return;
+      const cur = getDiscoveredSpecies();
+      cur.add(speciesId);
+      savePlayerState({ discovered: Array.from(cur) });
+    }
+
     function renderWildlifeGrid() {
       const grid = $("wildlifeGrid");
       grid.innerHTML = "";
-      [1, 2, 3, 4, 5, 6].forEach((tier) => {
-        const m = TIERS[tier];
+      const discovered = getDiscoveredSpecies();
+      const count = discovered.size;
+      if ($("albumToggleLabel")) {
+        $("albumToggleLabel").textContent = albumExpanded
+          ? (locale === "en" ? `Show 6 tiers (${count}/18 found)` : `Ver 6 niveles (${count}/18 descubiertos)`)
+          : (locale === "en" ? `View all 18 badges (${count}/18)` : `Ver los 18 medallones (${count}/18)`);
+      }
+
+      const items = albumExpanded
+        ? ALL_COLLECTIBLE_SPECIES
+        : [1, 2, 3, 4, 5, 6].map((tier) => TIER_SPECIES[tier][(getActiveDailyNum() + tier) % TIER_SPECIES[tier].length]);
+
+      items.forEach((sp) => {
+        const m = TIERS[sp.tier];
+        const isFound = discovered.has(sp.id);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "wildlife-card";
         btn.style.background = m.bg;
         btn.style.setProperty("--tile-accent", m.accent);
         btn.innerHTML = `
-          <img src="${m.badge}" alt="${locale === "en" ? m.nameEn : m.nameEs}" class="wildlife-img" />
-          <span class="wildlife-name" style="color:${m.ink}">${locale === "en" ? m.nameEn : m.nameEs}</span>
+          ${isFound ? `<span class="found-dot" title="Descubierto">✓</span>` : ""}
+          <img src="${sp.badge}" alt="${locale === "en" ? sp.nameEn : sp.nameEs}" class="wildlife-img" />
+          <span class="wildlife-name" style="color:${m.ink}">${locale === "en" ? sp.nameEn : sp.nameEs}</span>
           <span class="wildlife-km">+${m.km} km</span>
         `;
         btn.onclick = () => {
-          playMarimbaChord(tier);
-          burstParticles(Math.min(tier, 3), btn);
-          showToast(`${m.emoji} ${locale === "en" ? m.nameEn : m.nameEs} · +${m.km} km`);
+          playMarimbaChord(sp.tier);
+          burstParticles(Math.min(sp.tier, 3), btn);
+          showToast(`${sp.emoji} ${locale === "en" ? sp.nameEn : sp.nameEs} · +${m.km} km`);
         };
         grid.appendChild(btn);
       });
@@ -4410,11 +4531,11 @@
       grid.innerHTML = QUESTIONS.map((_, idx) => {
         const res = results[idx];
         const isCurrent = idx === stageIdx && !res;
-        const m = res ? TIERS[res.tier] : null;
+        const sp = res ? getSpeciesForResult(res, idx) : null;
         const stampCls = idx === animateNewIdx ? " anim-stamp" : "";
         const cls = (res ? "zocalo-tile done" : isCurrent ? "zocalo-tile active" : "zocalo-tile") + stampCls;
         const inner = res
-          ? `<img src="${m.badge}" alt="${m.nameEs}" />`
+          ? `<img src="${sp.badge}" alt="${sp.nameEs}" title="${sp.nameEs}" />`
           : `<span>${idx + 1}</span>`;
         const lblCls = res ? "pueblo-caption done" : isCurrent ? "pueblo-caption active" : "pueblo-caption";
         const lblTxt = res ? `+${res.km} km` : CHECKPOINTS[idx].name;
@@ -4540,7 +4661,9 @@
         }
       }
 
-      results.push({ qId: q.id, label: matched ? matched.l : null, tier, km, timedOut, skipped, bonus });
+      const sp = pickSpeciesForStage(tier, stageIdx, getActiveDailyNum(), results);
+      results.push({ qId: q.id, label: matched ? matched.l : null, tier, speciesId: sp.id, km, timedOut, skipped, bonus });
+      markSpeciesDiscovered(sp.id);
       totalKm += km;
       playMarimbaChord(tier);
 
@@ -4557,8 +4680,8 @@
       badgeBox.classList.add("anim-medallion");
       if (tier >= 4) badgeBox.classList.add("rare-shine");
 
-      $("revealImg").src = m.badge;
-      $("revealImg").alt = locale === "en" ? m.nameEn : m.nameEs;
+      $("revealImg").src = sp.badge;
+      $("revealImg").alt = locale === "en" ? sp.nameEn : sp.nameEs;
       $("revealImg").classList.remove("hidden");
       $("revealFogEmoji").classList.add("hidden");
 
@@ -4566,7 +4689,7 @@
       tPill.style.background = m.bg;
       tPill.style.color = m.ink;
       tPill.style.borderColor = m.accent;
-      tPill.textContent = `${locale === "en" ? m.nameEn : m.nameEs} · ${locale === "en" ? m.subEn : m.subEs}`;
+      tPill.textContent = `${locale === "en" ? sp.nameEn : sp.nameEs} · ${locale === "en" ? sp.subEn : sp.subEs}`;
 
       $("revealAnswerText").textContent = matched
         ? matched.l
@@ -4591,7 +4714,7 @@
     function buildSharePayload() {
       const activeDay = getActiveDailyNum();
       const r = getActiveRoute();
-      const emojis = results.map((res) => TIERS[res.tier].emoji).join(" ");
+      const emojis = results.map((res, idx) => getSpeciesForResult(res, idx).emoji).join(" ");
       const rareCount = results.filter((res) => res.tier >= 5).length;
       let reached = CHECKPOINTS[0];
       for (const cp of CHECKPOINTS) if (totalKm >= cp.km) reached = cp;
@@ -4696,13 +4819,13 @@
       const eagles = results.filter((r) => r.tier === 6).length;
       $("eldoradoTrophy").classList.toggle("hidden", !(totalKm >= 260 || eagles >= 3));
 
-      $("summaryGrid").innerHTML = results.map((r, i) => {
-        const m = TIERS[r.tier];
+      $("summaryGrid").innerHTML = results.map((res, i) => {
+        const sp = getSpeciesForResult(res, i);
         return `
-          <div class="summary-tile">
-            <img src="${m.badge}" alt="${m.nameEs}" />
-            <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--co-yellow);margin-top:4px">+${r.km}</div>
-            <div style="font-size:10px;color:#f7eedb">#${i + 1}</div>
+          <div class="summary-tile" title="${locale === "en" ? sp.nameEn : sp.nameEs}">
+            <img src="${sp.badge}" alt="${locale === "en" ? sp.nameEn : sp.nameEs}" />
+            <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--co-yellow);margin-top:4px">+${res.km}</div>
+            <div style="font-size:9.5px;color:#f7eedb;text-align:center;line-height:1.15;margin-top:2px">${locale === "en" ? sp.nameEn : sp.nameEs}</div>
           </div>`;
       }).join("");
 
@@ -4789,8 +4912,7 @@
         ? (locale === "en" ? "Relaxed mode (no timer)" : "Modo relajado (sin reloj)")
         : (locale === "en" ? "25-second mode active" : "Modo 25 segundos activo");
       $("startLabel").textContent = locale === "en" ? "Start Today's Trocha (7 Stages)" : "Empezar Trocha de Hoy (7 Etapas)";
-      $("ladderTitle").textContent = locale === "en" ? "Colombian wildlife & distance per stage" : "Fauna colombiana por etapa (más rara = más kilómetros)";
-      $("ladderTap").textContent = locale === "en" ? "Tap any medallion to hear the marimba!" : "¡Toca un medallón para escuchar la marimba!";
+      $("ladderTitle").textContent = locale === "en" ? "Colombian wildlife album (18 collectible badges)" : "Fauna colombiana por etapa (18 medallones coleccionables)";
       $("challengeNameLabel").textContent = locale === "en" ? "🏆 Your name to challenge friends:" : "🏆 Tu nombre para retar a tus amigos:";
       $("whatsappLabel").textContent = locale === "en" ? "Challenge on WhatsApp" : "Retar por WhatsApp";
       $("copyShareLabel").textContent = locale === "en" ? "Copy result + link" : "Copiar resultado + link";
@@ -4826,6 +4948,11 @@
       renderStage();
     }
 
+    $("btnToggleAlbum").onclick = () => {
+      albumExpanded = !albumExpanded;
+      renderWildlifeGrid();
+      playMarimbaNote(523.25, 0, 0.05);
+    };
     $("btnModeToggle").onclick = () => {
       relaxed = !relaxed;
       $("btnModeToggle").classList.toggle("relaxed", relaxed);
@@ -5042,7 +5169,7 @@
     });
 
     Object.values(SCENES).forEach((s) => { const im = new Image(); im.src = s.src; });
-    Object.values(TIERS).forEach((t) => { if (t.badge) { const im = new Image(); im.src = t.badge; } });
+    Object.values(TIER_SPECIES).flat().forEach((sp) => { const im = new Image(); im.src = sp.badge; });
     ROUTES.forEach((r) => { const im = new Image(); im.src = r.mapImg; });
     ["art/chiva-mini.webp", "art/cafe-finca-icon.webp", "art/trophy-eldorado.webp"].forEach((src) => {
       const im = new Image(); im.src = src;
