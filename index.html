@@ -955,63 +955,153 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, -4px); }
 
-    /* Subtle 60fps GPU-Composited Tropical Breeze & Transition Keyframes */
-    @keyframes flowerBreeze {
-      0%, 100% { transform: rotate(-1.35deg) skewX(-0.85deg) translate3d(0, 0, 0); }
-      30% { transform: rotate(1.15deg) skewX(0.75deg) translate3d(1.5px, -0.5px, 0); }
-      60% { transform: rotate(-0.55deg) skewX(-0.3deg) translate3d(-0.6px, 0, 0); }
-      82% { transform: rotate(0.95deg) skewX(0.6deg) translate3d(1px, -0.4px, 0); }
+    /* Full-Screen Physics Particle Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
     }
-    @keyframes meadowBreeze {
-      0%, 100% { transform: scale(1.004) translate3d(0, 0, 0) skewX(0deg); }
-      33% { transform: scale(1.014, 1.008) translate3d(2px, -1px, 0) skewX(0.42deg); }
-      66% { transform: scale(1.01, 1.005) translate3d(-1.5px, -0.5px, 0) skewX(-0.32deg); }
+
+    /* Friend Challenge Banner (?reto=Nombre-km-dia) */
+    .challenge-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #12355b 0%, #1a4d7c 100%);
+      border: 2px solid var(--co-yellow);
+      color: var(--co-adobe);
+      box-shadow: 0 8px 22px rgba(18, 53, 91, 0.18);
     }
+    .challenge-banner strong { color: var(--co-yellow); }
+    .challenge-verdict {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(245, 200, 56, 0.16);
+      border: 1.5px solid var(--co-yellow);
+      color: var(--co-adobe);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .challenge-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 251, 242, 0.09);
+      border: 1px solid rgba(245, 200, 56, 0.28);
+    }
+    .challenge-name-input {
+      flex: 1;
+      min-width: 150px;
+      background: rgba(255, 251, 242, 0.94);
+      border: 1.5px solid var(--co-yellow);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--co-indigo);
+      outline: none;
+    }
+    .btn-whatsapp {
+      background: linear-gradient(180deg, #25d366 0%, #1aa851 100%);
+      color: #0b2615;
+      border-color: #0f5c2d;
+      box-shadow: 0 3px 0 #0f5c2d, 0 6px 14px rgba(26, 168, 81, 0.28);
+    }
+    .btn-whatsapp:active { box-shadow: 0 1px 0 #0f5c2d; transform: translate3d(0, 2px, 0); }
+
+    /* Weighted Spring Physics & Micro-Interaction Keyframes (ZERO rigid flower pivoting!) */
     @keyframes panoramaBreathe {
-      0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
-      50% { transform: scale(1.055) translate3d(-8px, -4px, 0); }
-    }
-    @keyframes wildlifeBob {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      50% { transform: translate3d(0, -2.5px, 0) rotate(1.1deg); }
+      0%, 100% { transform: scale(1.015) translate3d(0, 0, 0); }
+      50% { transform: scale(1.04) translate3d(-5px, -2px, 0); }
     }
     @keyframes dialPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      50% { transform: scale(1.07); }
     }
     @keyframes stageSwap {
-      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes sceneBloom {
-      0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.988); }
+      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.992); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    @keyframes shake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      18% { transform: translate3d(-6px, 0, 0); }
-      38% { transform: translate3d(5px, 0, 0); }
-      58% { transform: translate3d(-3.5px, 0, 0); }
-      78% { transform: translate3d(2px, 0, 0); }
+    @keyframes sceneBloom {
+      0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes medallionPop {
+      0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+      58% { opacity: 1; transform: scale(1.09) rotate(2.5deg); }
+      80% { transform: scale(0.97) rotate(-1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes tileStamp {
+      0% { transform: scale(0.6); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    @keyframes rareGlint {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      25% { opacity: 0.75; }
+      100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes dampedRecoil {
+      0% { transform: translate3d(0, 0, 0); }
+      14% { transform: translate3d(-8px, 0, 0); }
+      30% { transform: translate3d(6.5px, 0, 0); }
+      46% { transform: translate3d(-4.5px, 0, 0); }
+      62% { transform: translate3d(3px, 0, 0); }
+      78% { transform: translate3d(-1.5px, 0, 0); }
+      90% { transform: translate3d(0.7px, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
     }
     @keyframes condorGlide {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
-      50% { transform: translate3d(42px, -9px, 0) rotate(4deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      50% { transform: translate3d(44px, -7px, 0) rotate(3deg); }
     }
     @keyframes marchTrail {
       from { stroke-dashoffset: 28; }
       to { stroke-dashoffset: 0; }
     }
+    @keyframes mapPing {
+      0% { r: 8; opacity: 0.85; }
+      100% { r: 26; opacity: 0; }
+    }
 
-    .anim-flower { transform-origin: 50% 92%; animation: flowerBreeze 6.4s ease-in-out infinite; will-change: transform; }
-    .anim-meadow { transform-origin: 50% 100%; animation: meadowBreeze 11.5s ease-in-out infinite; will-change: transform; }
-    .anim-pano { animation: panoramaBreathe 24s ease-in-out infinite; will-change: transform; }
-    .anim-wildlife { animation: wildlifeBob 4.8s ease-in-out infinite; will-change: transform; }
-    .anim-swap { animation: stageSwap 0.32s var(--ease-out) both; will-change: transform, opacity; }
-    .anim-bloom { animation: sceneBloom 0.56s var(--ease-out) both; will-change: transform, opacity; }
-    .anim-shake { animation: shake 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform; }
-    .anim-condor { animation: condorGlide 13s ease-in-out infinite; will-change: transform; }
+    .anim-pano { animation: panoramaBreathe 28s ease-in-out infinite; will-change: transform; }
+    .anim-swap { animation: stageSwap 0.36s var(--ease-out) both; will-change: transform, opacity; }
+    .anim-bloom { animation: sceneBloom 0.52s var(--ease-out) both; will-change: transform, opacity; }
+    .anim-medallion { animation: medallionPop 0.52s cubic-bezier(0.22, 1.32, 0.36, 1) both; will-change: transform, opacity; }
+    .anim-stamp { animation: tileStamp 0.42s cubic-bezier(0.22, 1.32, 0.36, 1) both; will-change: transform; }
+    .anim-shake { animation: dampedRecoil 0.46s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform; }
+    .anim-condor { animation: condorGlide 15s ease-in-out infinite; will-change: transform; }
     .march-trail { animation: marchTrail 1.4s linear infinite; }
+    .map-ping { animation: mapPing 0.85s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+
+    .reveal-badge-box { position: relative; overflow: hidden; }
+    .reveal-badge-box.rare-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      animation: rareGlint 1.1s var(--ease-out) 0.15s both;
+      pointer-events: none;
+    }
+
+    .wildlife-card {
+      transition: transform 0.26s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.24s ease;
+    }
+    .wildlife-card:hover { transform: translate3d(0, -5px, 0) scale(1.03); box-shadow: 0 10px 20px rgba(74, 42, 25, 0.14); }
+    .wildlife-card:active { transform: translate3d(0, 1px, 0) scale(0.96); }
 
     .hidden { display: none !important; }
 
@@ -1131,9 +1221,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-flower, .anim-meadow, .anim-pano, .anim-wildlife,
-      .anim-swap, .anim-bloom, .anim-shake, .anim-condor, .march-trail,
-      .vueltiao-dial.urgent {
+      .anim-pano, .anim-swap, .anim-bloom, .anim-medallion,
+      .anim-stamp, .anim-shake, .anim-condor, .march-trail,
+      .vueltiao-dial.urgent, .reveal-badge-box.rare-shine::after {
         animation: none !important;
       }
     }
@@ -1145,6 +1235,9 @@
     <img src="art/colombia-hero-panorama.webp" alt="" />
   </div>
 
+  <!-- Full-Screen Physics Particle Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1155,7 +1248,7 @@
       <button type="button" class="brand-btn" id="btnHome" aria-label="Trocha Inicio">
         <img src="art/trocha-crest.webp" alt="Trocha" class="brand-crest" />
         <div>
-          <div><span class="chiva-tag">🇨🇴 TROCHA #1</span></div>
+          <div><span class="chiva-tag" id="headerDayBadge">🇨🇴 TROCHA #1</span></div>
           <div class="tagline" id="taglineText">Andes, Eje Cafetero &amp; Caribe</div>
         </div>
       </button>
@@ -1177,6 +1270,12 @@
   </header>
 
   <main>
+    <!-- Friend Challenge Banner (shown automatically when opened via ?reto=Nombre-km-dia) -->
+    <div id="challengeBanner" class="challenge-banner hidden anim-swap">
+      <div style="font-size:13.5px;line-height:1.4" id="challengeBannerText"></div>
+      <span class="tag tag-yellow" id="challengeBadge">🏆 Reto Activo</span>
+    </div>
+
     <!-- ================================================================
          PHASE 1: COLOMBIAN LANDING HERO FACHADA
          ================================================================ -->
@@ -1213,7 +1312,7 @@
         </div>
 
         <div class="hero-flowers-wrap" aria-hidden="true">
-          <img src="art/flowers-colombia.webp" alt="" class="anim-flower" />
+          <img src="art/flowers-colombia.webp" alt="" />
         </div>
       </div>
 
@@ -1358,7 +1457,7 @@
       <div id="bodyReveal" class="stage-card-body anim-swap hidden">
         <div class="reveal-top">
           <div class="reveal-badge-box" id="revealBadgeBox">
-            <img id="revealImg" src="art/badges/condor.webp" alt="" class="anim-wildlife" />
+            <img id="revealImg" src="art/badges/condor.webp" alt="" />
             <span id="revealFogEmoji" class="hidden" style="font-size:44px">🌫️</span>
           </div>
           <div style="flex:1;min-width:0">
@@ -1392,16 +1491,16 @@
             id="vignetteImg"
             src="art/scene-cocora-coffee.webp"
             alt="Eje Cafetero & Valle de Cocora"
-            class="vignette-img anim-meadow"
+            class="vignette-img"
           />
           <div class="vignette-mist" aria-hidden="true"></div>
         </div>
         <div class="vignette-caption" id="vignetteCaption">✦ Eje Cafetero &amp; Valle de Cocora</div>
       </div>
 
-      <!-- Swaying Colombian Cattleya Orchid & Heliconia Bouquet -->
+      <!-- Grounded Colombian Cattleya Orchid & Heliconia Bouquet (Zero rigid axis pivoting) -->
       <div class="card-bouquet-wrap" aria-hidden="true">
-        <img src="art/flowers-colombia.webp" alt="" class="anim-flower" />
+        <img src="art/flowers-colombia.webp" alt="" />
       </div>
     </section>
 
@@ -1414,7 +1513,7 @@
       <div class="summary-inner">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px">
           <div>
-            <div style="font-size:12px;font-weight:700;color:#f7eedb">Trocha #1 · De los Andes al Caribe</div>
+            <div style="font-size:12px;font-weight:700;color:#f7eedb" id="summaryDayTitle">Trocha #1 · De los Andes al Caribe</div>
             <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px">
               <span class="mono" style="font-size:44px;font-weight:700;color:var(--co-yellow)" id="summaryKm">0 km</span>
               <span class="mono" style="font-size:14px;color:#f7eedb">/ 350 km</span>
@@ -1430,11 +1529,29 @@
           </div>
         </div>
 
+        <div id="challengeVerdict" class="challenge-verdict hidden"></div>
+
         <div class="summary-grid" id="summaryGrid"></div>
 
+        <div class="challenge-name-row">
+          <label for="playerNameInput" style="font-size:12.5px;font-weight:700;color:#f7eedb" id="challengeNameLabel">
+            🏆 Tu nombre para retar a tus amigos:
+          </label>
+          <input
+            type="text"
+            id="playerNameInput"
+            class="challenge-name-input"
+            maxlength="20"
+            placeholder="Ej. Camila, Dani, Juan..."
+          />
+        </div>
+
         <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn btn-whatsapp" id="btnWhatsappShare">
+            💬 <span id="whatsappLabel">Retar por WhatsApp</span>
+          </button>
           <button type="button" class="btn" id="btnCopyShare" style="background:var(--co-yellow);color:#1a1612;border-color:#1a1612">
-            📋 <span id="copyShareLabel">Copiar resultado</span>
+            📋 <span id="copyShareLabel">Copiar resultado + link</span>
           </button>
           <button type="button" class="btn" id="btnReplay" style="background:rgba(255,251,242,0.14);color:var(--co-adobe);border-color:rgba(255,251,242,0.3)">
             ↺ <span id="replayLabel">Jugar otra vez</span>
@@ -1547,7 +1664,8 @@
           <g id="mapCheckpoints"></g>
 
           <g id="mapWayfinder" transform="translate(85 268)">
-            <circle r="13" fill="#f5c838" fill-opacity="0.4" />
+            <circle id="mapPingRing" r="13" fill="none" stroke="#f5c838" stroke-width="2.5" opacity="0" />
+            <circle r="13" fill="#f5c838" fill-opacity="0.38" />
             <circle r="8.5" fill="#c83e2b" stroke="#fffbf2" stroke-width="2.5" />
             <polygon points="0,-4 3.5,0 0,4 -3.5,0" fill="#f5c838" />
           </g>
@@ -1657,132 +1775,1007 @@
       caribe: { src: "art/scene-cartagena-tayrona.webp", captionEs: "Cartagena & Costa de Tayrona", captionEn: "Cartagena & Tayrona Coast" },
     };
 
+    // Helper to build comprehensive answer objects compactly: [label, tier, aliases?]
+    const A = (l, t, a) => (a ? { l, t, a } : { l, t });
+
     const QUESTIONS = [
+      // =======================================================================
+      // ETAPA 1 — PUEBLOS, BARRIOS, MONUMENTOS & MARAVILLAS DE COLOMBIA (96+)
+      // =======================================================================
       {
         id: "co-1", scene: "cocora",
-        catEs: "Geografía & Regiones", catEn: "Geography & Regions",
-        promptEs: "Nombra un departamento de Colombia",
-        promptEn: "Name one of Colombia's 32 Departments",
-        factEs: "Colombia tiene 32 departamentos y es el único país de Sudamérica con costas en el Pacífico y el Caribe.",
-        factEn: "Colombia has 32 departments and is the only South American nation bordering both the Pacific Ocean and the Caribbean Sea.",
+        catEs: "Pueblos, Barrios & Maravillas", catEn: "Towns, Barrios & Wonders",
+        promptEs: "Nombra un Pueblo Patrimonio, barrio famoso, monumento o maravilla natural de Colombia",
+        promptEn: "Name a Colombian Heritage Town, famous barrio, landmark, or natural wonder",
+        factEs: "Desde la Comuna 13 y Monserrate hasta Chiribiquete y los Cerros de Mavecure, Colombia concentra más de 17 Pueblos Patrimonio y 60 áreas protegidas.",
+        factEn: "From Comuna 13 and Monserrate to Chiribiquete and the Mavecure Hills, Colombia spans 17 Heritage Towns and 60 national natural parks.",
         answers: [
-          { l: "Antioquia", t: 1 }, { l: "Cundinamarca", t: 1 }, { l: "Valle del Cauca", a: ["Valle"], t: 1 }, { l: "Bolívar", t: 1 }, { l: "Atlántico", t: 1 },
-          { l: "Santander", t: 2 }, { l: "Boyacá", t: 2 }, { l: "Magdalena", t: 2 }, { l: "Quindío", t: 2 }, { l: "Risaralda", t: 2 }, { l: "Caldas", t: 2 },
-          { l: "Tolima", t: 3 }, { l: "Huila", t: 3 }, { l: "Nariño", t: 3 }, { l: "Cauca", t: 3 }, { l: "Meta", t: 3 }, { l: "La Guajira", a: ["Guajira"], t: 3 },
-          { l: "Córdoba", t: 4 }, { l: "Cesar", t: 4 }, { l: "Norte de Santander", t: 4 }, { l: "Casanare", t: 4 }, { l: "Sucre", t: 4 },
-          { l: "Chocó", t: 5 }, { l: "Caquetá", t: 5 }, { l: "Putumayo", t: 5 }, { l: "Arauca", t: 5 }, { l: "Amazonas", t: 5 },
-          { l: "Vaupés", t: 6 }, { l: "Guainía", t: 6 }, { l: "Vichada", t: 6 }, { l: "Guaviare", t: 6 }, { l: "San Andrés y Providencia", a: ["San Andres", "San Andrés"], t: 6 },
+          // Tier 1 (Muy común)
+          A("Monserrate", 1, ["Cerro de Monserrate"]),
+          A("Valle de Cocora", 1, ["Cocora", "Valle del Cocora"]),
+          A("Parque Tayrona", 1, ["Tayrona", "Parque Nacional Tayrona"]),
+          A("Piedra del Peñol", 1, ["El Peñol", "Peñol", "Piedra de Guatape", "La Piedra"]),
+          A("Guatapé", 1, ["Guatape"]),
+          A("Comuna 13", 1, ["Escaleras Electricas"]),
+          A("Salento", 1),
+          A("San Andrés", 1, ["San Andres", "Isla de San Andres", "San Andres y Providencia"]),
+          // Tier 2 (Popular)
+          A("Villa de Leyva", 2),
+          A("Caño Cristales", 2, ["Cano Cristales", "Rio de los Cinco Colores"]),
+          A("Catedral de Sal", 2, ["Zipaquira", "Catedral de Sal de Zipaquira", "Mina de Sal"]),
+          A("La Candelaria", 2, ["Candelaria"]),
+          A("El Poblado", 2, ["Poblado", "Parque Lleras"]),
+          A("Castillo de San Felipe", 2, ["Castillo San Felipe", "San Felipe de Barajas"]),
+          A("Torre del Reloj", 2, ["Ciudad Amurallada", "Centro Historico"]),
+          A("Getsemaní", 2, ["Getsemani"]),
+          A("Bocagrande", 2),
+          A("Islas del Rosario", 2),
+          A("Isla Barú", 2, ["Baru", "Playa Blanca"]),
+          A("Desierto de la Tatacoa", 2, ["Tatacoa"]),
+          A("Nevado del Ruiz", 2),
+          A("Sierra Nevada de Santa Marta", 2, ["Sierra Nevada"]),
+          A("Río Amazonas", 2, ["Amazonas", "Leticia"]),
+          A("Río Magdalena", 2, ["Magdalena"]),
+          // Tier 3 (Medio)
+          A("Barichara", 3),
+          A("Chapinero", 3),
+          A("Usaquén", 3, ["Usaquen"]),
+          A("Laureles", 3),
+          A("Pueblito Paisa", 3, ["Cerro Nutibara"]),
+          A("Zona T", 3, ["Zona Rosa", "Parque de la 93", "Parque 93"]),
+          A("Santuario de Las Lajas", 3, ["Las Lajas", "Ipiales"]),
+          A("Ciudad Perdida", 3, ["Teyuna"]),
+          A("Cabo de la Vela", 3),
+          A("Cañón del Chicamocha", 3, ["Chicamocha", "Panachi"]),
+          A("San Gil", 3),
+          A("Palomino", 3),
+          A("Minca", 3),
+          A("Santa Fe de Antioquia", 3, ["Santa Fe"]),
+          A("Jardín", 3, ["Jardin"]),
+          A("Filandia", 3),
+          A("Laguna de Guatavita", 3, ["Guatavita"]),
+          A("Puente de Boyacá", 3, ["Puente de Boyaca"]),
+          A("Parque del Café", 3, ["Parque del Cafe"]),
+          A("Hacienda Nápoles", 3, ["Hacienda Napoles"]),
+          A("Buga", 3, ["Basilica de Buga", "Senor de los Milagros"]),
+          A("Cristo Rey", 3, ["Cerro de Cristo Rey"]),
+          A("San Antonio", 3, ["Barrio San Antonio"]),
+          // Tier 4 (Raro)
+          A("Mompox", 4, ["Santa Cruz de Mompox", "Mompos"]),
+          A("San Agustín", 4, ["San Agustin", "Parque Arqueologico San Agustin"]),
+          A("Providencia", 4, ["Isla de Providencia", "Santa Catalina"]),
+          A("Ráquira", 4, ["Raquira"]),
+          A("Paipa", 4, ["Lago Sochagota"]),
+          A("Chiquinquirá", 4, ["Chiquinquira"]),
+          A("Termales de Santa Rosa", 4, ["Santa Rosa de Cabal"]),
+          A("Salto del Tequendama", 4, ["Tequendama"]),
+          A("Páramo de Chingaza", 4, ["Chingaza"]),
+          A("Sierra Nevada del Cocuy", 4, ["El Cocuy", "Cocuy", "Nevado del Cocuy"]),
+          A("Laguna de Tota", 4, ["Playa Blanca Tota"]),
+          A("Punta Gallinas", 4),
+          A("Capurganá", 4, ["Capurgana"]),
+          A("Nuquí", 4, ["Nuqui"]),
+          A("Bahía Solano", 4, ["Bahia Solano"]),
+          A("Isla Múcura", 4, ["Mucura", "Archipielago de San Bernardo"]),
+          A("Río Cauca", 4),
+          A("Panaca", 4),
+          A("Envigado", 4),
+          A("Sabaneta", 4),
+          A("Cerro de Guadalupe", 4, ["Guadalupe"]),
+          A("Plaza de Bolívar", 4, ["Plaza Bolivar"]),
+          A("Museo del Oro", 4),
+          A("Museo Botero", 4, ["Plaza Botero"]),
+          // Tier 5 (Muy raro)
+          A("Jericó", 5, ["Jerico"]),
+          A("Monguí", 5, ["Mongui"]),
+          A("Girón", 5, ["Giron"]),
+          A("Socorro", 5, ["El Socorro"]),
+          A("Honda", 5),
+          A("Salamina", 5),
+          A("Aguadas", 5),
+          A("Tierradentro", 5),
+          A("Isla Gorgona", 5, ["Gorgona"]),
+          A("Páramo de Sumapaz", 5, ["Sumapaz"]),
+          A("Páramo de Santurbán", 5, ["Santurban"]),
+          A("Laguna de la Cocha", 5, ["La Cocha"]),
+          A("Mina de Nemocón", 5, ["Nemocon"]),
+          A("Sapzurro", 5),
+          A("Isla Tintipán", 5, ["Tintipan"]),
+          A("Puerto Nariño", 5, ["Puerto Narino"]),
+          A("Nevado del Tolima", 5),
+          A("Nevado de Santa Isabel", 5),
+          A("Río Atrato", 5),
+          A("Río Sinú", 5, ["Sinu"]),
+          A("Ciénaga", 5, ["Cienaga"]),
+          A("Lorica", 5, ["Santa Cruz de Lorica"]),
+          // Tier 6 (Cóndor — Rarezas!)
+          A("Chiribiquete", 6, ["Serrania de Chiribiquete", "Parque Chiribiquete"]),
+          A("Cerros de Mavecure", 6, ["Mavecure", "Cerros de Mavicure", "Mavicure"]),
+          A("Playa de Belén", 6, ["La Playa de Belen", "Los Estoraques", "Estoraques"]),
+          A("Páramo de Ocetá", 6, ["Oceta"]),
+          A("Ambalema", 6),
+          A("Amacayacu", 6, ["Parque Amacayacu"]),
+          A("Cueva de los Guácharos", 6, ["Guacharos"]),
+          A("Serranía de la Macarena", 6, ["La Macarena"]),
+          A("Ciénaga Grande de Santa Marta", 6, ["Cienaga Grande", "Nueva Venecia"]),
+          A("Isla Malpelo", 6, ["Malpelo"]),
+          A("Pueblo Bello", 6, ["Nabusimake"]),
+          A("Desierto de la Candelaria", 6),
+          A("Tierra Bomba", 6),
+          A("Río Guatapurí", 6, ["Guatapuri"]),
+          A("Cañón del Güejar", 6, ["Guejar", "Rio Guejar"]),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 2 — SOPAS, AMASIJOS, BEBIDAS & PLATOS REGIONALES (100+)
+      // =======================================================================
       {
         id: "co-2", scene: "fonda",
-        catEs: "Gastronomía & Antojos", catEn: "Food & Street Snacks",
-        promptEs: "Nombra un plato típico o antojo colombiano",
-        promptEn: "Name a classic Colombian dish or street snack",
-        factEs: "En Colombia existen más de 40 tipos distintos de arepa según la región: de choclo, de huevo, paisa, boyacense y santandereana.",
-        factEn: "Colombia has over 40 regional varieties of arepa — from Cartagena's fried arepa de huevo to sweet corn arepa de choclo.",
+        catEs: "Sopas, Amasijos & Sobremesa", catEn: "Regional Dishes & Bakery",
+        promptEs: "Nombra una sopa, amasijo, bebida típica o plato regional colombiano",
+        promptEn: "Name a Colombian regional soup, bakery treat, traditional drink, or local dish",
+        factEs: "Colombia tiene más de 40 variedades regionales de arepa y cientos de sopas de olla — del ajiaco bogotano al mote de queso costeño y el mute santandereano.",
+        factEn: "Colombia counts over 40 regional varieties of arepa and dozens of cherished stews — from Bogotá's ajiaco to Caribbean mote de queso and Santander's mute.",
         answers: [
-          { l: "Bandeja Paisa", t: 1 }, { l: "Arepa", a: ["Arepas"], t: 1 }, { l: "Ajiaco", a: ["Ajiaco Santafereño"], t: 1 }, { l: "Empanada", a: ["Empanadas"], t: 1 },
-          { l: "Sancocho", t: 2 }, { l: "Patacón", a: ["Patacones"], t: 2 }, { l: "Buñuelo", a: ["Buñuelos"], t: 2 }, { l: "Tamal", a: ["Tamales"], t: 2 },
-          { l: "Pandebono", a: ["Pan de bono"], t: 3 }, { l: "Lechona", t: 3 }, { l: "Almojábana", t: 3 }, { l: "Arepa de Huevo", t: 3 }, { l: "Arepa de Choclo", t: 3 },
-          { l: "Changua", t: 4 }, { l: "Oblea", a: ["Obleas"], t: 4 }, { l: "Fritanga", t: 4 }, { l: "Cazuela de Mariscos", t: 4 }, { l: "Mondongo", t: 4 },
-          { l: "Aborrajado", t: 5 }, { l: "Mote de Queso", t: 5 }, { l: "Cholado", t: 5 }, { l: "Carimañola", t: 5 }, { l: "Caldo de Costilla", t: 5 },
-          { l: "Hormiga Culona", a: ["Hormigas Culonas"], t: 6 }, { l: "Cuchuco", t: 6 }, { l: "Envuelto", a: ["Envueltos"], t: 6 }, { l: "Cuy", t: 6 }, { l: "Posta Negra", t: 6 },
+          // Tier 1
+          A("Bandeja Paisa", 1),
+          A("Ajiaco", 1, ["Ajiaco Santafereño", "Ajiaco Bogotano"]),
+          A("Arepa", 1, ["Arepas"]),
+          A("Empanada", 1, ["Empanadas"]),
+          A("Sancocho", 1, ["Sancocho de Gallina", "Sancocho Trifasico", "Sancocho de Pescado"]),
+          A("Buñuelo", 1, ["Bunuelo", "Bunuelos"]),
+          A("Patacón", 1, ["Patacon", "Patacones", "Patacon Pisao"]),
+          // Tier 2
+          A("Pandebono", 2, ["Pan de Bono", "Pandebonos"]),
+          A("Tamal", 2, ["Tamales", "Tamal Tolimense", "Tamal Santandereano", "Tamal Valluno"]),
+          A("Lechona", 2, ["Lechona Tolimense"]),
+          A("Natilla", 2),
+          A("Almojábana", 2, ["Almojabana", "Almojabanas"]),
+          A("Arepa de Huevo", 2, ["Arepa e Huevo", "Arepa de Huevo Costena"]),
+          A("Arepa de Choclo", 2, ["Arepa de Chocolo", "Arepa de Choclito"]),
+          A("Aguapanela", 2, ["Agua de Panela", "Aguadepanela"]),
+          A("Arroz con Coco", 2),
+          A("Chicharrón", 2, ["Chicharron"]),
+          A("Calentado", 2, ["Calentao"]),
+          A("Oblea", 2, ["Obleas"]),
+          // Tier 3
+          A("Changua", 3),
+          A("Caldo de Costilla", 3),
+          A("Mondongo", 3, ["Sopa de Mondongo"]),
+          A("Fritanga", 3, ["Picada", "Picada Colombiana"]),
+          A("Cazuela de Mariscos", 3),
+          A("Cazuela de Frijoles", 3, ["Frijoles Antioquenos", "Frijolada"]),
+          A("Mojarra Frita", 3, ["Mojarra", "Pargo Rojo"]),
+          A("Pandeyuca", 3, ["Pan de Yuca"]),
+          A("Arepa Boyacense", 3),
+          A("Arepa Santandereana", 3),
+          A("Arepa Paisa", 3, ["Arepa de Tela"]),
+          A("Arepa Rellena", 3, ["Arepa con Queso"]),
+          A("Aborrajado", 3, ["Aborrajados"]),
+          A("Carimañola", 3, ["Carimanola", "Carimanolas"]),
+          A("Lulada", 3),
+          A("Cholado", 3, ["Cholao"]),
+          A("Salpicón", 3, ["Salpicon", "Salpicon de Frutas"]),
+          A("Avena", 3, ["Avena Cubana", "Avena Fria"]),
+          A("Canelazo", 3),
+          A("Mazamorra", 3, ["Mazamorra Paisa", "Claro"]),
+          A("Huevos Pericos", 3, ["Pericos"]),
+          A("Arroz con Pollo", 3),
+          A("Morcilla", 3, ["Rellena"]),
+          A("Chorizo Santarrosano", 3, ["Chorizo"]),
+          A("Longaniza", 3),
+          A("Sobrebarriga", 3, ["Sobrebarriga en Salsa", "Sobrebarriga a la Criolla"]),
+          A("Maduro con Queso", 3, ["Platano Maduro", "Tajadas"]),
+          A("Merengón", 3, ["Merengon"]),
+          A("Arroz con Leche", 3),
+          // Tier 4
+          A("Mote de Queso", 4),
+          A("Mute Santandereano", 4, ["Mute"]),
+          A("Arroz Atollado", 4),
+          A("Posta Negra Cartagenera", 4, ["Posta Negra", "Posta Cartagenera"]),
+          A("Marranitas", 4, ["Marranita", "Puerquitas"]),
+          A("Empanada de Pipián", 4, ["Empanadas de Pipian", "Pipian", "Empanada Valluna"]),
+          A("Pastel de Yuca", 4),
+          A("Envuelto", 4, ["Envueltos", "Envuelto de Mazorca"]),
+          A("Mantecada", 4),
+          A("Champús", 4, ["Champus"]),
+          A("Masato", 4, ["Masato de Arroz"]),
+          A("Chicha", 4),
+          A("Ceviche de Camarón", 4, ["Coctel de Camaron"]),
+          A("Pescado Encocado", 4, ["Encocado", "Encocado de Pescado", "Cazuela de Camaron"]),
+          A("Ternera a la Llanera", 4, ["Mamona", "Carne a la Llanera"]),
+          A("Carne Oreada", 4),
+          A("Brevas con Arequipe", 4, ["Brevas"]),
+          A("Cuajada con Melao", 4, ["Cuajada con Melado"]),
+          A("Postre de Natas", 4),
+          A("Manjar Blanco", 4),
+          A("Raspao", 4, ["Raspado"]),
+          A("Bollo Limpio", 4, ["Bollo de Mazorca", "Bollo de Yuca", "Bollo"]),
+          // Tier 5
+          A("Cuchuco", 5, ["Cuchuco de Trigo", "Cuchuco con Espinazo"]),
+          A("Cuy", 5, ["Cuy Asado"]),
+          A("Cabro", 5, ["Cabro Santandereano"]),
+          A("Pepitoria", 5),
+          A("Hormiga Culona", 5, ["Hormigas Culonas"]),
+          A("Arroz con Lisa", 5),
+          A("Hayaca", 5, ["Hallaca", "Hayacas"]),
+          A("Garulla", 5, ["Garullas"]),
+          A("Solteritas", 5, ["Solterita"]),
+          A("Enyucado", 5),
+          A("Cocadas", 5, ["Cocada"]),
+          A("Cortado de Leche", 5, ["Cortado"]),
+          A("Refajo", 5),
+          A("Sorbete de Borojó", 5, ["Jugo de Borojo", "Borojo"]),
+          A("Patacón con Hogao", 5, ["Hogao", "Hogado"]),
+          A("Migas", 5, ["Migas de Arepa"]),
+          A("Arepuela", 5, ["Arepuelas"]),
+          A("Chicha de Corozo", 5, ["Jugo de Corozo", "Corozo"]),
+          // Tier 6 (Cóndor — Joyas regionales!)
+          A("Caldo de Pajarilla", 6, ["Pajarilla"]),
+          A("Mazamorra Chiquita", 6),
+          A("Viudo de Capaz", 6, ["Viudo de Pescado", "Viudo de Bocachico"]),
+          A("Rondón", 6, ["Rondon", "Run Down"]),
+          A("Boronía", 6, ["Boronia"]),
+          A("Cayeye", 6, ["Mote de Guineo"]),
+          A("Peto", 6, ["Peto Costeno"]),
+          A("Carantanta", 6),
+          A("Sopa de Carantanta", 6),
+          A("Chontaduro con Miel", 6, ["Chontaduro"]),
+          A("Kibbeh", 6, ["Quibbe", "Quibbes"]),
+          A("Puchero Santafereño", 6, ["Puchero"]),
+          A("Cocido Boyacense", 6),
+          A("Sopa de Indios", 6),
+          A("Fricasé", 6, ["Fricase"]),
+          A("Atollado de Piangua", 6, ["Arroz con Piangua", "Piangua"]),
+          A("Casabe", 6, ["Farina", "Fariña"]),
+          A("Mojojoy", 6),
+          A("Capirota", 6, ["Capirotada"]),
+          A("Esponjado de Curuba", 6, ["Curuba"]),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 3 — MÚSICA, FERIAS, CARNAVALES & PARRANDA (100+)
+      // =======================================================================
       {
         id: "co-3", scene: "cumbia",
-        catEs: "Música, Ritmos & Artistas", catEn: "Music, Rhythms & Icons",
-        promptEs: "Nombra un ritmo tradicional o gran artista de Colombia",
-        promptEn: "Name a Colombian musical rhythm or iconic artist",
-        factEs: "La marimba de chonta del Pacífico y el vallenato del Caribe son Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO.",
-        factEn: "Both Pacific marimba music and Caribbean vallenato are recognized by UNESCO as Intangible Cultural Heritage of Humanity.",
+        catEs: "Música, Ferias & Parranda", catEn: "Music, Festivals & Icons",
+        promptEs: "Nombra una feria, carnaval, ritmo tradicional o ícono musical de Colombia",
+        promptEn: "Name a Colombian festival, carnival, traditional rhythm, or musical icon",
+        factEs: "Desde el Carnaval de Barranquilla y el Petronio Álvarez hasta el vallenato, la carranga y la marimba de chonta, Colombia tiene más de 1.000 ritmos folclóricos.",
+        factEn: "From Barranquilla's Carnival and Cali's Petronio Álvarez to vallenato, carranga, and Pacific marimba, Colombia boasts over 1,000 folk rhythms.",
         answers: [
-          { l: "Shakira", t: 1 }, { l: "Cumbia", t: 1 }, { l: "Vallenato", t: 1 }, { l: "Karol G", t: 1 }, { l: "Salsa", t: 1 },
-          { l: "Juanes", t: 2 }, { l: "Carlos Vives", t: 2 }, { l: "J Balvin", t: 2 }, { l: "Maluma", t: 2 }, { l: "Reggaetón", a: ["Reggaeton"], t: 2 },
-          { l: "Joe Arroyo", t: 3 }, { l: "Champeta", t: 3 }, { l: "Joropo", t: 3 }, { l: "Diomedes Díaz", t: 3 }, { l: "Grupo Niche", t: 3 },
-          { l: "Bambuco", t: 4 }, { l: "Porro", t: 4 }, { l: "Bomba Estéreo", t: 4 }, { l: "Aterciopelados", t: 4 }, { l: "Fonseca", t: 4 },
-          { l: "Currulao", t: 5 }, { l: "Carranga", t: 5 }, { l: "Bullerengue", t: 5 }, { l: "ChocQuibTown", t: 5 }, { l: "Silvestre Dangond", t: 5 },
-          { l: "Totó la Momposina", t: 6 }, { l: "Guabina", t: 6 }, { l: "Chirimía", t: 6 }, { l: "Petrona Martínez", t: 6 }, { l: "Lucho Bermúdez", t: 6 },
+          // Tier 1
+          A("Shakira", 1),
+          A("Karol G", 1, ["La Bichota"]),
+          A("Cumbia", 1),
+          A("Vallenato", 1),
+          A("Salsa", 1),
+          A("Carnaval de Barranquilla", 1, ["Barranquilla"]),
+          A("Feria de las Flores", 1, ["Desfile de Silleteros", "Silleteros"]),
+          A("Carlos Vives", 1),
+          A("Juanes", 1),
+          // Tier 2
+          A("J Balvin", 2, ["Balvin"]),
+          A("Maluma", 2),
+          A("Feid", 2, ["Ferxxo"]),
+          A("Feria de Cali", 2),
+          A("Joe Arroyo", 2, ["El Joe"]),
+          A("Diomedes Díaz", 2, ["Diomedes", "El Cacique"]),
+          A("Grupo Niche", 2, ["Niche"]),
+          A("Camilo", 2),
+          A("Sebastián Yatra", 2, ["Yatra"]),
+          A("Morat", 2),
+          A("Silvestre Dangond", 2, ["Silvestre"]),
+          A("Reggaetón", 2, ["Reggaeton"]),
+          // Tier 3
+          A("Carnaval de Negros y Blancos", 3, ["Negros y Blancos", "Carnaval de Pasto"]),
+          A("Festival Vallenato", 3, ["Festival de la Leyenda Vallenata"]),
+          A("Feria de Manizales", 3),
+          A("Rock al Parque", 3),
+          A("Estéreo Picnic", 3, ["Estereo Picnic", "FEP"]),
+          A("Champeta", 3),
+          A("Joropo", 3),
+          A("Bambuco", 3),
+          A("Fonseca", 3),
+          A("Andrés Cepeda", 3, ["Andres Cepeda", "Cepeda"]),
+          A("Manuel Turizo", 3, ["Turizo"]),
+          A("Blessd", 3),
+          A("Ryan Castro", 3),
+          A("Bomba Estéreo", 3, ["Bomba Estereo"]),
+          A("Aterciopelados", 3),
+          A("Darío Gómez", 3, ["Dario Gomez", "El Rey del Despecho"]),
+          A("Pastor López", 3, ["Pastor Lopez"]),
+          A("Rodolfo Aicardi", 3),
+          A("Rafael Orozco", 3),
+          A("Binomio de Oro", 3),
+          A("Jorge Celedón", 3, ["Jorge Celedon"]),
+          A("Guayacán Orquesta", 3, ["Guayacan"]),
+          A("Fruko y sus Tesos", 3, ["Fruko"]),
+          A("Sonora Dinamita", 3),
+          A("Greeicy", 3),
+          A("Kali Uchis", 3),
+          A("Música Popular", 3, ["Despecho"]),
+          // Tier 4
+          A("Festival Petronio Álvarez", 4, ["Petronio Alvarez", "Petronio"]),
+          A("Salsa al Parque", 4),
+          A("Semana Santa de Popayán", 4),
+          A("Festival de Luces", 4, ["Festival de Luces de Villa de Leyva"]),
+          A("Porro", 4),
+          A("Pasillo", 4),
+          A("Carranga", 4),
+          A("Currulao", 4),
+          A("Salsa Choke", 4, ["Salsa Choque"]),
+          A("ChocQuibTown", 4),
+          A("Monsieur Periné", 4, ["Monsieur Perine"]),
+          A("Santiago Cruz", 4),
+          A("Kaleth Morales", 4),
+          A("Martín Elías", 4, ["Martin Elias"]),
+          A("Los Hermanos Zuleta", 4, ["Poncho Zuleta", "Zuleta"]),
+          A("Yeison Jiménez", 4, ["Yeison Jimenez"]),
+          A("Paola Jara", 4),
+          A("Jessi Uribe", 4),
+          A("Arelys Henao", 4),
+          A("Galy Galiano", 4),
+          A("Alci Acosta", 4),
+          A("Lisandro Meza", 4),
+          A("Los 50 de Joselito", 4, ["Los Cincuenta de Joselito"]),
+          A("Mike Bahía", 4, ["Mike Bahia"]),
+          A("Kapo", 4),
+          A("Beéle", 4, ["Beele"]),
+          A("Cabas", 4),
+          A("Bacilos", 4),
+          // Tier 5
+          A("Bullerengue", 5),
+          A("Mapalé", 5, ["Mapale"]),
+          A("Guabina", 5),
+          A("Torbellino", 5),
+          A("Jorge Velosa", 5, ["Los Carrangueros de Raquira"]),
+          A("Alfredo Gutiérrez", 5, ["Alfredo Gutierrez"]),
+          A("Alejo Durán", 5, ["Alejo Duran"]),
+          A("Rafael Escalona", 5, ["Escalona"]),
+          A("Los Corraleros de Majagual", 5, ["Corraleros de Majagual"]),
+          A("Herencia de Timbiquí", 5, ["Herencia de Timbiqui"]),
+          A("Systema Solar", 5),
+          A("Helenita Vargas", 5, ["La Ronca de Oro"]),
+          A("Los Hispanos", 5),
+          A("Gustavo Quintero", 5, ["El Loco Quintero", "Los Graduados"]),
+          A("Guillermo Buitrago", 5),
+          A("Ela Taubert", 5),
+          A("Fiestas del Mar", 5),
+          A("Feria Bonita", 5),
+          A("Festival del Mono Núñez", 5, ["Mono Nunez"]),
+          A("Reinado Nacional de la Belleza", 5, ["Reinado de Cartagena"]),
+          A("Los Diablitos", 5),
+          A("Los Inquietos del Vallenato", 5, ["Los Inquietos"]),
+          A("Jean Carlos Centeno", 5),
+          A("Peter Manjarrés", 5, ["Peter Manjarres"]),
+          // Tier 6 (Cóndor — Leyendas y raíces!)
+          A("Totó la Momposina", 6, ["Toto la Momposina"]),
+          A("Petrona Martínez", 6, ["Petrona Martinez"]),
+          A("Lucho Bermúdez", 6, ["Lucho Bermudez"]),
+          A("Pacho Galán", 6, ["Pacho Galan", "Merecumbe"]),
+          A("Chirimía", 6, ["Chirimia"]),
+          A("Lido Pimienta", 6),
+          A("Octavio Mesa", 6),
+          A("Garzón y Collazos", 6, ["Garzon y Collazos"]),
+          A("Silva y Villalba", 6),
+          A("Noel Petro", 6, ["El Burro Mocho"]),
+          A("Aníbal Velásquez", 6, ["Anibal Velasquez"]),
+          A("Frente Cumbiero", 6),
+          A("Meridian Brothers", 6),
+          A("Banda Pelayera", 6, ["Festival del Porro"]),
+          A("Cantaletas", 6, ["Alabaos", "Chigualo"]),
+          A("Festival de Bandolas", 6, ["Bandola"]),
+          A("Fiestas de San Pacho", 6, ["San Pacho"]),
+          A("Festival de la Tigra", 6),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 4 — TIENDA DE BARRIO, MECATO & RECREO ESCOLAR (100+)
+      // =======================================================================
       {
         id: "co-4", scene: "mercado",
-        catEs: "Frutas Tropicales", catEn: "Tropical Market Fruits",
-        promptEs: "Nombra una fruta típica de los mercados de Colombia",
-        promptEn: "Name a tropical fruit found in Colombian markets",
-        factEs: "Colombia es uno de los mayores paraísos frutícolas del planeta: en una plaza de mercado puedes encontrar más de 50 frutas exóticas todo el año.",
-        factEn: "Thanks to its microclimates from sea level to cloud forest, Colombian markets overflow with over 50 tropical fruits year-round.",
+        catEs: "Tienda de Barrio & Mecato", catEn: "Corner Store & Snacks",
+        promptEs: "Nombra un mecato, dulce de tienda, gaseosa o helado clásico de Colombia",
+        promptEn: "Name a classic Colombian corner-store snack (mecato), candy, soda, or ice cream",
+        factEs: "El Chocorramo, las Chocolatinas Jet (con su álbum de láminas) y el Bon Bon Bum son tesoros sagrados de cualquier lonchera o tienda de barrio en Colombia.",
+        factEn: "Chocorramo, Jet chocolate bars (famous for collectible sticker albums), and Bon Bon Bum lollipops are sacred staples of every Colombian corner store.",
         answers: [
-          { l: "Mango", t: 1 }, { l: "Banano", a: ["Banana", "Plátano", "Platano"], t: 1 }, { l: "Papaya", t: 1 }, { l: "Piña", a: ["Pineapple"], t: 1 },
-          { l: "Maracuyá", a: ["Passion Fruit", "Passionfruit"], t: 2 }, { l: "Guayaba", a: ["Guava"], t: 2 }, { l: "Mora", a: ["Blackberry"], t: 2 }, { l: "Coco", a: ["Coconut"], t: 2 },
-          { l: "Lulo", a: ["Naranjilla"], t: 3 }, { l: "Guanábana", a: ["Soursop"], t: 3 }, { l: "Granadilla", t: 3 }, { l: "Aguacate", a: ["Avocado"], t: 3 },
-          { l: "Uchuva", a: ["Goldenberry", "Cape Gooseberry"], t: 4 }, { l: "Pitahaya", a: ["Dragon Fruit", "Dragonfruit"], t: 4 }, { l: "Tomate de Árbol", a: ["Tamarillo"], t: 4 },
-          { l: "Chontaduro", a: ["Peach Palm"], t: 5 }, { l: "Feijoa", t: 5 }, { l: "Zapote", a: ["Sapote"], t: 5 }, { l: "Curuba", t: 5 },
-          { l: "Borojó", t: 6 }, { l: "Corozo", t: 6 }, { l: "Copoazú", t: 6 }, { l: "Gulupa", t: 6 }, { l: "Mamoncillo", t: 6 }, { l: "Mangostino", a: ["Mangosteen"], t: 6 },
+          // Tier 1
+          A("Chocorramo", 1, ["Chocoramo"]),
+          A("Bon Bon Bum", 1, ["Bom Bom Bum", "Bonbonbum"]),
+          A("Chocolatina Jet", 1, ["Jet", "Chocolate Jet"]),
+          A("Pony Malta", 1, ["Ponymalta"]),
+          A("Colombiana", 1, ["Gaseosa Colombiana"]),
+          A("De Todito", 1, ["Detodito"]),
+          A("Papas Margarita", 1, ["Margarita", "Papas de Limon"]),
+          // Tier 2
+          A("Gansito", 2),
+          A("Nucita", 2),
+          A("Manzana Postobón", 2, ["Manzana Postobon", "Postobon", "Uva Postobon"]),
+          A("Bon Yurt", 2, ["Bonyurt"]),
+          A("Choclitos", 2, ["Choclito"]),
+          A("Galletas Festival", 2, ["Festival"]),
+          A("Arequipe Alpina", 2, ["Arequipe"]),
+          A("Bocadillo Veleño", 2, ["Bocadillo", "Bocadillo de Guayaba"]),
+          A("Chococono", 2),
+          A("Milo", 2),
+          A("Choco Listo", 2, ["Chocolisto"]),
+          A("Boliqueso", 2),
+          A("Super Ricas", 2, ["Todo Rico"]),
+          A("Quipitos", 2, ["Quipito"]),
+          // Tier 3
+          A("Piazza", 3, ["Barquillos Piazza"]),
+          A("Tostacos", 3),
+          A("Platanitos", 3, ["Tajaditas", "Maduritos"]),
+          A("Manimoto", 3),
+          A("Barrilete", 3),
+          A("Sparkies", 3),
+          A("Frunas", 3),
+          A("Trululú", 3, ["Trululu", "Gomitas Trululu"]),
+          A("Súper Coco", 3, ["Supercoco", "Super Coco"]),
+          A("Coffee Delight", 3),
+          A("Kola Román", 3, ["Kola Roman"]),
+          A("Avena Alpina", 3),
+          A("Alpinito", 3),
+          A("Yogo Yogo", 3, ["Yogoyogo"]),
+          A("Ponqué Ramo", 3, ["Gala", "Ponque Gala", "Ramo"]),
+          A("Chocoso", 3),
+          A("Pingüino", 3, ["Pinguinos", "Pingüinos"]),
+          A("Bimbolete", 3),
+          A("Ducales", 3, ["Galletas Ducales"]),
+          A("Saltín Noel", 3, ["Saltin", "Saltin Noel"]),
+          A("Club Social", 3),
+          A("Tosh", 3),
+          A("Beso de Negra", 3, ["Besos de Negra"]),
+          A("Achiras", 3, ["Achiras del Huila"]),
+          A("BonIce", 3, ["Bon Ice"]),
+          A("Paleta Drácula", 3, ["Dracula"]),
+          A("Polet", 3),
+          A("Crem Helado", 3),
+          A("Poker", 3, ["Cerveza Poker", "Aguila", "Club Colombia", "Costena", "Pilsen"]),
+          A("Aguardiente", 3, ["Aguardiente Antioqueno", "Nectar", "Guaro", "Ron Viejo de Caldas"]),
+          // Tier 4
+          A("Burbuja Jet", 4, ["Jet Burbuja"]),
+          A("Jumbo", 4, ["Chocolatina Jumbo", "Jumbo Mani"]),
+          A("Gol", 4, ["Chocolatina Gol"]),
+          A("Chao", 4, ["Menta Chao"]),
+          A("Bianchi", 4),
+          A("Revolcón", 4, ["Revolcon"]),
+          A("Lokiño", 4, ["Lokino"]),
+          A("Okaloka", 4, ["Oka Loka"]),
+          A("Chocobreak", 4),
+          A("Gomitas Grissly", 4, ["Grissly"]),
+          A("Wafer Noel", 4, ["Wafer"]),
+          A("Crakeñas", 4, ["Crakenas"]),
+          A("Bubbaloo", 4),
+          A("Chicles Adams", 4, ["Adams", "Motitas"]),
+          A("Cheetos", 4, ["Chitos"]),
+          A("Maizitos", 4),
+          A("Chicharrón Americano", 4, ["Chicharron de Paquete"]),
+          A("Crispetas", 4, ["Maiz Pira"]),
+          A("Aloha", 4),
+          A("Casero", 4, ["Helado Casero"]),
+          A("Mordisko", 4, ["Mordisco"]),
+          A("Kumis", 4),
+          A("Frutiño", 4, ["Frutino"]),
+          A("Tampico", 4),
+          A("Panelitas", 4, ["Panelitas de Leche", "Copelia"]),
+          A("Roscón", 4, ["Roscon", "Roscon de Bocadillo"]),
+          A("Deditos", 4, ["Palitos de Queso"]),
+          // Tier 5
+          A("Panderitos", 5, ["Panderos"]),
+          A("Pirulito", 5),
+          A("Plop", 5),
+          A("Menta Helada", 5),
+          A("Montblanc", 5),
+          A("Submarino", 5, ["Submarinos"]),
+          A("Galletas Macarena", 5, ["Macarena"]),
+          A("Galletas Recreo", 5, ["Recreo"]),
+          A("Piruetas", 5),
+          A("Masmelos", 5, ["Millows"]),
+          A("Boli", 5, ["Bolis", "Vikingo"]),
+          A("Leche Condensada", 5, ["La Lechera"]),
+          A("Bocados", 5),
+          A("Halls", 5),
+          A("Trident", 5),
+          A("Chicles Bomba", 5, ["Tumix"]),
+          A("Kola Hipinto", 5, ["Hipinto"]),
+          A("Gaseosa Premio", 5, ["Premio"]),
+          A("Bretaña", 5, ["Bretana"]),
+          A("Jugo Hit", 5, ["Hit"]),
+          A("Mr Tea", 5),
+          // Tier 6 (Cóndor — Nostalgia pura!)
+          A("Chupiplum", 6),
+          A("Pin Pop", 6),
+          A("Super Hiper Ácido", 6, ["Super Hiper Acido", "Hiper Acido"]),
+          A("Masticables Fruna", 6, ["Bomba Acida"]),
+          A("Galletas Muuu", 6, ["Muuu"]),
+          A("Galletas Festival de Recreo", 6, ["Wafers Bridge", "Bridge"]),
+          A("Chocolatina Boogie", 6, ["Boogie"]),
+          A("Helado Popsy", 6, ["Popsy", "Mimo's", "Mimos"]),
+          A("Paleta de Agua", 6, ["Paleta de Limon", "Paleta de Coco"]),
+          A("Leche Klim", 6, ["Klim"]),
+          A("Colcafé", 6, ["Colcafe", "Sello Rojo", "Juan Valdez", "Aguila Roja"]),
+          A("Gaseosa Glacial", 6, ["Glacial", "Kola Sol", "Pina Postobon"]),
+          A("Cucarrones", 6, ["Cucas", "Cuca"]),
+          A("Colaciones", 6, ["Colacion"]),
+          A("Liberales", 6, ["Liberal"]),
+          A("Chocorramo Mini", 6, ["Torta Negra", "Ponque Envigado"]),
+          A("Oblea con Mora", 6, ["Gela", "Gelatina de Pata"]),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 5 — NOVELAS, TV & PERSONAJES ICÓNICOS DE COLOMBIA (92+)
+      // =======================================================================
       {
         id: "co-5", scene: "pueblo",
-        catEs: "Pueblos Patrimonio & Ciudades", catEn: "Heritage Towns & Cities",
-        promptEs: "Nombra un Pueblo Patrimonio o ciudad emblemática de Colombia",
-        promptEn: "Name a Colombian Heritage Town or iconic city",
-        factEs: "La Red de Pueblos Patrimonio reúne 17 joyas coloniales como Barichara, Mompox, Jardín, Monguí y Villa de Leyva.",
-        factEn: "Colombia's Red de Pueblos Patrimonio preserves 17 colonial gems including Barichara, Mompox, Jardín, and Villa de Leyva.",
+        catEs: "Novelas, TV & Infancia", catEn: "Telenovelas, TV & Icons",
+        promptEs: "Nombra una telenovela, programa clásico de TV o personaje icónico de Colombia",
+        promptEn: "Name a classic Colombian telenovela, TV show, or iconic TV character",
+        factEs: "«Yo soy Betty, la fea» ostenta el Récord Guinness como la telenovela más exitosa de la historia, emitida en más de 180 países y adaptada casi 30 veces.",
+        factEn: "'Yo soy Betty, la fea' holds the Guinness World Record as the most successful telenovela in TV history, aired in 180+ countries with nearly 30 remakes.",
         answers: [
-          { l: "Bogotá", t: 1 }, { l: "Medellín", t: 1 }, { l: "Cartagena", a: ["Cartagena de Indias"], t: 1 }, { l: "Cali", t: 1 },
-          { l: "Barranquilla", t: 2 }, { l: "Santa Marta", t: 2 }, { l: "Bucaramanga", t: 2 }, { l: "Pereira", t: 2 },
-          { l: "Salento", t: 3 }, { l: "Guatapé", t: 3 }, { l: "Villa de Leyva", t: 3 }, { l: "Manizales", t: 3 }, { l: "Popayán", t: 3 },
-          { l: "Barichara", t: 4 }, { l: "Armenia", t: 4 }, { l: "Pasto", t: 4 }, { l: "Ibagué", t: 4 }, { l: "Leticia", t: 4 },
-          { l: "Jardín", t: 5 }, { l: "Mompox", a: ["Santa Cruz de Mompox"], t: 5 }, { l: "Filandia", t: 5 }, { l: "San Gil", t: 5 }, { l: "Tunja", t: 5 },
-          { l: "Monguí", t: 6 }, { l: "Jericó", t: 6 }, { l: "Salamina", t: 6 }, { l: "Honda", t: 6 }, { l: "Aguadas", t: 6 }, { l: "Playa de Belén", t: 6 },
+          // Tier 1
+          A("Yo soy Betty, la fea", 1, ["Betty la Fea", "Betty", "Ecomoda"]),
+          A("Pasión de Gavilanes", 1, ["Pasion de Gavilanes"]),
+          A("Pedro el Escamoso", 1, ["El Pirulino"]),
+          A("Sábados Felices", 1, ["Sabados Felices"]),
+          A("El Desafío", 1, ["Desafio", "Desafio The Box"]),
+          A("Café con Aroma de Mujer", 1, ["Cafe con Aroma de Mujer", "Gaviota"]),
+          A("MasterChef", 1, ["MasterChef Celebrity"]),
+          // Tier 2
+          A("La Reina del Flow", 2),
+          A("Yo Me Llamo", 2),
+          A("La Voz", 2, ["La Voz Kids"]),
+          A("El Patrón del Mal", 2, ["Escobar el Patron del Mal", "Narcos"]),
+          A("Sin Tetas No Hay Paraíso", 2, ["Sin Senos No Hay Paraiso", "Sin Senos Si Hay Paraiso"]),
+          A("Padres e Hijos", 2),
+          A("El Man es Germán", 2, ["El Man es German", "German"]),
+          A("Encanto", 2, ["Familia Madrigal", "Bruno"]),
+          A("Sofía Vergara", 2, ["Sofia Vergara"]),
+          A("Amparo Grisales", 2),
+          // Tier 3
+          A("Francisco el Matemático", 3, ["Francisco el Matematico"]),
+          A("Los Reyes", 3),
+          A("Nuevo Rico, Nuevo Pobre", 3, ["Nuevo Rico Nuevo Pobre"]),
+          A("Vecinos", 3),
+          A("Hasta que la Plata nos Separe", 3),
+          A("Rosario Tijeras", 3),
+          A("Las Muñecas de la Mafia", 3, ["Munecas de la Mafia"]),
+          A("El Cartel de los Sapos", 3, ["El Cartel"]),
+          A("Pandillas, Guerra y Paz", 3, ["Pandillas Guerra y Paz"]),
+          A("A Mano Limpia", 3),
+          A("Chepe Fortuna", 3),
+          A("La Pola", 3),
+          A("Rigo", 3),
+          A("Factor X", 3),
+          A("Protagonistas de Novela", 3, ["Protagonistas de Nuestra Tele"]),
+          A("La Casa de los Famosos", 3),
+          A("Club 10", 3),
+          A("Aurelio Cheveroni", 3, ["Aurelio"]),
+          A("Jaime Garzón", 3, ["Jaime Garzon"]),
+          A("Jorge Barón", 3, ["Jorge Baron", "El Show de las Estrellas", "Patadita de la Buena Suerte"]),
+          A("Jota Mario", 3, ["Jota Mario Valencia", "Muy Buenos Dias"]),
+          A("Pirry", 3),
+          A("Suso el Paspi", 3, ["Suso", "The Suso's Show"]),
+          A("La Peliteñida", 3, ["Patricia Fernandez", "Armando Mendoza", "Marcela Valencia", "Hugo Lombardi", "Nicolas Mora", "Don Hermes"]),
+          // Tier 4
+          A("Dejémonos de Vainas", 4, ["Dejemonos de Vainas"]),
+          A("Don Chinche", 4),
+          A("El Profesor Súper O", 4, ["Profesor Super O", "Super O"]),
+          A("El Siguiente Programa", 4, ["La Tele"]),
+          A("La Luciérnaga", 4, ["La Luciernaga"]),
+          A("Bichos", 4, ["Bichos Bichez"]),
+          A("Chica Vampiro", 4),
+          A("El Joe, la Leyenda", 4, ["El Joe"]),
+          A("Diomedes, el Cacique de La Junta", 4),
+          A("Rafael Orozco, el Ídolo", 4),
+          A("Escalona", 4),
+          A("La Hija del Mariachi", 4),
+          A("El Secretario", 4),
+          A("Pura Sangre", 4),
+          A("La Viuda de Blanco", 4),
+          A("La Esclava Blanca", 4),
+          A("La Niña", 4, ["La Nina"]),
+          A("Allá Te Espero", 4, ["Alla Te Espero"]),
+          A("Enfermeras", 4),
+          A("Pa' Quererte", 4, ["Pa Quererte"]),
+          A("Leandro Díaz", 4, ["Leandro Diaz"]),
+          A("Fernando González Pacheco", 4, ["Pacheco", "Animalandia", "Compre la Orquesta"]),
+          A("Tola y Maruja", 4),
+          A("Hassam", 4, ["Rogelio Pataquiva"]),
+          A("Lokillo", 4, ["Rastacuando"]),
+          A("Don Jediondo", 4),
+          A("Piter Albeiro", 4),
+          A("Andrea Serna", 4),
+          A("Margarita Rosa de Francisco", 4),
+          A("Robinson Díaz", 4, ["Robinson Diaz", "El Cabo"]),
+          A("A Otro Nivel", 4),
+          A("Expedición Robinson", 4),
+          // Tier 5
+          A("Heriberto de la Calle", 5),
+          A("Mary Moon", 5, ["Dinero", "Rapunzel"]),
+          A("La Vendedora de Rosas", 5, ["Lady Tabares"]),
+          A("El Abrazo de la Serpiente", 5),
+          A("La Estrategia del Caracol", 5),
+          A("Bolívar", 5),
+          A("Oki Doki", 5),
+          A("Tentaciones", 5),
+          A("Romeo y Buseta", 5),
+          A("Los Victorinos", 5),
+          A("La Baby Sister", 5),
+          A("Las Aguas Mansas", 5),
+          A("Gallito Ramírez", 5, ["Gallito Ramirez"]),
+          A("Azúcar", 5, ["Azucar"]),
+          A("Alerta", 5, ["Cuenta Huesos"]),
+          A("El Mono Sánchez", 5),
+          A("Carolina Cruz", 5),
+          A("Flavia Dos Santos", 5),
+          A("Naturalia", 5, ["Gloria Valencia de Castano"]),
+          A("Doña Gloria", 5, ["Dona Gloria", "Metrocable"]),
+          // Tier 6 (Cóndor — Culto colombiano!)
+          A("Godofredo Cínico Caspa", 6, ["Godofredo Cinico Caspa", "Quac"]),
+          A("N.N.", 6, ["NN", "Nerón Navarrete", "Neron Navarrete"]),
+          A("Vuelo Secreto", 6),
+          A("Los Cuervos", 6),
+          A("Caballo Viejo", 6),
+          A("San Tropel", 6),
+          A("Pero sigo siendo el Rey", 6),
+          A("El Chinche", 6, ["Hector Ulloa"]),
+          A("Pequeños Gigantes", 6, ["Imaginate"]),
+          A("Chispazos", 6),
+          A("El Minuto de Dios", 6, ["Padre Rafael Garcia Herreros"]),
+          A("Tal Cual", 6, ["Boletin del Consumidor"]),
+          A("Los Puros Criollos", 6, ["Santiago Rivas"]),
+          A("El Precio es Correcto", 6, ["Concéntrese", "Concentrese"]),
+          A("La Tele Letal", 6, ["Martin de Francisco", "Santiago Moure"]),
+          A("Chichila Navia", 6, ["Danna Garcia", "Marlon Moreno"]),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 6 — FÚTBOL, CICLISMO & LEYENDAS DEL DEPORTE (92+)
+      // =======================================================================
       {
         id: "co-6", scene: "cano",
-        catEs: "Naturaleza, Parques & Ríos", catEn: "Nature, Parks & Rivers",
-        promptEs: "Nombra un parque nacional, río o maravilla natural de Colombia",
-        promptEn: "Name a Colombian national park, river, or natural wonder",
-        factEs: "La Palma de Cera del Quindío en el Valle de Cocora supera los 60 metros y es la palma más alta del mundo.",
-        factEn: "The Quindío Wax Palm in Valle de Cocora towers over 60 meters tall — the tallest palm tree species on Earth.",
+        catEs: "Fútbol, Ciclismo & Deporte", catEn: "Football, Cycling & Legends",
+        promptEs: "Nombra un equipo del fútbol colombiano o deportista leyenda de Colombia",
+        promptEn: "Name a Colombian football club or legendary Colombian athlete",
+        factEs: "Colombia es potencia mundial en ciclismo, BMX, pesas y patinaje — con campeones del Tour de Francia y el Giro, además de la magia del Pibe, Higuita y Mariana Pajón.",
+        factEn: "Colombia is a global powerhouse in cycling, BMX, weightlifting, and speed skating — producing Tour de France and Giro winners alongside El Pibe, Higuita, and Mariana Pajón.",
         answers: [
-          { l: "Amazonas", a: ["Río Amazonas", "Amazon River"], t: 1 }, { l: "Tayrona", a: ["Parque Tayrona", "Parque Nacional Tayrona"], t: 1 }, { l: "Valle de Cocora", a: ["Cocora"], t: 1 },
-          { l: "Caño Cristales", t: 2 }, { l: "Río Magdalena", a: ["Magdalena"], t: 2 }, { l: "Sierra Nevada de Santa Marta", a: ["Sierra Nevada"], t: 2 },
-          { l: "Nevado del Ruiz", t: 3 }, { l: "Desierto de la Tatacoa", a: ["Tatacoa"], t: 3 }, { l: "Piedra del Peñol", a: ["El Peñol"], t: 3 }, { l: "Río Cauca", t: 3 },
-          { l: "Laguna de Guatavita", a: ["Guatavita"], t: 4 }, { l: "Los Nevados", t: 4 }, { l: "Isla Barú", a: ["Barú"], t: 4 }, { l: "Islas del Rosario", t: 4 },
-          { l: "Chingaza", a: ["Páramo de Chingaza"], t: 5 }, { l: "El Cocuy", a: ["Sierra Nevada del Cocuy"], t: 5 }, { l: "Cabo de la Vela", t: 5 }, { l: "Río Orinoco", a: ["Orinoco"], t: 5 },
-          { l: "Chiribiquete", t: 6 }, { l: "Isla Gorgona", a: ["Gorgona"], t: 6 }, { l: "Páramo de Sumapaz", a: ["Sumapaz"], t: 6 }, { l: "Punta Gallinas", t: 6 }, { l: "Nuquí", t: 6 }, { l: "Río Atrato", a: ["Atrato"], t: 6 },
+          // Tier 1
+          A("Atlético Nacional", 1, ["Nacional", "Atletico Nacional"]),
+          A("Millonarios", 1, ["Millos"]),
+          A("América de Cali", 1, ["America de Cali", "America"]),
+          A("Independiente Santa Fe", 1, ["Santa Fe"]),
+          A("Junior de Barranquilla", 1, ["Junior", "Atletico Junior"]),
+          A("James Rodríguez", 1, ["James", "James Rodriguez"]),
+          A("Radamel Falcao", 1, ["Falcao", "El Tigre"]),
+          A("Luis Díaz", 1, ["Lucho Diaz", "Luis Diaz"]),
+          // Tier 2
+          A("Deportivo Cali", 2, ["Cali"]),
+          A("Independiente Medellín", 2, ["Medellin", "DIM"]),
+          A("Once Caldas", 2),
+          A("Deportes Tolima", 2, ["Tolima"]),
+          A("Carlos Valderrama", 2, ["El Pibe", "Pibe Valderrama", "Valderrama"]),
+          A("René Higuita", 2, ["Higuita", "Rene Higuita", "El Escorpion"]),
+          A("Nairo Quintana", 2, ["Nairo"]),
+          A("Egan Bernal", 2, ["Egan"]),
+          A("Rigoberto Urán", 2, ["Rigo", "Rigoberto Uran"]),
+          A("Mariana Pajón", 2, ["Mariana Pajon"]),
+          A("Juan Guillermo Cuadrado", 2, ["Cuadrado"]),
+          A("David Ospina", 2, ["Ospina"]),
+          // Tier 3
+          A("Atlético Bucaramanga", 3, ["Bucaramanga"]),
+          A("Deportivo Pereira", 3, ["Pereira"]),
+          A("Deportivo Pasto", 3, ["Pasto"]),
+          A("Envigado", 3, ["Envigado FC"]),
+          A("Faustino Asprilla", 3, ["El Tino", "Tino Asprilla", "Asprilla"]),
+          A("Freddy Rincón", 3, ["Freddy Rincon"]),
+          A("Yerry Mina", 3),
+          A("Linda Caicedo", 3),
+          A("Caterine Ibargüen", 3, ["Caterine Ibarguen", "Catherine Ibarguen"]),
+          A("Juan Pablo Montoya", 3, ["Montoya"]),
+          A("Lucho Herrera", 3, ["El Jardinerito"]),
+          A("Mario Yepes", 3, ["Yepes"]),
+          A("Iván Ramiro Córdoba", 3, ["Ivan Ramiro Cordoba"]),
+          A("Óscar Córdoba", 3, ["Oscar Cordoba"]),
+          A("Faryd Mondragón", 3, ["Mondragon"]),
+          A("Richard Ríos", 3, ["Richard Rios"]),
+          A("Daniel Muñoz", 3, ["Daniel Munoz"]),
+          A("Jhon Arias", 3),
+          A("Camilo Vargas", 3),
+          // Tier 4
+          A("La Equidad", 4, ["Equidad"]),
+          A("Águilas Doradas", 4, ["Aguilas Doradas", "Rionegro Aguilas"]),
+          A("Boyacá Chicó", 4, ["Boyaca Chico"]),
+          A("Cúcuta Deportivo", 4, ["Cucuta Deportivo", "Cucuta"]),
+          A("Deportes Quindío", 4, ["Quindio"]),
+          A("Unión Magdalena", 4, ["Union Magdalena"]),
+          A("Real Cartagena", 4),
+          A("Atlético Huila", 4, ["Huila"]),
+          A("Fortaleza", 4, ["Fortaleza CEIF"]),
+          A("Catalina Usme", 4),
+          A("Mayra Ramírez", 4, ["Mayra Ramirez"]),
+          A("Leicy Santos", 4),
+          A("Esteban Chaves", 4, ["Chavito"]),
+          A("Fernando Gaviria", 4),
+          A("Daniel Felipe Martínez", 4, ["Daniel Martinez"]),
+          A("Santiago Botero", 4),
+          A("Edgar Rentería", 4, ["Edgar Renteria"]),
+          A("María Isabel Urrutia", 4, ["Maria Isabel Urrutia"]),
+          A("Óscar Figueroa", 4, ["Oscar Figueroa"]),
+          A("Camila Osorio", 4),
+          A("Juan Sebastián Cabal", 4, ["Cabal y Farah", "Robert Farah"]),
+          A("Camilo Villegas", 4),
+          A("Adolfo El Tren Valencia", 4, ["El Tren Valencia", "Tren Valencia"]),
+          A("Leonel Álvarez", 4, ["Leonel Alvarez"]),
+          A("Miguel Calero", 4),
+          // Tier 5
+          A("Patriotas", 5, ["Patriotas Boyaca"]),
+          A("Jaguares de Córdoba", 5, ["Jaguares"]),
+          A("Alianza FC", 5, ["Alianza Petrolera"]),
+          A("Llaneros", 5, ["Llaneros FC"]),
+          A("Willington Ortiz", 5),
+          A("Arnoldo Iguarán", 5, ["Arnoldo Iguaran"]),
+          A("Fabio Parra", 5),
+          A("Sergio Higuita", 5),
+          A("Santiago Buitrago", 5),
+          A("Kid Pambelé", 5, ["Pambele", "Antonio Cervantes"]),
+          A("Anthony Zambrano", 5),
+          A("Yuberjen Martínez", 5, ["Yuberjen Martinez"]),
+          A("Ingrit Valencia", 5),
+          A("Tatiana Calderón", 5, ["Tatiana Calderon"]),
+          A("Orlando Duque", 5),
+          A("Chechi Baena", 5, ["Cecilia Baena"]),
+          A("Ángel Barajas", 5, ["Angel Barajas"]),
+          A("Yeison López", 5, ["Yeison Lopez"]),
+          A("Luis Javier Mosquera", 5),
+          A("Yuri Alvear", 5),
+          A("Jackeline Rentería", 5, ["Jackeline Renteria"]),
+          A("Sandra Arenas", 5, ["Lorena Arenas"]),
+          // Tier 6 (Cóndor — Históricos!)
+          A("Cochise Rodríguez", 6, ["Cochise", "Martin Emilio Rodriguez"]),
+          A("Happy Lora", 6, ["Miguel Happy Lora"]),
+          A("Ximena Restrepo", 6),
+          A("Helmut Bellingrodt", 6),
+          A("Sofía Gómez", 6, ["Sofia Gomez"]),
+          A("Tatiana Rentería", 6, ["Tatiana Renteria"]),
+          A("Mari Leivis Sánchez", 6, ["Mari Leivis Sanchez"]),
+          A("Alfonso Senior", 6),
+          A("Efraín El Caimán Sánchez", 6, ["Caiman Sanchez"]),
+          A("Marcos Coll", 6, ["Gol Olimpico"]),
+          A("Fabián Puerta", 6, ["Fabian Puerta"]),
+          A("Carlos Ramírez", 6, ["Carlos Ramirez"]),
+          A("Sara López", 6, ["Sara Lopez"]),
+          A("Fabiola Zuluaga", 6),
+          A("Giovanny Urshela", 6, ["Gio Urshela", "Jose Quintana"]),
+          A("Cortuluá", 6, ["Cortulua", "Internacional de Palmira", "Bogota FC", "Tigres"]),
+          A("Boca Juniors de Cali", 6, ["Orsomarso", "Leones"]),
         ],
       },
+
+      // =======================================================================
+      // ETAPA 7 — DICHOS, JERGA REGIONAL & EXPRESIONES CALLEJERAS (105+)
+      // =======================================================================
       {
         id: "co-7", scene: "caribe",
-        catEs: "Dichos & Vida Cotidiana", catEn: "Colombian Slang & Everyday Life",
-        promptEs: "Nombra una palabra coloquial o expresión muy colombiana",
-        promptEn: "Name a classic Colombian slang word or everyday expression",
-        factEs: "Pedir «un tinto» en Colombia nunca es vino: es un delicioso café negro recién colado en cada esquina.",
-        factEn: "Ordering 'un tinto' in Colombia is never red wine — it is a freshly brewed small cup of sweet black Colombian coffee.",
+        catEs: "Dichos & Jerga Colombiana", catEn: "Colombian Slang & Sayings",
+        promptEs: "Nombra un dicho, jerga regional o expresión callejera bien colombiana",
+        promptEn: "Name a classic Colombian slang word, regional phrase, or street expression",
+        factEs: "Cada región aporta su propio sabor al español colombiano: el «sumercé» boyacense, el «eche» costeño, el «mirá ve» valluno y el «qué más pues» paisa.",
+        factEn: "Every region flavors Colombian Spanish differently: Boyacá's 'sumercé', the Caribbean 'eche', Cali's 'mirá ve', and Medellín's 'qué más pues'.",
         answers: [
-          { l: "Parce", a: ["Parcero", "Parcera"], t: 1 }, { l: "Chévere", a: ["Chevere"], t: 1 }, { l: "Bacano", a: ["Bacana"], t: 1 }, { l: "Tinto", t: 1 },
-          { l: "Rumba", a: ["Rumbear"], t: 2 }, { l: "Pola", t: 2 }, { l: "Chimbo", a: ["Chimba"], t: 2 }, { l: "Veci", a: ["Vecino"], t: 2 },
-          { l: "Guayabo", t: 3 }, { l: "Camello", a: ["Camellar"], t: 3 }, { l: "Vaina", t: 3 }, { l: "Quiubo", a: ["Qiubo"], t: 3 },
-          { l: "Berraco", a: ["Berraquera", "Verraco"], t: 4 }, { l: "Juicioso", a: ["Juiciosa"], t: 4 }, { l: "Dar Papaya", a: ["No dar papaya"], t: 4 }, { l: "Fresco", t: 4 },
-          { l: "Mecato", t: 5 }, { l: "Ñapa", t: 5 }, { l: "Chuspa", t: 5 }, { l: "Qué Boleta", a: ["Boleta"], t: 5 },
-          { l: "Chécheres", a: ["Checheres"], t: 6 }, { l: "Achantado", a: ["Achantada"], t: 6 }, { l: "Enguayabado", t: 6 }, { l: "Sisas", t: 6 }, { l: "Pailas", a: ["Paila"], t: 6 },
+          // Tier 1
+          A("Parce", 1, ["Parcero", "Parcera"]),
+          A("Chévere", 1, ["Chevere"]),
+          A("Bacano", 1, ["Bacana", "Bacanisimo"]),
+          A("Tinto", 1),
+          A("Chimba", 1, ["Que Chimba", "Chimbo"]),
+          A("Rumba", 1, ["Rumbear"]),
+          A("Pola", 1, ["Polas"]),
+          // Tier 2
+          A("Guayabo", 2, ["Enguayabado"]),
+          A("Camello", 2, ["Camellar"]),
+          A("Vaina", 2),
+          A("Quiubo", 2, ["Qiubo", "Q hubo"]),
+          A("Berraco", 2, ["Berraquera", "Verraco", "Berraca"]),
+          A("Juicioso", 2, ["Juiciosa"]),
+          A("Dar Papaya", 2, ["No dar papaya", "Papaya"]),
+          A("Fresco", 2, ["Fresca"]),
+          A("Parche", 2, ["Parchar", "Desparche", "Abrir el parche"]),
+          A("Tusa", 2, ["Entusado", "Entusada"]),
+          A("Veci", 2, ["Vecino", "Vecina"]),
+          A("Guaro", 2),
+          A("A la orden", 2, ["Con mucho gusto"]),
+          // Tier 3
+          A("Mecato", 3),
+          A("Ñapa", 3, ["Napa", "La Napa"]),
+          A("Chuspa", 3),
+          A("Trancón", 3, ["Trancon"]),
+          A("Sumercé", 3, ["Sumerce"]),
+          A("Melo", 3, ["Melo Caramelo"]),
+          A("Gomelo", 3, ["Gomela"]),
+          A("Ñero", 3, ["Nero"]),
+          A("Sapo", 3, ["Sapa", "Sapear"]),
+          A("Qué Boleta", 3, ["Boleta"]),
+          A("Qué Oso", 3, ["Oso"]),
+          A("De una", 3),
+          A("Hágale", 3, ["Hagale", "Hágale pues"]),
+          A("Qué más pues", 3, ["Que mas pues", "Bien o que"]),
+          A("Pailas", 3, ["Paila"]),
+          A("Sisas", 3),
+          A("Nokas", 3, ["Nocas"]),
+          A("Luca", 3, ["Lucas"]),
+          A("Cucho", 3, ["Cucha", "Cuchito"]),
+          A("Pelao", 3, ["Pelado", "Pelada"]),
+          A("Pana", 3),
+          A("Eche", 3),
+          A("No joda", 3, ["No jodas"]),
+          A("Mirá ve", 3, ["Mira ve", "Ois"]),
+          A("Vea pues", 3),
+          A("Pinta", 3, ["Buena pinta"]),
+          A("Churro", 3, ["Churra"]),
+          A("Teso", 3, ["Tesa"]),
+          A("Áspero", 3, ["Aspero"]),
+          A("Listo el pollo", 3),
+          A("Paseo de olla", 3),
+          // Tier 4
+          A("Hacer vaca", 4, ["Vaca"]),
+          A("Lámpara", 4, ["Lampara"]),
+          A("Cansón", 4, ["Canson", "Cansona"]),
+          A("Jartera", 4, ["Que jartera"]),
+          A("Mamera", 4, ["Que mamera"]),
+          A("Chicharrón", 4, ["Chicharron", "Embalado", "Embalarse"]),
+          A("Varado", 4, ["Varao", "Vararse"]),
+          A("Chanda", 4, ["Chandoso"]),
+          A("Loba", 4, ["Lobo", "Corroncho", "Corroncha"]),
+          A("Tragado", 4, ["Traga", "Estar tragado"]),
+          A("Arrocito en bajo", 4),
+          A("Farra", 4, ["Farrear"]),
+          A("Llave", 4, ["Mi llave", "Valecita", "Vale"]),
+          A("Chino", 4, ["China", "Sardina"]),
+          A("Palo", 4, ["Un palo", "Barra", "Barras"]),
+          A("Platica", 4),
+          A("Perico", 4, ["Pintado", "Pintadito"]),
+          A("Cule", 4, ["Cule vaina"]),
+          A("Salado", 4, ["Estar salado"]),
+          A("Tumbar", 4, ["Tumbado"]),
+          A("Chisme", 4, ["Bochinche", "Chismoso"]),
+          A("Achantado", 4, ["Achantada", "Achantar"]),
+          A("Chécheres", 4, ["Checheres"]),
+          A("Caspa", 4),
+          // Tier 5
+          A("Chichipato", 5, ["Chichipata", "Amarrado"]),
+          A("Pereque", 5, ["Poner pereque"]),
+          A("Visaje", 5, ["Visajoso", "Visajosa"]),
+          A("Hacer conejo", 5, ["Conejo"]),
+          A("Chichigua", 5),
+          A("Chusco", 5, ["Chusca"]),
+          A("Avión", 5, ["Avion", "Avispado", "Abeja"]),
+          A("Patatús", 5, ["Patatus"]),
+          A("Yeyo", 5),
+          A("Soponcio", 5),
+          A("Chambón", 5, ["Chambon", "Chambonada"]),
+          A("Guache", 5),
+          A("Liso", 5, ["Lisa"]),
+          A("Garoso", 5, ["Garosa"]),
+          A("Cachar", 5, ["Cachado"]),
+          A("Chicanear", 5, ["Chicanero", "Chicanera"]),
+          A("Pichar", 5),
+          A("Bulto", 5, ["Hacer bulto"]),
+          A("Empeliculado", 5, ["Empeliculada"]),
+          A("Pingo", 5),
+          A("Mano", 5, ["Pingo mano"]),
+          // Tier 6 (Cóndor — Dichos de abuela & calle!)
+          A("Achicopalado", 6, ["Achicopalada"]),
+          A("Culebrero", 6),
+          A("Machetero", 6),
+          A("Mandar cáscara", 6, ["Mandar cascara", "Que cascara"]),
+          A("Gato encerrado", 6),
+          A("Chirrete", 6),
+          A("Fufurufa", 6),
+          A("Zumbambico", 6),
+          A("Engalochado", 6),
+          A("Berrinche", 6),
+          A("Poner cuidado", 6, ["Parar bolas"]),
+          A("Dar lora", 6),
+          A("Colgar los guayos", 6),
+          A("Echar los perros", 6, ["Caerle"]),
+          A("Sacar la piedra", 6, ["Piedra"]),
+          A("Hacerse el pato", 6, ["Hacerse el loco"]),
+          A("De papaya", 6, ["Papaya puesta papaya partida"]),
+          A("A otro perro con ese hueso", 6),
+          A("Más perdido que el hijo de Lindbergh", 6, ["Hijo de Lindbergh"]),
+          A("No hay cama pa tanta gente", 6),
         ],
       },
     ];
 
     // =========================================================================
-    // 3. ACCENT-INSENSITIVE FUZZY MATCHING (SPANISH + ENGLISH)
+    // 3. DAILY BOGOTÁ DATE + FRIEND CHALLENGE (?reto=Nombre-km-dia)
+    // =========================================================================
+    function getBogotaDateStr() {
+      try {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Bogota",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(new Date());
+      } catch {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    const LAUNCH_DATE = new Date("2026-12-30T00:00:00Z");
+    const TODAY_STR = getBogotaDateStr();
+    const DAILY_NUM = Math.max(
+      1,
+      Math.floor((new Date(`${TODAY_STR}T00:00:00Z`) - LAUNCH_DATE) / 86400000) + 1
+    );
+
+    const STORAGE_KEY = "trocha_player_v2";
+    function loadPlayerState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+    function savePlayerState(patch) {
+      const cur = loadPlayerState();
+      const next = { ...cur, ...patch };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    // Parse incoming ?reto=Camila-248-1 challenge link from WhatsApp
+    function parseChallengeParam() {
+      try {
+        const raw = new URLSearchParams(window.location.search).get("reto");
+        if (!raw) return null;
+        const parts = raw.split("-");
+        if (parts.length < 2) return null;
+        const km = parseInt(parts[parts.length - 2], 10);
+        const day = parseInt(parts[parts.length - 1], 10);
+        const name = decodeURIComponent(parts.slice(0, -2).join("-") || "Tu amigo").replace(/[<>]/g, "").trim().slice(0, 20);
+        if (Number.isNaN(km) || km < 0 || km > 500) return null;
+        return { name: name || "Tu amigo", km, day: Number.isNaN(day) ? DAILY_NUM : day };
+      } catch {
+        return null;
+      }
+    }
+    const ACTIVE_CHALLENGE = parseChallengeParam();
+
+    // =========================================================================
+    // 4. SMART SPANISH + ENGLISH FUZZY MATCHING (ARTICLES, PLURALS & TYPOS)
     // =========================================================================
     function norm(s) {
-      return s
+      return String(s || "")
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function stripArticles(s) {
+      return s.replace(/^(el|la|los|las|un|una|unos|unas|lo|del|de la|al)\s+/, "").trim();
+    }
+
+    function singularize(s) {
+      if (s.length <= 4) return s;
+      if (s.endsWith("es") && !s.endsWith("ies")) return s.slice(0, -2);
+      if (s.endsWith("s") && !s.endsWith("ss")) return s.slice(0, -1);
+      return s;
     }
 
     function levenshtein(a, b) {
@@ -1799,24 +2792,175 @@
     }
 
     function matchGuess(raw, answers) {
-      const g = norm(raw);
-      if (g.length < 2) return null;
+      const g0 = norm(raw);
+      if (g0.length < 2) return null;
+      const gVariants = Array.from(new Set([g0, stripArticles(g0), singularize(g0), singularize(stripArticles(g0))])).filter((v) => v.length >= 2);
+
+      // 1. Exact normalized / article-stripped / singularized match
       for (const entry of answers) {
-        const forms = [entry.l, ...(entry.a || [])].map(norm);
-        if (forms.includes(g)) return entry;
+        const forms = [entry.l, ...(entry.a || [])].flatMap((x) => {
+          const nx = norm(x);
+          return [nx, stripArticles(nx), singularize(nx)];
+        });
+        if (gVariants.some((gv) => forms.includes(gv))) return entry;
       }
+
+      // 2. Fuzzy typo tolerance (1 edit for >=5 chars, 2 edits for >=9 chars)
+      let best = null;
+      let bestDist = 99;
       for (const entry of answers) {
-        const forms = [entry.l, ...(entry.a || [])].map(norm);
+        const forms = [entry.l, ...(entry.a || [])].map((x) => stripArticles(norm(x)));
         for (const f of forms) {
           const maxDist = f.length >= 9 ? 2 : f.length >= 5 ? 1 : 0;
-          if (maxDist > 0 && levenshtein(g, f) <= maxDist) return entry;
+          if (!maxDist) continue;
+          for (const gv of gVariants) {
+            if (Math.abs(gv.length - f.length) > maxDist) continue;
+            const d = levenshtein(gv, f);
+            if (d <= maxDist && d < bestDist) {
+              bestDist = d;
+              best = entry;
+            }
+          }
         }
       }
-      return null;
+      return best;
     }
 
     // =========================================================================
-    // 4. GAME STATE & RENDERING
+    // 5. SPRING-PHYSICS PARTICLE ENGINE + ODOMETER + SMOOTH MAP GLIDE
+    // =========================================================================
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+    let particles = [];
+    let fxRaf = null;
+
+    function resizeFxCanvas() {
+      if (!fxCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeFxCanvas);
+    resizeFxCanvas();
+
+    function burstParticles(tier, originEl) {
+      if (REDUCED_MOTION || !fxCtx || tier <= 0) return;
+      const rect = originEl ? originEl.getBoundingClientRect() : null;
+      const ox = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const oy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.35;
+
+      const palettes = {
+        1: ["#c85b2b", "#f5c838", "#fffbf2"],
+        2: ["#1a6e4e", "#34d5d0", "#f5c838"],
+        3: ["#c83e2b", "#f5c838", "#148694", "#1a6e4e"],
+        4: ["#a82d68", "#f5c838", "#ff7eb6", "#1a6e4e"],
+        5: ["#12355b", "#f5c838", "#148694", "#c83e2b"],
+        6: ["#f5c838", "#e8a817", "#c83e2b", "#1a6e4e", "#a82d68", "#fffbf2"],
+      };
+      const colors = palettes[tier] || palettes[4];
+      const count = tier >= 6 ? 78 : tier >= 5 ? 58 : tier >= 3 ? 38 : 22;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = (tier >= 5 ? 5.5 : 3.8) + Math.random() * (tier >= 5 ? 7.5 : 5.2);
+        particles.push({
+          x: ox + (Math.random() - 0.5) * 20,
+          y: oy + (Math.random() - 0.5) * 16,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2.8 + Math.random() * 3.4),
+          w: 5 + Math.random() * 6,
+          h: 3 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: Math.random() > 0.35 ? "petal" : "diamond",
+          life: 1,
+          decay: 0.011 + Math.random() * 0.01,
+          drag: 0.978 + Math.random() * 0.01,
+          gravity: 0.22 + Math.random() * 0.09,
+          flutter: Math.random() * Math.PI * 2,
+        });
+      }
+      if (!fxRaf) tickParticles();
+    }
+
+    function tickParticles() {
+      if (!fxCtx) return;
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.flutter += 0.14;
+        p.vx = p.vx * p.drag + Math.sin(p.flutter) * 0.12;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > window.innerHeight + 30) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.25));
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        if (p.shape === "diamond") {
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, -p.w * 0.65);
+          fxCtx.lineTo(p.w * 0.5, 0);
+          fxCtx.lineTo(0, p.w * 0.65);
+          fxCtx.lineTo(-p.w * 0.5, 0);
+          fxCtx.closePath();
+          fxCtx.fill();
+        } else {
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, p.w * 0.55, p.h * 0.5, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+      if (particles.length > 0) {
+        fxRaf = requestAnimationFrame(tickParticles);
+      } else {
+        fxRaf = null;
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    // Spring-damped KM odometer counter
+    let displayedKm = 0;
+    let kmRaf = null;
+    function animateKmOdometer(targetKm) {
+      if (kmRaf) cancelAnimationFrame(kmRaf);
+      const startKm = displayedKm;
+      if (REDUCED_MOTION || startKm === targetKm) {
+        displayedKm = targetKm;
+        $("kmVal").textContent = String(targetKm);
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 640;
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3.2);
+        displayedKm = Math.round(startKm + (targetKm - startKm) * ease);
+        $("kmVal").textContent = String(displayedKm);
+        if (t < 1) {
+          kmRaf = requestAnimationFrame(step);
+        } else {
+          displayedKm = targetKm;
+          $("kmVal").textContent = String(targetKm);
+          kmRaf = null;
+        }
+      }
+      kmRaf = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // 6. GAME STATE & RENDERING
     // =========================================================================
     let locale = "es";
     let relaxed = false;
@@ -1830,6 +2974,8 @@
     let boostsLeft = 1;
     let boostArmed = false;
     let currentSceneKey = "";
+    let mapRenderedKm = 0;
+    let mapRaf = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -1839,6 +2985,19 @@
       t.classList.add("show");
       clearTimeout(showToast._id);
       showToast._id = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function renderChallengeBanner() {
+      const el = $("challengeBanner");
+      if (!ACTIVE_CHALLENGE) {
+        el.classList.add("hidden");
+        return;
+      }
+      el.classList.remove("hidden");
+      $("challengeBadge").textContent = locale === "en" ? `🏆 Beat ${ACTIVE_CHALLENGE.km} km` : `🏆 Supera ${ACTIVE_CHALLENGE.km} km`;
+      $("challengeBannerText").innerHTML = locale === "en"
+        ? `🏆 Challenge from <strong>${ACTIVE_CHALLENGE.name}</strong>: Can you beat <strong>${ACTIVE_CHALLENGE.km} km</strong> on Trocha #${ACTIVE_CHALLENGE.day}?`
+        : `🏆 Reto de <strong>${ACTIVE_CHALLENGE.name}</strong>: ¿Puedes superar sus <strong>${ACTIVE_CHALLENGE.km} km</strong> en Trocha #${ACTIVE_CHALLENGE.day}?`;
     }
 
     function renderWildlifeGrid() {
@@ -1852,12 +3011,13 @@
         btn.style.background = m.bg;
         btn.style.setProperty("--tile-accent", m.accent);
         btn.innerHTML = `
-          <img src="${m.badge}" alt="${locale === "en" ? m.nameEn : m.nameEs}" class="wildlife-img anim-wildlife" style="animation-delay:${tier * 0.42}s" />
+          <img src="${m.badge}" alt="${locale === "en" ? m.nameEn : m.nameEs}" class="wildlife-img" />
           <span class="wildlife-name" style="color:${m.ink}">${locale === "en" ? m.nameEn : m.nameEs}</span>
           <span class="wildlife-km">+${m.km} km</span>
         `;
         btn.onclick = () => {
           playMarimbaChord(tier);
+          burstParticles(Math.min(tier, 3), btn);
           showToast(`${m.emoji} ${locale === "en" ? m.nameEn : m.nameEs} · +${m.km} km`);
         };
         grid.appendChild(btn);
@@ -1877,7 +3037,7 @@
       return 1;
     }
 
-    function updateMap(km) {
+    function drawMapFrame(km) {
       const basePath = $("routeBasePath");
       const bgPath = $("routeProgressBg");
       const dashPath = $("routeProgressDash");
@@ -1887,20 +3047,53 @@
 
       bgPath.style.strokeDasharray = `${len}`;
       bgPath.style.strokeDashoffset = `${len - drawLen}`;
-      bgPath.style.transition = "stroke-dashoffset 0.78s cubic-bezier(0.05, 0.7, 0.1, 1)";
       dashPath.style.opacity = km > 0 ? "0.96" : "0";
       dashPath.style.clipPath = `inset(0 ${(1 - frac) * 100}% 0 0)`;
 
       const pt = basePath.getPointAtLength(drawLen);
       $("mapWayfinder").setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    }
+
+    function updateMap(km) {
+      const targetKm = Math.max(0, Math.min(350, km));
+      if (mapRaf) cancelAnimationFrame(mapRaf);
+
+      const startKm = mapRenderedKm;
+      if (REDUCED_MOTION || Math.abs(targetKm - startKm) < 0.5) {
+        mapRenderedKm = targetKm;
+        drawMapFrame(targetKm);
+      } else {
+        const t0 = performance.now();
+        const dur = 820;
+        function glide(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 4);
+          mapRenderedKm = startKm + (targetKm - startKm) * ease;
+          drawMapFrame(mapRenderedKm);
+          if (p < 1) {
+            mapRaf = requestAnimationFrame(glide);
+          } else {
+            mapRenderedKm = targetKm;
+            drawMapFrame(targetKm);
+            mapRaf = null;
+            const ring = $("mapPingRing");
+            if (ring) {
+              ring.classList.remove("map-ping");
+              void ring.offsetWidth;
+              ring.classList.add("map-ping");
+            }
+          }
+        }
+        mapRaf = requestAnimationFrame(glide);
+      }
 
       let reached = CHECKPOINTS[0];
-      for (const cp of CHECKPOINTS) if (km >= cp.km) reached = cp;
-      $("mapSubtitle").innerHTML = `${locale === "en" ? "Reached:" : "Alcanzado:"} <strong style="color:var(--co-yellow)">${reached.name}</strong> (${km} / 350 km)`;
+      for (const cp of CHECKPOINTS) if (targetKm >= cp.km) reached = cp;
+      $("mapSubtitle").innerHTML = `${locale === "en" ? "Reached:" : "Alcanzado:"} <strong style="color:var(--co-yellow)">${reached.name}</strong> (${targetKm} / 350 km)`;
 
       const g = $("mapCheckpoints");
       g.innerHTML = CHECKPOINTS.map((cp) => {
-        const isReached = km >= cp.km;
+        const isReached = targetKm >= cp.km;
         return `
           <g transform="translate(${cp.x} ${cp.y})">
             <circle r="${isReached ? 6.5 : 5}" fill="${isReached ? "#e8a817" : "#12355b"}" stroke="#fffbf2" stroke-width="2.2" />
@@ -1909,8 +3102,8 @@
       }).join("");
     }
 
-    function renderJourney() {
-      $("kmVal").textContent = String(totalKm);
+    function renderJourney(animateNewIdx = -1) {
+      animateKmOdometer(totalKm);
       const pct = Math.min(100, Math.round((totalKm / 350) * 100));
       $("pctLabel").textContent = locale === "en" ? `${pct}% completed` : `${pct}% recorrido`;
 
@@ -1936,7 +3129,8 @@
         const res = results[idx];
         const isCurrent = idx === stageIdx && !res;
         const m = res ? TIERS[res.tier] : null;
-        const cls = res ? "zocalo-tile done" : isCurrent ? "zocalo-tile active" : "zocalo-tile";
+        const stampCls = idx === animateNewIdx ? " anim-stamp" : "";
+        const cls = (res ? "zocalo-tile done" : isCurrent ? "zocalo-tile active" : "zocalo-tile") + stampCls;
         const inner = res
           ? (m.badge ? `<img src="${m.badge}" alt="${m.nameEs}" />` : `<span>${m.emoji}</span>`)
           : `<span>${idx + 1}</span>`;
@@ -2064,7 +3258,13 @@
       $("bodyPlaying").classList.add("hidden");
       $("bodyReveal").classList.remove("hidden");
 
-      $("revealBadgeBox").style.background = m.bg;
+      const badgeBox = $("revealBadgeBox");
+      badgeBox.style.background = m.bg;
+      badgeBox.classList.remove("anim-medallion", "rare-shine");
+      void badgeBox.offsetWidth;
+      badgeBox.classList.add("anim-medallion");
+      if (tier >= 4) badgeBox.classList.add("rare-shine");
+
       if (m.badge) {
         $("revealImg").src = m.badge;
         $("revealImg").alt = locale === "en" ? m.nameEn : m.nameEs;
@@ -2088,7 +3288,7 @@
       $("revealKmText").style.color = m.accent;
       $("revealFactText").innerHTML = `<strong style="color:var(--co-indigo)">${locale === "en" ? "Did you know?" : "¿Sabías que…?"}</strong> ${locale === "en" ? q.factEn : q.factEs}`;
 
-      const rares = q.answers.filter((a) => a.t === 6).slice(0, 4);
+      const rares = q.answers.filter((a) => a.t === 6).sort(() => Math.random() - 0.5).slice(0, 4);
       $("rareTitle").textContent = locale === "en" ? "🦅 Condor Rarities (+50 km):" : "🦅 Rarezas Cóndor (+50 km):";
       $("rareChips").innerHTML = rares.map((r) => `<span class="rare-chip">${r.l}</span>`).join("");
 
@@ -2096,8 +3296,31 @@
         ? (locale === "en" ? `Next Stage (${stageIdx + 2})` : `Siguiente Etapa (${stageIdx + 2})`)
         : (locale === "en" ? "View Summary" : "Ver Resumen");
 
-      renderJourney();
+      renderJourney(stageIdx);
       updateMap(totalKm);
+      setTimeout(() => burstParticles(tier, badgeBox), 80);
+    }
+
+    function buildSharePayload() {
+      const emojis = results.map((r) => TIERS[r.tier].emoji).join("");
+      const rareCount = results.filter((r) => r.tier >= 5).length;
+      let reached = CHECKPOINTS[0];
+      for (const cp of CHECKPOINTS) if (totalKm >= cp.km) reached = cp;
+
+      const rawName = ($("playerNameInput").value || "").trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s]/g, "").slice(0, 20);
+      if (rawName) savePlayerState({ name: rawName });
+
+      const baseUrl = window.location.origin.startsWith("http")
+        ? `${window.location.origin}${window.location.pathname}`
+        : "https://davej91.github.io/trocha/";
+      const challengeUrl = rawName
+        ? `${baseUrl}?reto=${encodeURIComponent(rawName)}-${totalKm}-${DAILY_NUM}`
+        : `${baseUrl}?reto=TuAmigo-${totalKm}-${DAILY_NUM}`;
+
+      const text = locale === "en"
+        ? `🇨🇴 Trocha #${DAILY_NUM} — ${totalKm} / 350 km\n${emojis}\n📍 Reached ${reached.name} · ${rareCount}/7 ultra-rare\nCan you beat my score? 👉 ${challengeUrl}`
+        : `🇨🇴 Trocha #${DAILY_NUM} — ${totalKm} / 350 km\n${emojis}\n📍 Llegué a ${reached.name} · ${rareCount}/7 rarezas\n¿Me ganas hoy? 👉 ${challengeUrl}`;
+      return { text, challengeUrl };
     }
 
     function showSummary() {
@@ -2110,6 +3333,34 @@
       let reached = CHECKPOINTS[0];
       for (const cp of CHECKPOINTS) if (totalKm >= cp.km) reached = cp;
       $("summaryCheckpoint").innerHTML = `${locale === "en" ? "Checkpoint reached:" : "Parada alcanzada:"} <strong class="display">${reached.name}</strong> (${reached.region})`;
+
+      // Persist daily streak & best score
+      const prev = loadPlayerState();
+      const streak = prev.lastDay === TODAY_STR ? (prev.streak || 1) : (prev.streak || 0) + 1;
+      savePlayerState({ lastDay: TODAY_STR, streak, bestKm: Math.max(prev.bestKm || 0, totalKm) });
+      if (prev.name && !$("playerNameInput").value) $("playerNameInput").value = prev.name;
+
+      // Head-to-head challenge verdict if opened via ?reto=
+      const verdictEl = $("challengeVerdict");
+      if (ACTIVE_CHALLENGE) {
+        const diff = totalKm - ACTIVE_CHALLENGE.km;
+        verdictEl.classList.remove("hidden");
+        if (diff > 0) {
+          verdictEl.textContent = locale === "en"
+            ? `🎉 You beat ${ACTIVE_CHALLENGE.name} by +${diff} km (${totalKm} vs ${ACTIVE_CHALLENGE.km} km)! Send your rematch link back!`
+            : `🎉 ¡Superaste a ${ACTIVE_CHALLENGE.name} por +${diff} km (${totalKm} vs ${ACTIVE_CHALLENGE.km} km)! ¡Devuélvele el reto por WhatsApp!`;
+        } else if (diff === 0) {
+          verdictEl.textContent = locale === "en"
+            ? `🤝 Exact tie with ${ACTIVE_CHALLENGE.name} at ${totalKm} km!`
+            : `🤝 ¡Empate exacto con ${ACTIVE_CHALLENGE.name} en ${totalKm} km!`;
+        } else {
+          verdictEl.textContent = locale === "en"
+            ? `🔥 ${ACTIVE_CHALLENGE.name} won by ${Math.abs(diff)} km (${ACTIVE_CHALLENGE.km} vs ${totalKm} km) — rematch tomorrow!`
+            : `🔥 ${ACTIVE_CHALLENGE.name} ganó por ${Math.abs(diff)} km (${ACTIVE_CHALLENGE.km} vs ${totalKm} km) — ¡pide revancha!`;
+        }
+      } else {
+        verdictEl.classList.add("hidden");
+      }
 
       const eagles = results.filter((r) => r.tier === 6).length;
       $("eldoradoTrophy").classList.toggle("hidden", !(totalKm >= 260 || eagles >= 3));
@@ -2125,25 +3376,33 @@
       }).join("");
 
       playMarimbaChord(6);
+      setTimeout(() => burstParticles(6, $("viewSummary")), 120);
     }
 
     function applyLocaleUi() {
       $("langEs").classList.toggle("active", locale === "es");
       $("langEn").classList.toggle("active", locale === "en");
+      $("headerDayBadge").textContent = `🇨🇴 TROCHA #${DAILY_NUM}`;
+      $("summaryDayTitle").textContent = locale === "en" ? `Trocha #${DAILY_NUM} · Andes to the Caribbean` : `Trocha #${DAILY_NUM} · De los Andes al Caribe`;
       $("taglineText").textContent = locale === "en" ? "Andes, Coffee Axis & Caribbean" : "Andes, Eje Cafetero & Caribe";
-      $("heroDayPill").textContent = locale === "en" ? "Trocha #1 · Today" : "Trocha #1 · Hoy";
-      $("rankText").textContent = locale === "en" ? "Coffee-Trail Hiker" : "Caminante Cafetero";
+      $("heroDayPill").textContent = locale === "en" ? `Trocha #${DAILY_NUM} · Today` : `Trocha #${DAILY_NUM} · Hoy`;
+      const st = loadPlayerState();
+      const streakTxt = st.streak > 1 ? ` · 🔥 ${st.streak}` : "";
+      $("rankText").textContent = (locale === "en" ? "Coffee-Trail Hiker" : "Caminante Cafetero") + streakTxt;
       $("heroDesc").textContent = locale === "en"
-        ? "7 stages from Popayán and the Eje Cafetero to Parque Tayrona — find the rarest valid answer and journey across Colombia."
-        : "7 etapas desde Popayán y el Eje Cafetero hasta el Parque Tayrona — encuentra la respuesta más rara y recorre Colombia por trochas andinas y costas caribeñas.";
+        ? "7 authentic Colombian stages — mecato, telenovelas, regional soups, legends & street slang. Find the rarest answer and challenge your friends!"
+        : "7 etapas bien colombianas — mecato, novelas, sopas regionales, leyendas y jerga callejera. ¡Encuentra la respuesta más rara y reta a tus amigos!";
       $("modeLabel").textContent = relaxed
         ? (locale === "en" ? "Relaxed mode (no timer)" : "Modo relajado (sin reloj)")
         : (locale === "en" ? "25-second mode active" : "Modo 25 segundos activo");
       $("startLabel").textContent = locale === "en" ? "Start Trocha (7 Stages)" : "Empezar Trocha (7 Etapas)";
       $("ladderTitle").textContent = locale === "en" ? "Colombian wildlife & distance per stage" : "Fauna colombiana por etapa (más rara = más kilómetros)";
       $("ladderTap").textContent = locale === "en" ? "Tap any medallion to hear the marimba!" : "¡Toca un medallón para escuchar la marimba!";
-      $("copyShareLabel").textContent = locale === "en" ? "Copy result" : "Copiar resultado";
+      $("challengeNameLabel").textContent = locale === "en" ? "🏆 Your name to challenge friends:" : "🏆 Tu nombre para retar a tus amigos:";
+      $("whatsappLabel").textContent = locale === "en" ? "Challenge on WhatsApp" : "Retar por WhatsApp";
+      $("copyShareLabel").textContent = locale === "en" ? "Copy result + link" : "Copiar resultado + link";
       $("replayLabel").textContent = locale === "en" ? "Play again" : "Jugar otra vez";
+      renderChallengeBanner();
       renderWildlifeGrid();
       updateMap(totalKm);
       if (phase === "playing") renderStage();
@@ -2157,6 +3416,8 @@
     $("btnStart").onclick = () => {
       results = [];
       totalKm = 0;
+      displayedKm = 0;
+      mapRenderedKm = 0;
       stageIdx = 0;
       hintsLeft = 1;
       boostsLeft = 1;
@@ -2175,6 +3436,7 @@
     };
     $("btnMarimba").onclick = () => {
       playMarimbaChord(6);
+      burstParticles(3, $("btnMarimba"));
       showToast("🎶 Marimba de Chonta del Pacífico Colombiano!");
     };
     $("timerBtn").onclick = () => {
@@ -2201,7 +3463,7 @@
     $("btnHint").onclick = () => {
       if (hintsLeft <= 0) return;
       const q = QUESTIONS[stageIdx];
-      const pool = q.answers.filter((a) => a.t === 3 || a.t === 4);
+      const pool = q.answers.filter((a) => a.t === 4 || a.t === 5);
       const pick = pool[Math.floor(Math.random() * pool.length)] || q.answers[0];
       hintsLeft--;
       $("btnHint").disabled = true;
@@ -2254,11 +3516,16 @@
 
     $("btnReplay").onclick = () => $("btnStart").click();
 
+    $("btnWhatsappShare").onclick = () => {
+      const { text } = buildSharePayload();
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      showToast(locale === "en" ? "💬 Opening WhatsApp…" : "💬 Abriendo WhatsApp…");
+    };
+
     $("btnCopyShare").onclick = async () => {
-      const emojis = results.map((r) => TIERS[r.tier].emoji).join("");
-      const text = `Trocha #1 🇨🇴 — ${totalKm} / 350 km\n${emojis}\nDe los Andes al Caribe`;
+      const { text } = buildSharePayload();
       try { await navigator.clipboard.writeText(text); } catch {}
-      showToast(locale === "en" ? "📋 Result copied!" : "📋 ¡Resultado copiado!");
+      showToast(locale === "en" ? "📋 Result & challenge link copied!" : "📋 ¡Resultado y link de reto copiados!");
     };
 
     window.addEventListener("keydown", (e) => {

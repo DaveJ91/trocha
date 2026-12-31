@@ -48,15 +48,19 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 
 ---
 
-## Las 7 Etapas Incluidas (`ES | EN`)
+## Las 7 Etapas Bien Colombianas (`ES | EN` · 778+ respuestas / 1.500+ variantes)
 
-1. **Geografía & Regiones** — Los 32 departamentos de Colombia *(rarezas: Vaupés, Guainía, Vichada, Guaviare, San Andrés)*
-2. **Gastronomía & Antojos** — Platos y antojos típicos *(rarezas: Hormiga Culona, Cuchuco, Envuelto, Cuy, Posta Negra)*
-3. **Música, Ritmos & Artistas** — Ritmos e íconos musicales *(rarezas: Totó la Momposina, Guabina, Chirimía, Petrona Martínez)*
-4. **Frutas Tropicales** — Frutas de plaza de mercado *(rarezas: Borojó, Corozo, Copoazú, Gulupa, Mangostino)*
-5. **Pueblos Patrimonio & Ciudades** — Joyas coloniales y ciudades *(rarezas: Monguí, Jericó, Salamina, Honda, Aguadas)*
-6. **Naturaleza, Parques & Ríos** — Parques nacionales y maravillas *(rarezas: Chiribiquete, Gorgona, Sumapaz, Punta Gallinas, Nuquí)*
-7. **Dichos & Vida Cotidiana** — Expresiones colombianas *(rarezas: Chécheres, Achantado, Enguayabado, Sisas, Pailas)*
+1. **Pueblos, Barrios & Maravillas** — Pueblos Patrimonio, barrios famosos, monumentos y maravillas *(rarezas: Chiribiquete, Cerros de Mavecure, Playa de Belén, Páramo de Ocetá, Cañón del Güejar)*
+2. **Sopas, Amasijos & Sobremesa** — Sopas regionales, amasijos, bebidas y platos típicos *(rarezas: Caldo de Pajarilla, Viudo de Capaz, Rondón, Boronía, Cayeye, Cocido Boyacense)*
+3. **Música, Ferias & Parranda** — Carnavales, festivales, ritmos folclóricos e íconos musicales *(rarezas: Totó la Momposina, Petrona Martínez, Lucho Bermúdez, Chirimía, Fiestas de San Pacho)*
+4. **Tienda de Barrio & Mecato** — Dulces de recreo, mecatos, gaseosas y helados clásicos *(rarezas: Chupiplum, Pin Pop, Súper Hiper Ácido, Galletas Muuu, Kola Hipinto, Gelatina de Pata)*
+5. **Novelas, TV & Infancia** — Telenovelas, programas clásicos y personajes icónicos *(rarezas: Godofredo Cínico Caspa, N.N., Caballo Viejo, Tal Cual, Los Puros Criollos)*
+6. **Fútbol, Ciclismo & Deporte** — Equipos del FPC y leyendas del deporte colombiano *(rarezas: Cochise Rodríguez, Happy Lora, Ximena Restrepo, Helmut Bellingrodt, Marcos Coll)*
+7. **Dichos & Jerga Colombiana** — Expresiones callejeras y jerga regional *(rarezas: Achicopalado, Culebrero, Mandar cáscara, Zumbambico, Dar lora, Colgar los guayos)*
+
+### Retar a tus amigos por WhatsApp (`?reto=`)
+
+Al terminar las 7 etapas, escribe tu nombre y toca **«Retar por WhatsApp»** para enviar tu tarjeta de emojis sin spoilers con un enlace personalizado (`?reto=Camila-248-2`). Cuando tus amigos abran el link, verán tu reto arriba y una comparación cara a cara al terminar.
 
 ---
 
