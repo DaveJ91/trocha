@@ -21,6 +21,8 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 
 ![Trocha — Etapa 2: Pueblo Patrimonio & Chiva Andina](docs/screenshots/trocha-gameplay-chiva.png)
 
+![Trocha — Mapa Panorámico Ilustrado de Colombia](docs/screenshots/trocha-map.png)
+
 ---
 
 ## Diseño & Atmósfera 100 % Colombiana
