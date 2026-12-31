@@ -4590,8 +4590,9 @@
 
     function buildSharePayload() {
       const activeDay = getActiveDailyNum();
-      const emojis = results.map((r) => TIERS[r.tier].emoji).join("");
-      const rareCount = results.filter((r) => r.tier >= 5).length;
+      const r = getActiveRoute();
+      const emojis = results.map((res) => TIERS[res.tier].emoji).join(" ");
+      const rareCount = results.filter((res) => res.tier >= 5).length;
       let reached = CHECKPOINTS[0];
       for (const cp of CHECKPOINTS) if (totalKm >= cp.km) reached = cp;
 
@@ -4606,9 +4607,15 @@
         : `${baseUrl}?reto=TuAmigo-${totalKm}-${activeDay}`;
 
       const text = locale === "en"
-        ? `🇨🇴 Trocha #${activeDay} — ${totalKm} / 350 km\n${emojis}\n📍 Reached ${reached.name} · ${rareCount}/7 ultra-rare\nCan you beat my score? 👉 ${challengeUrl}`
-        : `🇨🇴 Trocha #${activeDay} — ${totalKm} / 350 km\n${emojis}\n📍 Llegué a ${reached.name} · ${rareCount}/7 rarezas\n¿Me ganas hoy? 👉 ${challengeUrl}`;
+        ? `🇨🇴 Trocha #${activeDay} (${r.shortEn}) — ${totalKm} / 350 km\n${emojis}\n📍 Reached ${reached.name} · ${rareCount}/7 ultra-rare\nCan you beat my score? 👉 ${challengeUrl}`
+        : `🇨🇴 Trocha #${activeDay} (${r.shortEs}) — ${totalKm} / 350 km\n${emojis}\n📍 Llegué a ${reached.name} · ${rareCount}/7 rarezas\n¿Me ganas hoy? 👉 ${challengeUrl}`;
       return { text, challengeUrl };
+    }
+
+    function openWhatsApp(text) {
+      // Use api.whatsapp.com/send instead of wa.me — wa.me corrupts 4-byte UTF-8 emojis on Desktop/Web redirect
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
     }
 
     function buildSuggestionsText(list) {
@@ -4640,9 +4647,10 @@
       $("viewJourney").classList.add("hidden");
       $("viewStageCard").classList.add("hidden");
       $("viewSummary").classList.remove("hidden");
+      const r = getActiveRoute();
       $("summaryDayTitle").textContent = locale === "en"
-        ? `Trocha #${activeDay} · Andes to the Caribbean`
-        : `Trocha #${activeDay} · De los Andes al Caribe`;
+        ? `Trocha #${activeDay} · ${r.shortEn}`
+        : `Trocha #${activeDay} · ${r.shortEs}`;
       $("summaryKm").textContent = `${totalKm} km`;
 
       let reached = CHECKPOINTS[0];
@@ -4928,7 +4936,7 @@
 
     $("btnSendSuggestionsWa").onclick = () => {
       const txt = buildSuggestionsText(roundSuggestions);
-      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+      openWhatsApp(txt);
       showToast(locale === "en" ? "💬 Opening WhatsApp…" : "💬 Abriendo WhatsApp…");
     };
     $("btnSendSuggestionsGh").onclick = () => {
@@ -5016,7 +5024,7 @@
 
     $("btnWhatsappShare").onclick = () => {
       const { text } = buildSharePayload();
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      openWhatsApp(text);
       showToast(locale === "en" ? "💬 Opening WhatsApp…" : "💬 Abriendo WhatsApp…");
     };
 
