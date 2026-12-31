@@ -658,17 +658,131 @@
       padding: 6px 6px 6px 12px;
     }
     .coffee-emblem {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: #1f1b18;
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: #fff7e6;
       border: 1.5px solid var(--co-yellow);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      padding: 3px;
       flex-shrink: 0;
     }
+    .coffee-emblem img { width: 34px; height: 34px; object-fit: contain; display: block; }
+    .mini-art-icon { height: 22px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .chiva-banner-icon { height: 28px; width: auto; object-fit: contain; display: block; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28)); }
+    .trophy-art { width: 54px; height: 54px; object-fit: contain; display: block; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35)); }
+
+    /* "That should count!" ("¡Eso debería valer!") inline button & summary box */
+    .helper-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .suggest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #fff6d9;
+      border: 1.5px solid var(--co-ochre);
+      color: #6b4104;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), background-color 0.16s ease;
+    }
+    .suggest-btn:hover { background: #ffeaa8; transform: translate3d(0, -1px, 0); }
+    .suggest-btn.sent {
+      background: #e3f4ec;
+      border-color: var(--co-emerald);
+      color: #104e37;
+      cursor: default;
+      transform: none;
+    }
+    .suggestions-summary-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 251, 242, 0.12);
+      border: 1.5px dashed rgba(245, 200, 56, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Once-a-day Daily Lock Box & Midnight Countdown */
+    .daily-locked-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #e7f5ee 0%, #fff7e6 100%);
+      border: 2px solid var(--co-emerald);
+      margin-bottom: 18px;
+    }
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 251, 242, 0.14);
+      border: 1.5px solid rgba(245, 200, 56, 0.45);
+      color: var(--co-yellow);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Subtle Colombian Footer & Testing Mode Bar */
+    .trocha-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 251, 242, 0.78);
+      border: 1.5px solid var(--co-line);
+      font-size: 12px;
+      color: var(--co-muted);
+    }
+    .test-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff6d9;
+      border: 2px dashed var(--co-terracotta);
+      font-size: 12px;
+      color: #6b2619;
+      font-weight: 700;
+    }
+    .test-bar-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .test-chip-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1.5px solid #c83e2b;
+      background: var(--co-adobe);
+      color: #8c2417;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .test-chip-btn:hover { background: #fcebe8; }
     .finca-input {
       flex: 1;
       width: 100%;
@@ -1305,7 +1419,8 @@
             <span class="tag tag-indigo">De los Andes al Caribe · 350 km</span>
           </div>
           <span class="tag tag-indigo">
-            ☕ <span id="rankText">Caminante Cafetero</span>
+            <img src="art/cafe-finca-icon.webp" alt="" class="mini-art-icon" />
+            <span id="rankText">Caminante Cafetero</span>
           </span>
         </div>
 
@@ -1326,7 +1441,22 @@
       <div class="wayuu-ribbon" aria-hidden="true"></div>
 
       <div class="hero-body">
-        <div class="hero-controls">
+        <!-- Shown automatically when today's unique daily puzzle is already completed (and Test Mode is off) -->
+        <div id="dailyLockedBox" class="daily-locked-box hidden">
+          <div>
+            <div class="display" style="font-size:17px;color:var(--co-indigo)" id="dailyLockedTitle">
+              ✓ ¡Ya completaste la Trocha de hoy!
+            </div>
+            <div style="font-size:13px;color:#3d4d44;margin-top:2px" id="dailyLockedSub">
+              Próxima Trocha en <span class="mono" id="landingCountdown" style="font-weight:700;color:var(--co-terracotta)">--:--:--</span> (hora Colombia)
+            </div>
+          </div>
+          <button type="button" class="btn btn-emerald" id="btnViewTodayResult">
+            📊 <span id="viewTodayLabel">Ver mi resultado de hoy</span>
+          </button>
+        </div>
+
+        <div class="hero-controls" id="heroControlsRow">
           <button type="button" class="btn btn-mode" id="btnModeToggle">
             ⏱️ <span id="modeLabel">Modo 25 segundos activo</span>
           </button>
@@ -1357,8 +1487,9 @@
             <strong id="kmVal">0</strong>
             <span class="max">/ 350</span>
           </div>
-          <span style="font-size:12.5px;color:#f7eedb;font-weight:600" id="routeNameLabel">
-            🚌 Ruta de la Chiva · Andes → Caribe
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#f7eedb;font-weight:600" id="routeNameLabel">
+            <img src="art/chiva-mini.webp" alt="" class="chiva-banner-icon" />
+            <span>Ruta de la Chiva · Andes → Caribe</span>
           </span>
         </div>
         <span class="tag tag-gold" id="questPill">🎯 Misión: Jaguar o Cóndor</span>
@@ -1431,7 +1562,9 @@
         <form id="answerForm">
           <div class="finca-input-plaque">
             <div class="finca-input-inner">
-              <div class="coffee-emblem" aria-hidden="true">☕</div>
+              <div class="coffee-emblem" aria-hidden="true">
+                <img src="art/cafe-finca-icon.webp" alt="" />
+              </div>
               <input
                 type="text"
                 id="answerInput"
@@ -1449,7 +1582,12 @@
           </div>
 
           <div class="helper-row">
-            <span id="helperMsg">El primer acierto queda fijo · ¡Fallar no cuesta nada!</span>
+            <div class="helper-left">
+              <span id="helperMsg">El primer acierto queda fijo · ¡Fallar no cuesta nada!</span>
+              <button type="button" class="suggest-btn hidden" id="btnSuggestCount">
+                🙋 <span id="suggestCountLabel">¡Eso debería valer!</span>
+              </button>
+            </div>
             <div class="lifelines">
               <button type="button" class="boost-btn" id="btnBoost">⚡ Café Boost (1)</button>
               <button type="button" class="text-btn" id="btnHint">🧭 Pista (1)</button>
@@ -1526,8 +1664,8 @@
             </div>
             <div style="font-size:14.5px;margin-top:4px" id="summaryCheckpoint"></div>
           </div>
-          <div id="eldoradoTrophy" class="hidden" style="background:rgba(255,251,242,0.14);border:1.5px solid var(--co-yellow);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px">
-            <span style="font-size:30px">✨🐸</span>
+          <div id="eldoradoTrophy" class="hidden" style="background:rgba(255,251,242,0.14);border:1.5px solid var(--co-yellow);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:10px">
+            <img src="art/trophy-eldorado.webp" alt="Leyenda El Dorado" class="trophy-art" />
             <div>
               <div class="display" style="font-size:14px;color:var(--co-yellow)">¡Leyenda El Dorado!</div>
               <div style="font-size:11px;color:#f7eedb">260+ km o 3× Cóndor</div>
@@ -1552,15 +1690,33 @@
           />
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <div id="suggestionsSummaryBox" class="suggestions-summary-box hidden">
+          <div style="font-size:12.5px;font-weight:700;color:var(--co-yellow)" id="suggestionsSummaryTitle">
+            🙋 Respuestas que propusiste («¡Eso debería valer!»):
+          </div>
+          <div id="suggestionsSummaryList" style="font-size:12.5px;color:#f7eedb;line-height:1.45"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn-whatsapp" id="btnSendSuggestionsWa" style="padding:7px 14px;font-size:12.5px">
+              💬 <span id="sendSugWaLabel">Enviar sugerencias por WhatsApp</span>
+            </button>
+            <button type="button" class="btn" id="btnSendSuggestionsGh" style="padding:7px 14px;font-size:12.5px;background:rgba(255,251,242,0.16);color:var(--co-adobe);border-color:rgba(245,200,56,0.45)">
+              📝 <span id="sendSugGhLabel">Enviar en GitHub</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
           <button type="button" class="btn btn-whatsapp" id="btnWhatsappShare">
             💬 <span id="whatsappLabel">Retar por WhatsApp</span>
           </button>
           <button type="button" class="btn" id="btnCopyShare" style="background:var(--co-yellow);color:#1a1612;border-color:#1a1612">
             📋 <span id="copyShareLabel">Copiar resultado + link</span>
           </button>
-          <button type="button" class="btn" id="btnReplay" style="background:rgba(255,251,242,0.14);color:var(--co-adobe);border-color:rgba(255,251,242,0.3)">
-            ↺ <span id="replayLabel">Jugar otra vez</span>
+          <span class="countdown-pill" id="summaryCountdownPill">
+            ⏳ <span id="summaryCountdownLabel">Próxima Trocha:</span> <strong id="summaryCountdown">--:--:--</strong>
+          </span>
+          <button type="button" class="btn hidden" id="btnReplay" style="background:rgba(255,251,242,0.14);color:var(--co-adobe);border-color:rgba(255,251,242,0.3)">
+            ↺ <span id="replayLabel">Jugar otra vez (Pruebas)</span>
           </button>
         </div>
       </div>
@@ -1572,7 +1728,9 @@
     <section class="fachada-card adobe-wall">
       <div class="map-header">
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="width:32px;height:32px;border-radius:8px;background:var(--co-yellow);color:#1a1612;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">🗺️</span>
+          <span style="width:44px;height:34px;border-radius:8px;background:rgba(255,251,242,0.14);border:1.5px solid rgba(245,200,56,0.45);display:inline-flex;align-items:center;justify-content:center;padding:2px">
+            <img src="art/chiva-mini.webp" alt="" style="height:24px;width:auto;object-fit:contain" />
+          </span>
           <div>
             <div class="display" style="font-size:16px;color:var(--co-adobe)" id="mapTitle">
               Ruta de los Andes al Caribe
@@ -1683,6 +1841,31 @@
         </svg>
       </div>
     </section>
+
+    <!-- Testing Mode Toolbar (hidden for normal players; unlocked via ?test=1 or footer button) -->
+    <div id="testModeBar" class="test-bar hidden">
+      <span id="testModeStatus">🧪 Modo Pruebas ACTIVO · Repetición ilimitada</span>
+      <div class="test-bar-actions">
+        <button type="button" class="test-chip-btn" id="btnTestPrevDay">◀ Día anterior</button>
+        <button type="button" class="test-chip-btn" id="btnTestNextDay">Siguiente día ▶</button>
+        <button type="button" class="test-chip-btn" id="btnTestReplay">↺ Repetir ahora</button>
+        <button type="button" class="test-chip-btn" id="btnTestResetDay">🗑️ Borrar intento hoy</button>
+        <button type="button" class="test-chip-btn" id="btnTestSuggestions">📋 Ver sugerencias (<span id="testSugCount">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- Handcrafted Colombian Footer -->
+    <footer class="trocha-footer">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="art/chiva-mini.webp" alt="" style="height:24px;width:auto;object-fit:contain" />
+        <span id="footerCopy"><strong>Trocha</strong> · Reto diario único (hora Colombia) · Hecho con cariño para Colombia</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="text-btn" id="btnToggleTestMode" style="font-size:11.5px">
+          🧪 Modo Pruebas
+        </button>
+      </div>
+    </footer>
   </main>
 
   <script>
@@ -1748,7 +1931,7 @@
     // 2. COLOMBIAN WILDLIFE MEDALLIONS, CHECKPOINTS, SCENES & 7 QUESTIONS
     // =========================================================================
     const TIERS = {
-      0: { emoji: "🌫️", badge: null, km: 0, nameEs: "Perdido en la neblina", nameEn: "Lost in the Mist", subEs: "Sin acierto", subEn: "No match", bg: "#f3ead6", ink: "#5d5548", accent: "#7c7364" },
+      0: { emoji: "🌫️", badge: "art/badges/neblina.webp", km: 0, nameEs: "Perdido en la neblina", nameEn: "Lost in the Mist", subEs: "Sin acierto", subEn: "No match", bg: "#f3ead6", ink: "#5d5548", accent: "#7c7364" },
       1: { emoji: "🐦", badge: "art/badges/copeton.webp", km: 5, nameEs: "Copetón", nameEn: "Andean Sparrow", subEs: "Muy común · Parques de Bogotá", subEn: "Very common · Bogotá parks", bg: "#fdf2ea", ink: "#8f341b", accent: "#c85b2b" },
       2: { emoji: "🦎", badge: "art/badges/iguana.webp", km: 12, nameEs: "Iguana Verde", nameEn: "Caribbean Iguana", subEs: "Popular · Plazas de Cartagena", subEn: "Popular · Cartagena plazas", bg: "#e6f5ee", ink: "#12523a", accent: "#1a6e4e" },
       3: { emoji: "🦜", badge: "art/badges/guacamaya.webp", km: 20, nameEs: "Guacamaya", nameEn: "Scarlet Macaw", subEs: "Medio · Llanos & Amazonía", subEn: "Medium · Llanos & Amazon", bg: "#fcebe8", ink: "#8c2417", accent: "#c83e2b" },
@@ -1780,7 +1963,7 @@
     // Helper to build comprehensive answer objects compactly: [label, tier, aliases?]
     const A = (l, t, a) => (a ? { l, t, a } : { l, t });
 
-    const QUESTIONS = [
+    const SET_A = [
       // =======================================================================
       // ETAPA 1 — PUEBLOS, BARRIOS, MONUMENTOS & MARAVILLAS DE COLOMBIA (96+)
       // =======================================================================
@@ -1906,6 +2089,22 @@
           A("Tierra Bomba", 6),
           A("Río Guatapurí", 6, ["Guatapuri"]),
           A("Cañón del Güejar", 6, ["Guejar", "Rio Guejar"]),
+          A("El Rodadero", 2, ["Rodadero"]),
+          A("Taganga", 3),
+          A("Buritaca", 4),
+          A("Lago Calima", 3, ["Calima"]),
+          A("Ventana al Mundo", 3, ["Aleta del Tiburon"]),
+          A("Malecón del Río", 3, ["Gran Malecon", "Malecon de Barranquilla"]),
+          A("Estadio Metropolitano", 3, ["El Campin", "Atanasio Girardot", "Pascual Guerrero"]),
+          A("Teusaquillo", 4, ["Suba", "Cedritos", "Chico", "Rosales"]),
+          A("Parque Arví", 4, ["Parque Arvi", "Parque Explora", "Jardin Botanico"]),
+          A("Tolú", 4, ["Tolu", "Covenas", "Rincon del Mar"]),
+          A("Suesca", 4, ["Chia", "Sopo", "La Calera", "Melgar", "Girardot", "Villeta"]),
+          A("India Catalina", 4, ["Zapatos Viejos"]),
+          A("Río Claro", 5, ["Rio Claro", "San Cipriano", "Juanchaco", "Ladrilleros"]),
+          A("Volcán Galeras", 5, ["Galeras", "Volcan Purace", "Purace", "Nevado del Huila"]),
+          A("Ensenada de Utría", 6, ["Utria", "Parque Utria"]),
+          A("Puente de Occidente", 6, ["Puente Pumarejo"]),
         ],
       },
 
@@ -2034,6 +2233,17 @@
           A("Mojojoy", 6),
           A("Capirota", 6, ["Capirotada"]),
           A("Esponjado de Curuba", 6, ["Curuba"]),
+          A("Salchipapa", 2, ["Salchipapas"]),
+          A("Chuzo Desgranado", 3, ["Desgranado", "Mazorcada"]),
+          A("Chocolate Santafereño", 2, ["Chocolate con Queso"]),
+          A("Suero Costeño", 3, ["Suero", "Queso Costeno", "Queso Campesino", "Queso Paipa"]),
+          A("Limonada de Coco", 2, ["Limonada Cerezada", "Guarapo"]),
+          A("Sudado de Pollo", 2, ["Sudado de Carne", "Sudado", "Pollo Asado"]),
+          A("Bistec a Caballo", 3, ["Lengua en Salsa", "Higado Encebollado"]),
+          A("Trucha al Ajillo", 3, ["Trucha", "Trucha Arcoiris", "Cachama", "Bocachico"]),
+          A("Tinto", 1, ["Cafe Tinto", "Pintadito"]),
+          A("Roscón de Bocadillo", 3, ["Roscon", "Roscon de Arequipe", "Milhoja", "Tres Leches"]),
+          A("Bollo de Angelito", 5, ["Bollo de Queso"]),
         ],
       },
 
@@ -2172,6 +2382,18 @@
           A("Festival de Bandolas", 6, ["Bandola"]),
           A("Fiestas de San Pacho", 6, ["San Pacho"]),
           A("Festival de la Tigra", 6),
+          A("Noche de Velitas", 2, ["Dia de las Velitas", "Alumbrados de Medellin"]),
+          A("Fiestas de San Pedro", 3, ["San Pedro", "Festival del Bambuco", "San Juan"]),
+          A("Hay Festival", 4, ["Festival de Cine de Cartagena", "Cordillera Festival", "La Solar"]),
+          A("Piso 21", 2, ["Ventino", "Timo", "Timø"]),
+          A("Jhonny Rivera", 3, ["Pipe Bueno", "Luis Alfonso", "Alzate", "Jhon Alex Castano", "Charrito Negro"]),
+          A("Fanny Lu", 3, ["Maia", "Marbelle", "Adriana Lucia", "Martina La Peligrosa"]),
+          A("Kraken", 4, ["Ekhymosis", "Doctor Krapula", "Don Tetto", "Superlitio", "Diamante Electrico"]),
+          A("Alcolirykoz", 4, ["Nanpa Basico", "LosPetitFellas", "La 33", "Orquesta La 33"]),
+          A("Mr Black", 4, ["Kevin Florez", "Twister El Rey", "Bazurto All Stars"]),
+          A("Los Gaiteros de San Jacinto", 5, ["Gaiteros de San Jacinto", "Sexteto Tabala"]),
+          A("Cholo Valderrama", 5, ["Orlando El Cholo Valderrama", "Walter Silva", "Aries Vigoth"]),
+          A("Edson Velandia", 6, ["Velandia y la Tigra", "Ondatropica", "Romperayo", "Marta Gomez"]),
         ],
       },
 
@@ -2308,6 +2530,16 @@
           A("Liberales", 6, ["Liberal"]),
           A("Chocorramo Mini", 6, ["Torta Negra", "Ponque Envigado"]),
           A("Oblea con Mora", 6, ["Gela", "Gelatina de Pata"]),
+          A("Papas de Pollo", 2, ["Papas Naturales", "Papas BBQ", "Rizadas", "Golpe", "Yupi"]),
+          A("Tosti Empanadas", 3, ["Tosti", "Tosti Arepas", "Tosti Nachos"]),
+          A("Salchichón Cervecero", 3, ["Salchichon", "Frijoles Zenu", "Atun Van Camps"]),
+          A("Vive 100", 2, ["Speed Max", "Agua Brisa", "Agua Cristal", "Quatro"]),
+          A("Cerveza Andina", 3, ["Andina", "BBC", "Bogota Beer Company", "Costenita"]),
+          A("Aguardiente Amarillo", 3, ["Amarillo de Manzanares", "Aguardiente Cristal", "Blanco del Valle", "Tapa Azul"]),
+          A("Chocolate Corona", 2, ["Chocolate Sol", "Chocolate Luker", "Panela"]),
+          A("Viche", 5, ["Chirrinchi", "Ron Santa Fe", "Ron Medellin"]),
+          A("Melcocha", 4, ["Alfenique", "Churro"]),
+          A("Cremino", 5, ["Chocolatina Italo", "Italo", "Muibon", "Galletas Chiky"]),
         ],
       },
 
@@ -2437,6 +2669,19 @@
           A("El Precio es Correcto", 6, ["Concéntrese", "Concentrese"]),
           A("La Tele Letal", 6, ["Martin de Francisco", "Santiago Moure"]),
           A("Chichila Navia", 6, ["Danna Garcia", "Marlon Moreno"]),
+          A("Frailejón Ernesto Pérez", 2, ["Frailejon", "Ernesto Perez"]),
+          A("Juanpis González", 3, ["Juanpis", "Alejandro Riano"]),
+          A("La Gorda Fabiola", 2, ["Gorda Fabiola", "Polilla"]),
+          A("Noticias Caracol", 2, ["Noticias RCN", "Septimo Dia", "Los Informantes", "La Red", "Dia a Dia"]),
+          A("Cien Años de Soledad", 2, ["Cien Anos de Soledad"]),
+          A("Pálpito", 3, ["Palpito", "La Primera Vez", "El Robo del Siglo", "Distrito Salvaje"]),
+          A("La Ley del Corazón", 3, ["A Corazon Abierto", "El Capo", "La Reina del Sur"]),
+          A("Claudia Bahamón", 3, ["Claudia Bahamon", "Jorge Rausch", "Nicolas de Zubiria"]),
+          A("Tulio Recomienda", 3, ["La Granja del Borrego", "Los Montaneros", "Nubia e Hijos"]),
+          A("El Paseo", 3, ["Dago Garcia", "La Pena Maxima", "Pajaros de Verano", "Monos"]),
+          A("Ricardo Quevedo", 4, ["Cejas Pobladas", "Liss Pereira", "Frank Martinez", "Boyacoman"]),
+          A("Señal Colombia", 4, ["Citytv", "Teleantioquia", "Telepacifico", "Telecaribe"]),
+          A("Guillermina y Candelario", 5, ["Cevichica"]),
         ],
       },
 
@@ -2560,6 +2805,21 @@
           A("Giovanny Urshela", 6, ["Gio Urshela", "Jose Quintana"]),
           A("Cortuluá", 6, ["Cortulua", "Internacional de Palmira", "Bogota FC", "Tigres"]),
           A("Boca Juniors de Cali", 6, ["Orsomarso", "Leones"]),
+          A("Jhon Durán", 2, ["Jhon Duran", "Jhon Jader Duran"]),
+          A("Juan Fernando Quintero", 2, ["Juanfer Quintero", "Juanfer"]),
+          A("Dayro Moreno", 2, ["Teofilo Gutierrez", "Teo Gutierrez", "Carlos Bacca"]),
+          A("Víctor Hugo Aristizábal", 3, ["Aristizabal", "Juan Pablo Angel", "Ivan Valenciano"]),
+          A("Andrés Escobar", 3, ["Andres Escobar", "Pacho Maturana", "Bolillo Gomez", "Jose Pekerman", "Nestor Lorenzo"]),
+          A("Duván Zapata", 3, ["Duvan Zapata", "Luis Muriel", "Rafael Santos Borre", "Miguel Borja", "Jhon Cordoba"]),
+          A("Davinson Sánchez", 3, ["Davinson Sanchez", "Jefferson Lerma", "Johan Mojica", "Santiago Arias"]),
+          A("Anthony de Ávila", 4, ["El Pipa de Avila", "Pipa de Avila", "Carlos Sanchez", "La Roca Sanchez"]),
+          A("Mackalister Silva", 4, ["Leo Castro", "Adrian Ramos", "Hugo Rodallega", "Macnelly Torres"]),
+          A("David Alonso", 4, ["Sebastian Montoya", "Daniel Galan", "Emiliana Arango"]),
+          A("Tejo", 3, ["Turmeque", "Microfutbol", "Jhon Pinilla"]),
+          A("Miguel Ángel López", 4, ["Superman Lopez", "Einer Rubio", "Jarlinson Pantano"]),
+          A("Ramón Hoyos", 5, ["Ramon Hoyos", "Efrain Forero", "Zipa Forero", "Rafael Antonio Nino"]),
+          A("Jossimar Calvo", 5, ["Flor Denis Ruiz", "Fabriana Arias", "Pedro Causil"]),
+          A("Rodrigo Valdés", 6, ["Rocky Valdes", "Fidel Bassa", "Eleider Alvarez", "Orlando Cabrera"]),
         ],
       },
 
@@ -2696,12 +2956,802 @@
           A("A otro perro con ese hueso", 6),
           A("Más perdido que el hijo de Lindbergh", 6, ["Hijo de Lindbergh"]),
           A("No hay cama pa tanta gente", 6),
+          A("Arrunchis", 2, ["Arruncharse", "Arrunchado"]),
+          A("A lo bien", 2, ["A la fija", "Breve", "Al pelo", "Full"]),
+          A("Mamar gallo", 2, ["Mamagallista", "Comer cuento"]),
+          A("Pilas", 2, ["En la juega", "Estar mosca", "Mosca"]),
+          A("Cachaco", 2, ["Paisa", "Costeno", "Rolo", "Valluno", "Pastuso"]),
+          A("Carreta", 3, ["Echar carreta", "Echar paja", "Paja"]),
+          A("Rebusque", 3, ["Rebuscar"]),
+          A("Buena papa", 3, ["Que nota", "Nota"]),
+          A("Tombo", 3, ["Chuzo", "Caleta", "Caleto"]),
+          A("Lambón", 3, ["Lambon", "Echar cepillo", "Conchudo"]),
+          A("Embarrarla", 3, ["Embarrada", "Meter la pata", "Cagarla"]),
+          A("Aguantar filo", 3, ["Filo", "Juma", "Jumo"]),
+          A("Nea", 3, ["Bichota", "Garbimba", "Peye"]),
+          A("De chepa", 4, ["Chepa", "De chiripa", "Chiripa"]),
+          A("Cosiampirulo", 4, ["Cosianfiro", "Coso"]),
+          A("Berriondo", 4, ["Emberracado", "Embolatado", "Encartado"]),
+          A("Asarado", 4, ["Azarado", "Asarar", "Escamado"]),
+          A("Ni de fundas", 4, ["Ni por el berraco", "Ni riesgo"]),
+          A("Pelar el cobre", 5, ["Pelar el diente", "Dar sopa y seco"]),
+          A("Correr la teja", 5, ["Bajarse del bus", "Llevar del bulto"]),
+          A("Atarván", 5, ["Atarvan", "Atembado", "Atenido", "Mojigato"]),
+          A("Culicagado", 5, ["Lavaperros", "Comer vidrio", "Matar tigre"]),
+        ],
+      },
+    ];
+
+
+    // =========================================================================
+    // SET B — 7 MORE DEEP COLOMBIAN TOPICS (DAILY ROTATION = 14 UNIQUE CARDS!)
+    // =========================================================================
+    const SET_B = [
+      // SLOT 1B — DEPARTAMENTOS, CIUDADES & REGIONES DE COLOMBIA (100+)
+      {
+        id: "co-b1", scene: "cocora",
+        catEs: "Departamentos & Ciudades", catEn: "Departments & Cities",
+        promptEs: "Nombra un departamento, ciudad capital o municipio emblemático de Colombia",
+        promptEn: "Name one of Colombia's 32 departments, capitals, or iconic towns",
+        factEs: "Colombia se divide en 32 departamentos y 1.104 municipios repartidos en 6 regiones naturales: Andina, Caribe, Pacífica, Orinoquía, Amazonía e Insular.",
+        factEn: "Colombia spans 32 departments and 1,104 municipalities across 6 natural regions: Andean, Caribbean, Pacific, Orinoquía, Amazon, and Insular.",
+        answers: [
+          A("Bogotá", 1, ["Bogota", "Santa Fe de Bogota"]),
+          A("Medellín", 1, ["Medellin"]),
+          A("Cali", 1, ["Santiago de Cali"]),
+          A("Cartagena", 1, ["Cartagena de Indias"]),
+          A("Barranquilla", 1),
+          A("Antioquia", 1),
+          A("Cundinamarca", 1),
+          A("Valle del Cauca", 1, ["Valle"]),
+          A("Santa Marta", 2),
+          A("Bucaramanga", 2),
+          A("Pereira", 2),
+          A("Manizales", 2),
+          A("Armenia", 2),
+          A("Cúcuta", 2, ["Cucuta"]),
+          A("Ibagué", 2, ["Ibague"]),
+          A("Villavicencio", 2),
+          A("Pasto", 2),
+          A("Santander", 2),
+          A("Boyacá", 2, ["Boyaca"]),
+          A("Bolívar", 2, ["Bolivar"]),
+          A("Atlántico", 2, ["Atlantico"]),
+          A("Quindío", 2, ["Quindio"]),
+          A("Risaralda", 2),
+          A("Caldas", 2),
+          A("Magdalena", 2),
+          A("Neiva", 3),
+          A("Popayán", 3, ["Popayan"]),
+          A("Montería", 3, ["Monteria"]),
+          A("Valledupar", 3),
+          A("Sincelejo", 3),
+          A("Tunja", 3),
+          A("Riohacha", 3),
+          A("Palmira", 3),
+          A("Buenaventura", 3),
+          A("Bello", 3),
+          A("Itagüí", 3, ["Itagui"]),
+          A("Soacha", 3),
+          A("Soledad", 3),
+          A("Floridablanca", 3),
+          A("Barrancabermeja", 3),
+          A("Tolima", 3),
+          A("Huila", 3),
+          A("Nariño", 3, ["Narino"]),
+          A("Cauca", 3),
+          A("Meta", 3),
+          A("La Guajira", 3, ["Guajira"]),
+          A("Córdoba", 3, ["Cordoba"]),
+          A("Cesar", 3),
+          A("Yopal", 4),
+          A("Florencia", 4),
+          A("Quibdó", 4, ["Quibdo"]),
+          A("Leticia", 4),
+          A("Mocoa", 4),
+          A("Arauca", 4),
+          A("Sogamoso", 4),
+          A("Duitama", 4),
+          A("Tuluá", 4, ["Tulua"]),
+          A("Cartago", 4),
+          A("Buga", 4, ["Guadalajara de Buga"]),
+          A("Girardot", 4),
+          A("Zipaquirá", 4, ["Zipaquira"]),
+          A("Chía", 4, ["Chia"]),
+          A("Rionegro", 4),
+          A("Apartadó", 4, ["Apartado"]),
+          A("Turbo", 4),
+          A("Tumaco", 4),
+          A("Ipiales", 4),
+          A("Pitalito", 4),
+          A("Ocaña", 4, ["Ocana"]),
+          A("Pamplona", 4),
+          A("Norte de Santander", 4),
+          A("Casanare", 4),
+          A("Sucre", 4),
+          A("Chocó", 4, ["Choco"]),
+          A("Caquetá", 4, ["Caqueta"]),
+          A("Putumayo", 4),
+          A("Amazonas", 4),
+          A("San Andrés", 4, ["San Andres", "San Andres y Providencia"]),
+          A("Maicao", 5),
+          A("Uribia", 5),
+          A("Magangué", 5, ["Magangue"]),
+          A("Aguachica", 5),
+          A("Espinal", 5, ["El Espinal"]),
+          A("Fusagasugá", 5, ["Fusagasuga"]),
+          A("Facatativá", 5, ["Facatativa"]),
+          A("Mosquera", 5),
+          A("Funza", 5),
+          A("Cajicá", 5, ["Cajica"]),
+          A("Dosquebradas", 5),
+          A("Santa Rosa de Cabal", 5),
+          A("Chinchiná", 5, ["Chinchina"]),
+          A("Calarcá", 5, ["Calarca"]),
+          A("Yumbo", 5),
+          A("Jamundí", 5, ["Jamundi"]),
+          A("Caucasia", 5),
+          A("Puerto Berrío", 5, ["Puerto Berrio"]),
+          A("San José del Guaviare", 5, ["Guaviare"]),
+          A("Mitú", 6, ["Mitu", "Vaupes"]),
+          A("Inírida", 6, ["Inirida", "Puerto Inirida", "Guainia"]),
+          A("Puerto Carreño", 6, ["Puerto Carreno", "Vichada"]),
+          A("Puerto Asís", 6, ["Puerto Asis"]),
+          A("Puerto Gaitán", 6, ["Puerto Gaitan"]),
+          A("Puerto López", 6, ["Puerto Lopez"]),
+          A("Acacías", 6, ["Acacias"]),
+          A("Garzón", 6, ["Garzon"]),
+          A("La Dorada", 6),
+          A("Sevilla", 6),
+          A("Riosucio", 6),
+          A("Pijao", 6),
+          A("Marsella", 6),
+          A("Zapatoca", 6),
+          A("Curití", 6, ["Curiti"]),
+          A("Charalá", 6, ["Charala"]),
+          A("Vélez", 6, ["Velez"]),
+          A("San Bernardo del Viento", 6),
+          A("Necoclí", 6, ["Necocli"]),
+        ],
+      },
+
+      // SLOT 2B — DESAYUNOS, BEBIDAS TÍPICAS & POSTRES COLOMBIANOS (86+)
+      {
+        id: "co-b2", scene: "fonda",
+        catEs: "Desayunos, Bebidas & Postres", catEn: "Breakfasts, Drinks & Sweets",
+        promptEs: "Nombra un desayuno, bebida típica o postre tradicional de Colombia",
+        promptEn: "Name a traditional Colombian breakfast, drink, or classic dessert",
+        factEs: "Desde el chocolate santafereño con queso derretido adentro hasta la lulada caleña y las brevas con arequipe, la mesa colombiana se disfruta a toda hora.",
+        factEn: "From Bogotá hot chocolate with melted cheese inside to Cali's icy lulada and figs with arequipe, Colombian treats shine all day long.",
+        answers: [
+          A("Tinto", 1, ["Cafe Tinto", "Cafe"]),
+          A("Aguapanela", 1, ["Agua de Panela", "Aguapanela con Queso"]),
+          A("Chocolate", 1, ["Chocolate Santafereño", "Chocolate con Queso", "Chocolate Caliente"]),
+          A("Arepa con Queso", 1, ["Arepa", "Arepa con Huevo"]),
+          A("Buñuelo", 1, ["Bunuelo", "Bunuelos"]),
+          A("Natilla", 1),
+          A("Oblea", 1, ["Obleas"]),
+          A("Calentado", 2, ["Calentao"]),
+          A("Huevos Pericos", 2, ["Huevos Perico"]),
+          A("Changua", 2),
+          A("Caldo de Costilla", 2),
+          A("Arequipe", 2, ["Dulce de Leche"]),
+          A("Arroz con Leche", 2),
+          A("Avena", 2, ["Avena Cubana", "Avena Fria"]),
+          A("Lulada", 2),
+          A("Cholado", 2, ["Cholao"]),
+          A("Salpicón", 2, ["Salpicon"]),
+          A("Limonada de Coco", 2),
+          A("Pandebono", 2, ["Pan de Bono"]),
+          A("Almojábana", 2, ["Almojabana"]),
+          A("Tamal", 2),
+          A("Merengón", 3, ["Merengon"]),
+          A("Brevas con Arequipe", 3, ["Brevas"]),
+          A("Cuajada con Melao", 3, ["Cuajada con Melado", "Cuajada"]),
+          A("Postre de Natas", 3),
+          A("Milhoja", 3),
+          A("Tres Leches", 3, ["Postre de Tres Leches"]),
+          A("Canelazo", 3),
+          A("Refajo", 3),
+          A("Limonada Cerezada", 3),
+          A("Limonada de Panela", 3),
+          A("Jugo de Lulo", 3),
+          A("Jugo de Maracuyá", 3, ["Jugo de Maracuya"]),
+          A("Jugo de Mora", 3),
+          A("Jugo de Guanábana", 3, ["Jugo de Guanabana"]),
+          A("Jugo de Mango", 3),
+          A("Jugo de Guayaba", 3),
+          A("Jugo de Tomate de Árbol", 3, ["Jugo de Tomate de Arbol"]),
+          A("Perico", 3, ["Pintado", "Pintadito", "Cafe con Leche"]),
+          A("Raspao", 3, ["Raspado"]),
+          A("Mazamorra", 3, ["Mazamorra con Panela", "Claro"]),
+          A("Aguardiente", 3, ["Guaro"]),
+          A("Pony Malta", 3),
+          A("Colombiana", 3),
+          A("Champús", 4, ["Champus"]),
+          A("Masato", 4, ["Masato de Arroz"]),
+          A("Chicha", 4, ["Chicha de Maiz"]),
+          A("Guarapo", 4),
+          A("Manjar Blanco", 4),
+          A("Cocadas", 4, ["Cocada"]),
+          A("Solteritas", 4, ["Solterita"]),
+          A("Enyucado", 4),
+          A("Bocadillo con Queso", 4, ["Bocadillo"]),
+          A("Torta de Choclo", 4, ["Torta de Almojabana", "Torta de Banano"]),
+          A("Mantecada", 4),
+          A("Roscón", 4, ["Roscon", "Roscon de Arequipe", "Roscon de Bocadillo"]),
+          A("Pandeyuca", 4, ["Pan de Yuca"]),
+          A("Migas", 4, ["Migas de Arepa"]),
+          A("Caldo de Gallina", 4, ["Caldo de Huevo"]),
+          A("Kola Román", 4, ["Kola Roman"]),
+          A("Sorbete de Borojó", 5, ["Jugo de Borojo"]),
+          A("Jugo de Corozo", 5, ["Chicha de Corozo"]),
+          A("Jugo de Curuba", 5, ["Esponjado de Curuba"]),
+          A("Jugo de Feijoa", 5, ["Sabajon de Feijoa"]),
+          A("Sabajón", 5, ["Sabajon"]),
+          A("Cortado de Leche", 5, ["Cortado"]),
+          A("Gelatina de Pata", 5),
+          A("Dulce de Ñame", 5, ["Dulce de Name"]),
+          A("Dulce de Papaya", 5, ["Cabellito de Angel"]),
+          A("Dulce de Coco", 5, ["Alegria", "Alegrias"]),
+          A("Flan de Caramelo", 5, ["Leche Asada"]),
+          A("Peto", 5, ["Peto Costeno"]),
+          A("Viche", 5, ["Arrechon", "Tomaseca"]),
+          A("Carajillo", 5),
+          A("Caldo de Pajarilla", 6, ["Pajarilla"]),
+          A("Cayeye", 6, ["Cabeza de Gato"]),
+          A("Bollo de Mazorca", 6, ["Bollo Limpio"]),
+          A("Chucula", 6),
+          A("Colada de Plátano", 6, ["Colada de Maizena", "Colada"]),
+          A("Hervidero", 6, ["Hervido", "Hervidos"]),
+          A("Chirrinchi", 6),
+          A("Tapetusa", 6),
+          A("Capirota", 6, ["Capirotada"]),
+          A("Alfeñique", 6, ["Alfenique", "Melcocha"]),
+          A("Bocas de Dama", 6, ["Panderos", "Panderitos"]),
+          A("Esponjado de Maracuyá", 6, ["Esponjado", "Postre de Limon"]),
+        ],
+      },
+
+      // SLOT 3B — CANCIONES & HIMNOS DE FIESTA COLOMBIANA (84+)
+      {
+        id: "co-b3", scene: "cumbia",
+        catEs: "Himnos & Canciones de Fiesta", catEn: "Iconic Colombian Songs",
+        promptEs: "Nombra una canción icónica o himno colombiano que todos cantan en fiesta",
+        promptEn: "Name an iconic Colombian song or party anthem everyone sings along to",
+        factEs: "Desde «La Pollera Colorá» y «Cali Pachanguero» hasta «La Rebelión» y «La Tierra del Olvido», estas canciones encienden cualquier fiesta colombiana en segundos.",
+        factEn: "From 'La Pollera Colorá' and 'Cali Pachanguero' to 'La Rebelión' and 'La Tierra del Olvido', these anthems ignite every Colombian party in seconds.",
+        answers: [
+          A("La Pollera Colorá", 1, ["La Pollera Colora", "Pollera Colora"]),
+          A("Colombia Tierra Querida", 1),
+          A("Cali Pachanguero", 1),
+          A("La Gota Fría", 1, ["La Gota Fria"]),
+          A("La Rebelión", 1, ["La Rebelion", "No le pegue a la negra"]),
+          A("La Camisa Negra", 1),
+          A("Waka Waka", 1),
+          A("Hips Don't Lie", 1, ["Hips Dont Lie"]),
+          A("La Bicicleta", 1),
+          A("Tusa", 2),
+          A("Provenza", 2),
+          A("Bichota", 2),
+          A("A Dios le Pido", 2),
+          A("La Tierra del Olvido", 2),
+          A("En Barranquilla Me Quedo", 2),
+          A("El Preso", 2),
+          A("Oiga, Mire, Vea", 2, ["Oiga Mire Vea"]),
+          A("Antología", 2, ["Antologia"]),
+          A("Estoy Aquí", 2, ["Estoy Aqui"]),
+          A("Mi Gente", 2),
+          A("Hawái", 2, ["Hawai"]),
+          A("Los Caminos de la Vida", 2),
+          A("Nadie es Eterno", 2, ["Nadie es Eterno en el Mundo"]),
+          A("Cariñito", 2, ["Carinito"]),
+          A("El Año Viejo", 2, ["El Ano Viejo", "Faltan Cinco pa las Doce"]),
+          A("Volví a Nacer", 3, ["Volvi a Nacer"]),
+          A("Carito", 3),
+          A("Fruta Fresca", 3),
+          A("Pa' Mayté", 3, ["Pa Mayte"]),
+          A("Sin Medir Distancias", 3),
+          A("Tú eres la Reina", 3, ["Tu eres la Reina"]),
+          A("Amarte Más No Pude", 3, ["Amarte Mas No Pude"]),
+          A("La Plata", 3),
+          A("Obsesión", 3, ["Obsesion"]),
+          A("Hoja en Blanco", 3),
+          A("Tierra Mala", 3),
+          A("El Santo Cachón", 3, ["Santo Cachon"]),
+          A("Tabaco y Ron", 3),
+          A("Adonay", 3),
+          A("Los Sabanales", 3),
+          A("La Piragua", 3),
+          A("Yo Me Llamo Cumbia", 3),
+          A("Una Aventura", 3),
+          A("Gotas de Lluvia", 3),
+          A("Busca por Dentro", 3),
+          A("Normal", 3),
+          A("Luna", 3),
+          A("Sobreviviré", 3, ["Sobrevivire"]),
+          A("La Cucharita", 3),
+          A("La Colegiala", 3),
+          A("Te Olvidé", 4, ["Te Olvide"]),
+          A("El Pescador", 4),
+          A("Prende la Vela", 4),
+          A("Navidad Negra", 4),
+          A("La Casa en el Aire", 4),
+          A("Jaime Molina", 4),
+          A("El Testamento", 4),
+          A("El Cóndor Herido", 4, ["El Condor Herido"]),
+          A("Mi Primera Cana", 4),
+          A("La Ventana Marroncita", 4),
+          A("Bonita", 4),
+          A("Ay Hombe", 4),
+          A("Daniela", 4),
+          A("El Africano", 4),
+          A("El Baile del Sua Sua", 4, ["Sua Sua"]),
+          A("El Hijo de Tuta", 4),
+          A("Bolero Falaz", 4),
+          A("Florecita Rockera", 4),
+          A("Fuego", 4),
+          A("To My Love", 4),
+          A("Te Mando Flores", 4),
+          A("Eres Mi Sueño", 4, ["Eres Mi Sueno"]),
+          A("Día Tras Día", 4, ["Dia Tras Dia"]),
+          A("Cómo Te Atreves", 4, ["Como Te Atreves"]),
+          A("Tutu", 4),
+          A("Traicionera", 4),
+          A("Tacones Rojos", 4),
+          A("Robarte un Beso", 4),
+          A("La Copa Rota", 5),
+          A("Me Bebí Tu Recuerdo", 5, ["Me Bebi Tu Recuerdo"]),
+          A("La Culebra", 5),
+          A("Festival en Guararé", 5, ["Festival en Guarare"]),
+          A("La Guagua", 5),
+          A("El Higuerón", 5, ["El Higueron"]),
+          A("Julia, Julia, Julia", 5, ["Julia Julia"]),
+          A("Canoa Ranchá", 5, ["Canoa Rancha"]),
+          A("Somos Pacífico", 5, ["Somos Pacifico"]),
+          A("La Invitación", 5, ["La Invitacion"]),
+          A("Mi Muchacho", 5),
+          A("Las Tapas", 5),
+          A("El Ausente", 5),
+          A("Pueblito Viejo", 6),
+          A("Espumas", 6),
+          A("Soy Colombiano", 6),
+          A("Bunde Tolimense", 6),
+          A("San Pedro en el Espinal", 6),
+          A("La Gata Golosa", 6),
+          A("Salsipuedes", 6),
+          A("Carmen de Bolívar", 6, ["Carmen de Bolivar"]),
+          A("Danza Negra", 6),
+          A("Pescador, Lucero y Río", 6, ["Pescador Lucero y Rio"]),
+          A("A San Andrés", 6),
+          A("Feria de Manizales", 6),
+          A("La Subienda", 6),
+          A("El Campesino Embejucado", 6),
+          A("La Pava Congona", 6),
+          A("Ay Qué Dolor", 6, ["Ay Que Dolor"]),
+          A("Kilele", 6),
+        ],
+      },
+
+      // SLOT 4B — FRUTAS EXÓTICAS & PRODUCTOS DE PLAZA DE MERCADO (82+)
+      {
+        id: "co-b4", scene: "mercado",
+        catEs: "Frutas & Plaza de Mercado", catEn: "Tropical Market Fruits",
+        promptEs: "Nombra una fruta tropical o producto típico de plaza de mercado en Colombia",
+        promptEn: "Name a tropical fruit or classic produce from Colombian farmer's markets",
+        factEs: "Por sus pisos térmicos desde el nivel del mar hasta el páramo, Colombia produce más de 400 frutas nativas y exóticas durante todo el año.",
+        factEn: "Thanks to microclimates from sea level to cloud forest, Colombia grows over 400 native and exotic fruits year-round.",
+        answers: [
+          A("Mango", 1),
+          A("Banano", 1, ["Banana"]),
+          A("Plátano", 1, ["Platano", "Platano Maduro", "Platano Verde"]),
+          A("Papaya", 1),
+          A("Piña", 1, ["Pina", "Pineapple"]),
+          A("Aguacate", 1, ["Avocado"]),
+          A("Coco", 1, ["Coconut"]),
+          A("Naranja", 1, ["Orange"]),
+          A("Limón", 1, ["Limon", "Lime"]),
+          A("Maracuyá", 2, ["Maracuya", "Passionfruit", "Passion Fruit"]),
+          A("Guayaba", 2, ["Guava"]),
+          A("Mora", 2, ["Blackberry"]),
+          A("Fresa", 2, ["Strawberry"]),
+          A("Sandía", 2, ["Sandia", "Patilla", "Watermelon"]),
+          A("Melón", 2, ["Melon"]),
+          A("Mandarina", 2),
+          A("Uva", 2, ["Uvas"]),
+          A("Lulo", 2, ["Naranjilla"]),
+          A("Guanábana", 2, ["Guanabana", "Soursop"]),
+          A("Granadilla", 2),
+          A("Yuca", 2, ["Cassava"]),
+          A("Papa Criolla", 2, ["Papa"]),
+          A("Café", 2, ["Cafe"]),
+          A("Cacao", 2),
+          A("Panela", 2),
+          A("Uchuva", 3, ["Goldenberry", "Cape Gooseberry"]),
+          A("Pitahaya", 3, ["Dragonfruit", "Dragon Fruit"]),
+          A("Tomate de Árbol", 3, ["Tomate de Arbol", "Tamarillo"]),
+          A("Chontaduro", 3, ["Peach Palm"]),
+          A("Feijoa", 3),
+          A("Curuba", 3),
+          A("Tamarindo", 3),
+          A("Ciruela", 3),
+          A("Durazno", 3),
+          A("Manzana", 3),
+          A("Pera", 3),
+          A("Toronja", 3),
+          A("Mazorca", 3, ["Choclo", "Maiz"]),
+          A("Ahuyama", 3, ["Auyama"]),
+          A("Arracacha", 3),
+          A("Ñame", 3, ["Name"]),
+          A("Cilantro", 3),
+          A("Zapote", 4, ["Sapote"]),
+          A("Borojó", 4, ["Borojo"]),
+          A("Corozo", 4),
+          A("Gulupa", 4),
+          A("Mamoncillo", 4),
+          A("Mangostino", 4, ["Mangosteen"]),
+          A("Níspero", 4, ["Nispero"]),
+          A("Anón", 4, ["Anon"]),
+          A("Chirimoya", 4),
+          A("Badea", 4),
+          A("Guama", 4),
+          A("Carambolo", 4, ["Starfruit"]),
+          A("Breva", 4, ["Higo"]),
+          A("Guascas", 4),
+          A("Cebolla Larga", 4, ["Cebolla Junca"]),
+          A("Ají", 4, ["Aji", "Aji Dulce"]),
+          A("Frambuesa", 4),
+          A("Lima", 4),
+          A("Copoazú", 5, ["Copoazu"]),
+          A("Arazá", 5, ["Araza"]),
+          A("Asaí", 5, ["Acai", "Asai"]),
+          A("Caimito", 5),
+          A("Pomarrosa", 5),
+          A("Pepino Dulce", 5),
+          A("Marañón", 5, ["Maranon"]),
+          A("Cubios", 5),
+          A("Chuguas", 5),
+          A("Hibias", 5, ["Ibias"]),
+          A("Cimarrón", 5, ["Cimarron"]),
+          A("Malanga", 5),
+          A("Bore", 5),
+          A("Camu Camu", 6),
+          A("Algarrobo", 6),
+          A("Champa", 6),
+          A("Chulupa", 6),
+          A("Madroño", 6, ["Madrono"]),
+          A("Nance", 6, ["Nanche"]),
+          A("Jobo", 6),
+          A("Uva Caimarona", 6, ["Caimarona"]),
+          A("Uva Camarona", 6),
+          A("Agraz", 6),
+          A("Mortiño", 6, ["Mortino"]),
+          A("Mamey", 6),
+          A("Naidí", 6, ["Naidi"]),
+          A("Sacha Inchi", 6),
+          A("Bija", 6, ["Achiote"]),
+        ],
+      },
+
+      // SLOT 5B — MARCAS, TIENDAS & EMPRESAS COLOMBIANAS (96+)
+      {
+        id: "co-b5", scene: "pueblo",
+        catEs: "Marcas & Empresas de Colombia", catEn: "Colombian Brands & Chains",
+        promptEs: "Nombra una marca, restaurante, banco o empresa colombiana de toda la vida",
+        promptEn: "Name an iconic Colombian brand, restaurant chain, bank, or company",
+        factEs: "Marcas como Crepes & Waffles (liderada mayoritariamente por madres cabeza de familia), Ramo, Alpina, Frisby y Juan Valdez son parte del ADN cotidiano colombiano.",
+        factEn: "Brands like Crepes & Waffles, Ramo, Alpina, Frisby, and Juan Valdez are woven deeply into everyday Colombian life.",
+        answers: [
+          A("Juan Valdez", 1),
+          A("Ramo", 1, ["Productos Ramo"]),
+          A("Alpina", 1),
+          A("Postobón", 1, ["Postobon"]),
+          A("Bancolombia", 1),
+          A("Avianca", 1),
+          A("Rappi", 1),
+          A("Éxito", 1, ["Exito", "Almacenes Exito"]),
+          A("Crepes & Waffles", 1, ["Crepes and Waffles", "Crepes"]),
+          A("D1", 2, ["Tiendas D1"]),
+          A("Nequi", 2),
+          A("Davivienda", 2),
+          A("Ecopetrol", 2),
+          A("Frisby", 2),
+          A("El Corral", 2, ["Hamburguesas El Corral"]),
+          A("Bavaria", 2),
+          A("Colombina", 2),
+          A("Noel", 2, ["Galletas Noel"]),
+          A("Totto", 2),
+          A("Arturo Calle", 2),
+          A("Caracol", 2, ["Caracol Television"]),
+          A("RCN", 2, ["Canal RCN"]),
+          A("Ara", 2, ["Tiendas Ara"]),
+          A("Carulla", 2),
+          A("Olímpica", 2, ["Olimpica"]),
+          A("Andrés Carne de Res", 2, ["Andres Carne de Res"]),
+          A("Tostao", 2, ["Tostao Cafe"]),
+          A("Oma", 3, ["Cafe Oma"]),
+          A("Kokoriko", 3),
+          A("Presto", 3),
+          A("Sandwich Qbano", 3, ["Qbano"]),
+          A("Pan Pa' Ya", 3, ["Pan Pa Ya"]),
+          A("Vélez", 3, ["Velez", "Cueros Velez"]),
+          A("Mario Hernández", 3, ["Mario Hernandez"]),
+          A("Studio F", 3),
+          A("Koaj", 3),
+          A("Gef", 3),
+          A("Punto Blanco", 3),
+          A("Leonisa", 3),
+          A("Offcorss", 3),
+          A("Bosi", 3),
+          A("Colanta", 3),
+          A("Alquería", 3, ["Alqueria"]),
+          A("Zenú", 3, ["Zenu"]),
+          A("Nutresa", 3, ["Grupo Nutresa"]),
+          A("Nacional de Chocolates", 3, ["Jet", "Chocolate Luker", "Casa Luker"]),
+          A("Sura", 3, ["Seguros Sura"]),
+          A("Servientrega", 3),
+          A("Cine Colombia", 3),
+          A("El Tiempo", 3),
+          A("El Espectador", 3),
+          A("Semana", 3),
+          A("Alkosto", 3, ["Ktronix"]),
+          A("Panamericana", 3),
+          A("Terpel", 3),
+          A("Corona", 3, ["Organizacion Corona"]),
+          A("Argos", 3, ["Cementos Argos"]),
+          A("EPM", 3),
+          A("Popsy", 3, ["Helados Popsy"]),
+          A("Crem Helado", 3),
+          A("Café Sello Rojo", 4, ["Sello Rojo", "Aguila Roja"]),
+          A("Familia", 4, ["Grupo Familia", "Pequenin", "Nosotras"]),
+          A("Winny", 4),
+          A("Tecnoquímicas", 4, ["Tecnoquimicas", "MK", "Dolex", "Sal de Frutas Lua"]),
+          A("Coordinadora", 4),
+          A("Inter Rapidísimo", 4, ["Inter Rapidisimo"]),
+          A("Cruz Verde", 4),
+          A("La Rebaja", 4, ["Drogas La Rebaja"]),
+          A("Farmatodo", 4),
+          A("Pepe Ganga", 4),
+          A("Bodytech", 4),
+          A("Croydon", 4),
+          A("Mimo's", 4, ["Mimos"]),
+          A("Hornitos", 4),
+          A("Yanuba", 4),
+          A("Recamier", 4),
+          A("Jolie de Vogue", 4, ["Vogue"]),
+          A("ETB", 4),
+          A("Banco de Bogotá", 4, ["Banco de Bogota", "Banco de Occidente", "Banco Popular", "BBVA"]),
+          A("Wingo", 4, ["Satena", "Clic", "EasyFly"]),
+          A("Super Ricas", 4, ["Yupi", "Margarita"]),
+          A("Menticol", 5),
+          A("Caléndula", 5, ["Calendula"]),
+          A("JGB", 5),
+          A("Riopaila", 5, ["Manuelita", "Incauca"]),
+          A("Harina PAN", 5, ["Doñarepa", "Donarepa", "Promasa"]),
+          A("Arroz Diana", 5, ["Arroz Roa", "Arroz Florhuila"]),
+          A("Aceite Premier", 5, ["Aceite Gourmet", "Rama"]),
+          A("Fruco", 5),
+          A("Aldor", 5),
+          A("Super", 5, ["Super de Alimentos"]),
+          A("Brilla", 5, ["Vanti"]),
+          A("Bolívar", 5, ["Seguros Bolivar", "Constructora Bolivar"]),
+          A("Paz del Río", 6, ["Acerias Paz del Rio"]),
+          A("Fabricato", 6, ["Coltejer"]),
+          A("Haceb", 6, ["Challenger", "Kalley"]),
+          A("Imusa", 6),
+          A("AKT", 6, ["Auteco"]),
+          A("Spring", 6, ["Colchones El Dorado", "Pullman"]),
+          A("Tugo", 6, ["Jamar"]),
+          A("Bavaria Pony", 6, ["Cerveceria Union"]),
+          A("Fábrica de Licores de Antioquia", 6, ["FLA", "Industria Licorera de Caldas"]),
+          A("Helados San Jerónimo", 6, ["San Jeronimo", "Ventolini"]),
+          A("Surtifruver", 6, ["Justo y Bueno", "Isimo"]),
+          A("Ladrillera Santafé", 6, ["Totto Tu", "Nappa"]),
+        ],
+      },
+
+      // SLOT 6B — FAUNA, FLORES & ECOSISTEMAS DE COLOMBIA (84+)
+      {
+        id: "co-b6", scene: "cano",
+        catEs: "Fauna, Flores & Biodiversidad", catEn: "Wildlife, Flora & Ecosystems",
+        promptEs: "Nombra un animal silvestre, flor o ecosistema emblemático de Colombia",
+        promptEn: "Name a Colombian wildlife species, iconic flower, or natural ecosystem",
+        factEs: "Colombia es el país #1 del mundo en diversidad de aves (casi 2.000 especies) y orquídeas (más de 4.200), y el segundo país más biodiverso del planeta.",
+        factEn: "Colombia ranks #1 on Earth in bird diversity (nearly 2,000 species) and orchids (4,200+), making it the second most biodiverse country on the planet.",
+        answers: [
+          A("Cóndor de los Andes", 1, ["Condor", "Condor Andino"]),
+          A("Jaguar", 1),
+          A("Tucán", 1, ["Tucan"]),
+          A("Guacamaya", 1, ["Guacamayo", "Macaw"]),
+          A("Colibrí", 1, ["Colibri", "Hummingbird"]),
+          A("Orquídea", 1, ["Orquidea", "Cattleya", "Cattleya Trianae"]),
+          A("Palma de Cera", 1, ["Palma de Cera del Quindio"]),
+          A("Oso Perezoso", 1, ["Perezoso", "Sloth"]),
+          A("Oso de Anteojos", 2, ["Oso Andino"]),
+          A("Iguana", 2, ["Iguana Verde"]),
+          A("Chigüiro", 2, ["Chiguiro", "Capibara", "Capybara"]),
+          A("Delfín Rosado", 2, ["Delfin Rosado", "Tonina"]),
+          A("Loro", 2, ["Perico", "Cotorra"]),
+          A("Flamenco", 2),
+          A("Frailejón", 2, ["Frailejon"]),
+          A("Páramo", 2, ["Paramo"]),
+          A("Selva Amazónica", 2, ["Amazonia", "Selva"]),
+          A("Ballena Jorobada", 2, ["Ballena", "Yubarta"]),
+          A("Tortuga Marina", 2, ["Tortuga"]),
+          A("Mono Aullador", 2, ["Mono", "Mico"]),
+          A("Copetón", 3, ["Copeton"]),
+          A("Puma", 3),
+          A("Danta", 3, ["Tapir"]),
+          A("Armadillo", 3),
+          A("Oso Hormiguero", 3),
+          A("Caimán", 3, ["Caiman", "Cocodrilo", "Babilla"]),
+          A("Anaconda", 3, ["Boa"]),
+          A("Rana Dorada", 3, ["Rana Venenosa", "Rana"]),
+          A("Mariposa Morpho", 3, ["Mariposa Azul", "Mariposa"]),
+          A("Pelícano", 3, ["Pelicano"]),
+          A("Garza", 3),
+          A("Heliconia", 3, ["Platanillo"]),
+          A("Veranera", 3, ["Bugambilia", "Trinitaria"]),
+          A("Cayena", 3),
+          A("Guadua", 3, ["Bambu"]),
+          A("Ceiba", 3),
+          A("Manglar", 3),
+          A("Llanos Orientales", 3, ["Sabana", "Orinoquia"]),
+          A("Bosque de Niebla", 3, ["Bosque Andino"]),
+          A("Hormiga Culona", 3),
+          A("Tití Cabeciblanco", 4, ["Mono Titi", "Titi"]),
+          A("Mono Araña", 4, ["Mono Arana", "Marimonda"]),
+          A("Ocelote", 4, ["Tigrillo"]),
+          A("Manatí", 4, ["Manati"]),
+          A("Zarigüeya", 4, ["Zarigueya", "Chucha", "Fara"]),
+          A("Venado de Cola Blanca", 4, ["Venado"]),
+          A("Águila Arpía", 4, ["Aguila Arpia"]),
+          A("Gallito de Roca", 4),
+          A("Barranquero", 4, ["Soledad"]),
+          A("Nutria Gigante", 4, ["Nutria", "Perro de Agua"]),
+          A("Piraña", 4, ["Pirana"]),
+          A("Bocachico", 4, ["Bagre"]),
+          A("Guayacán", 4, ["Guayacan", "Araguaney"]),
+          A("Yarumo", 4),
+          A("Arrecife de Coral", 4, ["Coral"]),
+          A("Rana de Cristal", 5),
+          A("Coatí", 5, ["Coati", "Cusumbo"]),
+          A("Guagua", 5, ["Boruga", "Lapa"]),
+          A("Ñeque", 5, ["Neque", "Guatin"]),
+          A("Puercoespín", 5, ["Puercoespin"]),
+          A("Zorro Perruno", 5, ["Zorro"]),
+          A("Paujil", 5, ["Pava"]),
+          A("Tángara", 5, ["Tangara", "Azulejo"]),
+          A("Bichofué", 5, ["Bichofue", "Cristofue"]),
+          A("Siete Cueros", 5, ["Sietecueros"]),
+          A("Roble Andino", 5, ["Roble"]),
+          A("Yagé", 5, ["Yage", "Ayahuasca"]),
+          A("Humedal", 5),
+          A("Bosque Seco Tropical", 5),
+          A("Olinguito", 6),
+          A("Pez León", 6, ["Pez Leon", "Tiburón Martillo", "Tiburon Martillo"]),
+          A("Tortuga Charapa", 6, ["Charapa", "Morrocoy"]),
+          A("Caimán Llanero", 6, ["Caiman Llanero", "Caiman Aguja"]),
+          A("Culebra Mapana", 6, ["Mapana", "Talla X"]),
+          A("Guácharo", 6, ["Guacharo"]),
+          A("Pato de Torrente", 6, ["Tingua", "Tingua Azul"]),
+          A("Cucarachero", 6, ["Atrapamoscas", "Pella", "Mochilero"]),
+          A("Caracara", 6, ["Chulo", "Gallinazo"]),
+          A("Mico Nocturno", 6, ["Churuco", "Mono Lanudo"]),
+          A("Victoria Regia", 6, ["Victoria Amazonica"]),
+          A("Flor de Inírida", 6, ["Flor de Inirida"]),
+          A("Yaripa", 6, ["Chusque", "Espeletia"]),
+          A("Manglar del Pacífico", 6, ["Tepuy", "Morichal"]),
+        ],
+      },
+
+      // SLOT 7B — PLANES, TRADICIONES & VIDA COTIDIANA EN COLOMBIA (84+)
+      {
+        id: "co-b7", scene: "caribe",
+        catEs: "Tradiciones & Vida Cotidiana", catEn: "Traditions & Everyday Life",
+        promptEs: "Nombra una tradición, plan típico, juego o escena de la vida diaria en Colombia",
+        promptEn: "Name a Colombian tradition, weekend plan, folk game, or everyday scene",
+        factEs: "Desde el paseo de olla al río y las novenas de diciembre con buñuelos hasta jugar tejo con pólvora o salir a la Ciclovía del domingo, así se vive Colombia.",
+        factEn: "From riverside 'paseo de olla' picnics and December novenas to explosive games of tejo and Sunday Ciclovía, this is everyday Colombia.",
+        answers: [
+          A("Paseo de Olla", 1),
+          A("Noche de Velitas", 1, ["Dia de las Velitas", "Velitas"]),
+          A("Novena de Aguinaldos", 1, ["Novena", "Novenas"]),
+          A("Tejo", 1, ["Turmeque", "Cancha de Tejo"]),
+          A("Ciclovía", 1, ["Ciclovia"]),
+          A("Rumba", 1, ["Salir de Rumba"]),
+          A("Trancón", 1, ["Trancon"]),
+          A("Corrientazo", 1, ["Almuerzo Corrientazo"]),
+          A("TransMilenio", 2, ["Transmilenio"]),
+          A("Metro de Medellín", 2, ["Metro", "Metrocable"]),
+          A("Pico y Placa", 2),
+          A("Año Viejo", 2, ["Ano Viejo", "Quema del Ano Viejo"]),
+          A("Alumbrados", 2, ["Alumbrados Navidenos"]),
+          A("Parqués", 2, ["Parques"]),
+          A("Rana", 2, ["Bolirana", "Juego de la Rana"]),
+          A("Chiva Rumbera", 2, ["Chiva"]),
+          A("Sobremesa", 2),
+          A("Onces", 2, ["Tomar Onces"]),
+          A("Tienda de Barrio", 2, ["Ir a la Tienda"]),
+          A("Plaza de Mercado", 2, ["Hacer Mercado", "Mercar"]),
+          A("Puente Festivo", 2, ["Festivo", "Ir a Finca", "Finca"]),
+          A("Asado", 2, ["Sancochada"]),
+          A("Partido de la Selección", 2, ["Ver el Partido", "Picadito"]),
+          A("Serenata", 3, ["Mariachis"]),
+          A("Aguinaldos", 3, ["Tres Pies", "Pajita en Boca", "Si y No"]),
+          A("Dominó", 3, ["Domino"]),
+          A("Hacer Vaca", 3, ["Vaca"]),
+          A("Remate", 3, ["After"]),
+          A("Desenguayabe", 3, ["Guayabo"]),
+          A("Media Nueve", 3, ["Medias Nueves"]),
+          A("Buseta", 3, ["Colectivo", "SITP"]),
+          A("MÍO", 3, ["MIO", "Transcaribe", "Megabus"]),
+          A("Mototaxi", 3),
+          A("Yipao", 3, ["Willys", "Jeepao"]),
+          A("Madrugón", 3, ["Madrugon"]),
+          A("San Andresito", 3),
+          A("Semana Santa", 3),
+          A("Quinceañero", 3, ["Quinceanera", "Fiesta de 15"]),
+          A("Primera Comunión", 3, ["Bautizo", "Grado"]),
+          A("Izada de Bandera", 3),
+          A("Recreo", 3, ["Lonchera"]),
+          A("Cancha Sintética", 3, ["Sintetica", "Futbolin", "Billar"]),
+          A("Polla Mundialista", 3, ["Polla Futbolera", "Polla"]),
+          A("Domicilio", 3, ["Pedir Domicilio"]),
+          A("Tomar Tinto", 3, ["Tinto"]),
+          A("Siesta", 3),
+          A("Pólvora", 4, ["Polvora", "Voladores"]),
+          A("Desfile de Silleteros", 4, ["Silleteros"]),
+          A("Batalla de Flores", 4, ["Comparsa", "Cabalgata"]),
+          A("Reinado", 4),
+          A("Fritanga", 4),
+          A("Ver Novelas", 4),
+          A("Chaza", 4, ["Vendedor Ambulante", "BonIce en Semaforo"]),
+          A("Fiar", 4, ["Pedir Fiado", "Fiado"]),
+          A("Pedir Ñapa", 4, ["Napa"]),
+          A("Regatear", 4, ["Pedir Rebaja"]),
+          A("Paro", 4, ["Marcha"]),
+          A("Misa de Gallo", 4, ["Misa"]),
+          A("Matrimonio", 4, ["Hora Loca"]),
+          A("Bazar", 4, ["Bazar de Barrio", "Rifa"]),
+          A("Bingo", 4),
+          A("Trompo", 4, ["Yoyo", "Canicas", "Maras"]),
+          A("Stop", 4, ["Triqui", "Ahorcado"]),
+          A("Escondidas", 4, ["Lleva", "Congelados", "Ponchado"]),
+          A("Elevar Cometa", 4, ["Cometa", "Cometas en Agosto"]),
+          A("Culebreros", 5, ["Cuenteros", "Chorro de Quevedo"]),
+          A("Golosa", 5, ["Rayuela", "Avioncito"]),
+          A("Yermis", 5),
+          A("Coca", 5, ["Balero"]),
+          A("Pirinola", 5, ["Toma Todo"]),
+          A("Changua del Domingo", 5, ["Desayuno en Plaza"]),
+          A("Paseo a Melgar", 5, ["Paseo a Girardot", "Paseo a Santa Marta"]),
+          A("Tardeada", 5, ["Miniteca", "Viejoteca"]),
+          A("Verbena", 5, ["Caseta", "Picó", "Pico"]),
+          A("Sereno", 5, ["Coger Sereno"]),
+          A("Sobo", 5, ["Sobandero", "Agua de Toronjil"]),
+          A("Rezo", 5, ["Velorio"]),
+          A("Toma de Posesión", 5, ["Feria del Libro", "FILBo"]),
+          A("Cucunubá", 6, ["Cucunuba"]),
+          A("Chaza Nariñense", 6, ["Pelota de Chaza"]),
+          A("Vara de Premios", 6, ["Palo Ensebado"]),
+          A("Carrera de Encostalados", 6, ["Encostalados"]),
+          A("Minga", 6),
+          A("Convite", 6),
+          A("Trove", 6, ["Trova Paisa", "Trovas"]),
+          A("Coplas", 6, ["Piqueria", "Decimas"]),
+          A("Cantaoras", 6, ["Rueda de Bullerengue", "Cumbiamba"]),
+          A("Coleo", 6),
+          A("Corralejas", 6),
+          A("Quema de Judas", 6),
+          A("Diablo de Riosucio", 6),
+          A("Sainete", 6),
         ],
       },
     ];
 
     // =========================================================================
-    // 3. DAILY BOGOTÁ DATE + FRIEND CHALLENGE (?reto=Nombre-km-dia)
+    // 3. DAILY BOGOTÁ DATE + UNIQUE DAILY BOARD + TESTING MODE + FRIEND CHALLENGE
     // =========================================================================
     function getBogotaDateStr() {
       try {
@@ -2716,14 +3766,66 @@
       }
     }
 
+    function getMsUntilBogotaMidnight() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "America/Bogota",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+        const h = parseInt(parts.find((p) => p.type === "hour").value, 10) || 0;
+        const m = parseInt(parts.find((p) => p.type === "minute").value, 10) || 0;
+        const s = parseInt(parts.find((p) => p.type === "second").value, 10) || 0;
+        const secsLeft = Math.max(1, 86400 - (h * 3600 + m * 60 + s));
+        return secsLeft * 1000;
+      } catch {
+        return 3600 * 1000;
+      }
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
     const LAUNCH_DATE = new Date("2026-12-30T00:00:00Z");
     const TODAY_STR = getBogotaDateStr();
-    const DAILY_NUM = Math.max(
+    const REAL_DAILY_NUM = Math.max(
       1,
       Math.floor((new Date(`${TODAY_STR}T00:00:00Z`) - LAUNCH_DATE) / 86400000) + 1
     );
 
-    const STORAGE_KEY = "trocha_player_v2";
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    let testMode = URL_PARAMS.get("test") === "1" || URL_PARAMS.get("test") === "true";
+    let dayOffset = 0;
+
+    function getActiveDailyNum() {
+      return Math.max(1, REAL_DAILY_NUM + (testMode ? dayOffset : 0));
+    }
+
+    // Deterministically build today's 7 unique stages (1 per unique watercolor scene!)
+    // Day 1 -> pure Set A, Day 2 -> pure Set B, Day 3+ -> deterministic daily mix per slot
+    function getQuestionsForDay(dayNum) {
+      return SET_A.map((qA, slot) => {
+        const qB = SET_B[slot];
+        if (dayNum === 1) return qA;
+        if (dayNum === 2) return qB;
+        const hash = ((dayNum * 7 + slot * 3 + Math.floor(dayNum / 2)) % 2);
+        return hash === 0 ? qA : qB;
+      });
+    }
+
+    let QUESTIONS = getQuestionsForDay(getActiveDailyNum());
+
+    const STORAGE_KEY = "trocha_player_v3";
+    const SUGGESTIONS_KEY = "trocha_suggestions_v1";
+
     function loadPlayerState() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -2738,10 +3840,41 @@
       return next;
     }
 
-    // Parse incoming ?reto=Camila-248-1 challenge link from WhatsApp
+    function getTodayCompletion() {
+      const st = loadPlayerState();
+      const completions = st.completions || {};
+      return completions[TODAY_STR] || null;
+    }
+
+    function saveTodayCompletion(entry) {
+      const st = loadPlayerState();
+      const completions = { ...(st.completions || {}), [TODAY_STR]: entry };
+      savePlayerState({ completions });
+    }
+
+    function loadAllSuggestions() {
+      try {
+        return JSON.parse(localStorage.getItem(SUGGESTIONS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+    function recordSuggestion(item) {
+      const list = loadAllSuggestions();
+      const exists = list.some(
+        (x) => x.stageId === item.stageId && norm(x.guess) === norm(item.guess)
+      );
+      if (!exists) {
+        list.push(item);
+        try { localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(list)); } catch {}
+      }
+      return list;
+    }
+
+    // Parse incoming ?reto=Camila-248-2 challenge link from WhatsApp
     function parseChallengeParam() {
       try {
-        const raw = new URLSearchParams(window.location.search).get("reto");
+        const raw = URL_PARAMS.get("reto");
         if (!raw) return null;
         const parts = raw.split("-");
         if (parts.length < 2) return null;
@@ -2749,7 +3882,7 @@
         const day = parseInt(parts[parts.length - 1], 10);
         const name = decodeURIComponent(parts.slice(0, -2).join("-") || "Tu amigo").replace(/[<>]/g, "").trim().slice(0, 20);
         if (Number.isNaN(km) || km < 0 || km > 500) return null;
-        return { name: name || "Tu amigo", km, day: Number.isNaN(day) ? DAILY_NUM : day };
+        return { name: name || "Tu amigo", km, day: Number.isNaN(day) ? REAL_DAILY_NUM : day };
       } catch {
         return null;
       }
@@ -2807,13 +3940,13 @@
         if (gVariants.some((gv) => forms.includes(gv))) return entry;
       }
 
-      // 2. Fuzzy typo tolerance (1 edit for >=5 chars, 2 edits for >=9 chars)
+      // 2. Conservative typo tolerance (1 edit for >=6 chars, 2 edits for >=10 chars to prevent false positives)
       let best = null;
       let bestDist = 99;
       for (const entry of answers) {
         const forms = [entry.l, ...(entry.a || [])].map((x) => stripArticles(norm(x)));
         for (const f of forms) {
-          const maxDist = f.length >= 9 ? 2 : f.length >= 5 ? 1 : 0;
+          const maxDist = f.length >= 10 ? 2 : f.length >= 6 ? 1 : 0;
           if (!maxDist) continue;
           for (const gv of gVariants) {
             if (Math.abs(gv.length - f.length) > maxDist) continue;
@@ -2932,7 +4065,6 @@
       }
     }
 
-    // Spring-damped KM odometer counter
     let displayedKm = 0;
     let kmRaf = null;
     function animateKmOdometer(targetKm) {
@@ -2962,13 +4094,15 @@
     }
 
     // =========================================================================
-    // 6. GAME STATE & RENDERING
+    // 6. GAME STATE, DAILY LOCK, "THAT SHOULD COUNT!" & RENDERING
     // =========================================================================
     let locale = "es";
     let relaxed = false;
     let phase = "landing";
     let stageIdx = 0;
     let results = [];
+    let roundSuggestions = [];
+    let lastWrongGuess = "";
     let totalKm = 0;
     let timeLeft = 25;
     let timerId = null;
@@ -2986,7 +4120,45 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(showToast._id);
-      showToast._id = setTimeout(() => t.classList.remove("show"), 2600);
+      showToast._id = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function updateCountdownClocks() {
+      const str = formatCountdown(getMsUntilBogotaMidnight());
+      if ($("landingCountdown")) $("landingCountdown").textContent = str;
+      if ($("summaryCountdown")) $("summaryCountdown").textContent = str;
+    }
+    setInterval(updateCountdownClocks, 1000);
+
+    function syncDailyLockAndTestUi() {
+      const activeDay = getActiveDailyNum();
+      const todayDone = getTodayCompletion();
+      const isLockedToday = Boolean(todayDone) && !testMode;
+
+      // Test mode bar visibility
+      $("testModeBar").classList.toggle("hidden", !testMode);
+      $("testSugCount").textContent = String(loadAllSuggestions().length);
+      $("testModeStatus").textContent = locale === "en"
+        ? `🧪 Test Mode ON · Playing Trocha #${activeDay} (unlimited replays)`
+        : `🧪 Modo Pruebas ACTIVO · Probando Trocha #${activeDay} (repetición ilimitada)`;
+      $("btnToggleTestMode").textContent = testMode
+        ? (locale === "en" ? "🧪 Exit Test Mode" : "🧪 Salir Modo Pruebas")
+        : (locale === "en" ? "🧪 Test Mode" : "🧪 Modo Pruebas");
+
+      // Landing lock vs playable controls
+      $("dailyLockedBox").classList.toggle("hidden", !isLockedToday);
+      $("heroControlsRow").classList.toggle("hidden", isLockedToday);
+      if (isLockedToday) {
+        $("dailyLockedTitle").textContent = locale === "en"
+          ? `✓ You completed Trocha #${todayDone.dailyNum} today (${todayDone.totalKm} / 350 km)`
+          : `✓ ¡Ya completaste Trocha #${todayDone.dailyNum} hoy (${todayDone.totalKm} / 350 km)!`;
+        $("viewTodayLabel").textContent = locale === "en" ? "View today's scorecard" : "Ver mi resultado de hoy";
+      }
+
+      // Summary replay button only visible in Test Mode (normal players see midnight countdown!)
+      $("btnReplay").classList.toggle("hidden", !testMode);
+      $("summaryCountdownPill").classList.toggle("hidden", testMode);
+      updateCountdownClocks();
     }
 
     function renderChallengeBanner() {
@@ -3144,7 +4316,7 @@
         const stampCls = idx === animateNewIdx ? " anim-stamp" : "";
         const cls = (res ? "zocalo-tile done" : isCurrent ? "zocalo-tile active" : "zocalo-tile") + stampCls;
         const inner = res
-          ? (m.badge ? `<img src="${m.badge}" alt="${m.nameEs}" />` : `<span>${m.emoji}</span>`)
+          ? `<img src="${m.badge}" alt="${m.nameEs}" />`
           : `<span>${idx + 1}</span>`;
         const lblCls = res ? "pueblo-caption done" : isCurrent ? "pueblo-caption active" : "pueblo-caption";
         const lblTxt = res ? `+${res.km} km` : CHECKPOINTS[idx].name;
@@ -3207,6 +4379,15 @@
       }
     }
 
+    function resetSuggestBtn() {
+      lastWrongGuess = "";
+      const b = $("btnSuggestCount");
+      b.classList.add("hidden");
+      b.classList.remove("sent");
+      b.disabled = false;
+      $("suggestCountLabel").textContent = locale === "en" ? "That should count!" : "¡Eso debería valer!";
+    }
+
     function renderStage() {
       const q = QUESTIONS[stageIdx];
       $("viewLanding").classList.add("hidden");
@@ -3226,6 +4407,7 @@
       $("helperMsg").textContent = locale === "en"
         ? "First valid match locks in · Wrong guesses are free!"
         : "El primer acierto queda fijo · ¡Fallar no cuesta nada!";
+      resetSuggestBtn();
       $("hintBox").classList.add("hidden");
       $("boostArmedPill").classList.toggle("hidden", !boostArmed);
       $("btnBoost").textContent = `⚡ Café Boost (${boostsLeft})`;
@@ -3277,15 +4459,10 @@
       badgeBox.classList.add("anim-medallion");
       if (tier >= 4) badgeBox.classList.add("rare-shine");
 
-      if (m.badge) {
-        $("revealImg").src = m.badge;
-        $("revealImg").alt = locale === "en" ? m.nameEn : m.nameEs;
-        $("revealImg").classList.remove("hidden");
-        $("revealFogEmoji").classList.add("hidden");
-      } else {
-        $("revealImg").classList.add("hidden");
-        $("revealFogEmoji").classList.remove("hidden");
-      }
+      $("revealImg").src = m.badge;
+      $("revealImg").alt = locale === "en" ? m.nameEn : m.nameEs;
+      $("revealImg").classList.remove("hidden");
+      $("revealFogEmoji").classList.add("hidden");
 
       const tPill = $("revealTierPill");
       tPill.style.background = m.bg;
@@ -3314,6 +4491,7 @@
     }
 
     function buildSharePayload() {
+      const activeDay = getActiveDailyNum();
       const emojis = results.map((r) => TIERS[r.tier].emoji).join("");
       const rareCount = results.filter((r) => r.tier >= 5).length;
       let reached = CHECKPOINTS[0];
@@ -3326,33 +4504,68 @@
         ? `${window.location.origin}${window.location.pathname}`
         : "https://davej91.github.io/trocha/";
       const challengeUrl = rawName
-        ? `${baseUrl}?reto=${encodeURIComponent(rawName)}-${totalKm}-${DAILY_NUM}`
-        : `${baseUrl}?reto=TuAmigo-${totalKm}-${DAILY_NUM}`;
+        ? `${baseUrl}?reto=${encodeURIComponent(rawName)}-${totalKm}-${activeDay}`
+        : `${baseUrl}?reto=TuAmigo-${totalKm}-${activeDay}`;
 
       const text = locale === "en"
-        ? `🇨🇴 Trocha #${DAILY_NUM} — ${totalKm} / 350 km\n${emojis}\n📍 Reached ${reached.name} · ${rareCount}/7 ultra-rare\nCan you beat my score? 👉 ${challengeUrl}`
-        : `🇨🇴 Trocha #${DAILY_NUM} — ${totalKm} / 350 km\n${emojis}\n📍 Llegué a ${reached.name} · ${rareCount}/7 rarezas\n¿Me ganas hoy? 👉 ${challengeUrl}`;
+        ? `🇨🇴 Trocha #${activeDay} — ${totalKm} / 350 km\n${emojis}\n📍 Reached ${reached.name} · ${rareCount}/7 ultra-rare\nCan you beat my score? 👉 ${challengeUrl}`
+        : `🇨🇴 Trocha #${activeDay} — ${totalKm} / 350 km\n${emojis}\n📍 Llegué a ${reached.name} · ${rareCount}/7 rarezas\n¿Me ganas hoy? 👉 ${challengeUrl}`;
       return { text, challengeUrl };
     }
 
-    function showSummary() {
+    function buildSuggestionsText(list) {
+      return `🙋 Sugerencias para Trocha #${getActiveDailyNum()} ("¡Eso debería valer!"):\n` +
+        list.map((s) => `• [${s.category}] "${s.guess}"`).join("\n");
+    }
+
+    function renderSuggestionsSummary() {
+      const box = $("suggestionsSummaryBox");
+      if (!roundSuggestions.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      $("suggestionsSummaryTitle").textContent = locale === "en"
+        ? `🙋 Answers you nominated (“That should count!”):`
+        : `🙋 Respuestas que propusiste («¡Eso debería valer!»):`;
+      $("sendSugWaLabel").textContent = locale === "en" ? "Send suggestions on WhatsApp" : "Enviar sugerencias por WhatsApp";
+      $("sendSugGhLabel").textContent = locale === "en" ? "Submit on GitHub" : "Enviar en GitHub";
+      $("suggestionsSummaryList").innerHTML = roundSuggestions
+        .map((s) => `<div>• <strong>${s.guess}</strong> <span style="opacity:0.8">(${s.category})</span></div>`)
+        .join("");
+    }
+
+    function showSummary(isRestored = false) {
       phase = "finished";
+      const activeDay = getActiveDailyNum();
+      $("viewLanding").classList.add("hidden");
       $("viewJourney").classList.add("hidden");
       $("viewStageCard").classList.add("hidden");
       $("viewSummary").classList.remove("hidden");
+      $("summaryDayTitle").textContent = locale === "en"
+        ? `Trocha #${activeDay} · Andes to the Caribbean`
+        : `Trocha #${activeDay} · De los Andes al Caribe`;
       $("summaryKm").textContent = `${totalKm} km`;
 
       let reached = CHECKPOINTS[0];
       for (const cp of CHECKPOINTS) if (totalKm >= cp.km) reached = cp;
       $("summaryCheckpoint").innerHTML = `${locale === "en" ? "Checkpoint reached:" : "Parada alcanzada:"} <strong class="display">${reached.name}</strong> (${reached.region})`;
 
-      // Persist daily streak & best score
       const prev = loadPlayerState();
-      const streak = prev.lastDay === TODAY_STR ? (prev.streak || 1) : (prev.streak || 0) + 1;
-      savePlayerState({ lastDay: TODAY_STR, streak, bestKm: Math.max(prev.bestKm || 0, totalKm) });
+      if (!isRestored) {
+        const streak = prev.lastDay === TODAY_STR ? (prev.streak || 1) : (prev.streak || 0) + 1;
+        savePlayerState({ lastDay: TODAY_STR, streak, bestKm: Math.max(prev.bestKm || 0, totalKm) });
+        if (!testMode || dayOffset === 0) {
+          saveTodayCompletion({
+            dailyNum: activeDay,
+            results,
+            totalKm,
+            suggestions: roundSuggestions,
+          });
+        }
+      }
       if (prev.name && !$("playerNameInput").value) $("playerNameInput").value = prev.name;
 
-      // Head-to-head challenge verdict if opened via ?reto=
       const verdictEl = $("challengeVerdict");
       if (ACTIVE_CHALLENGE) {
         const diff = totalKm - ACTIVE_CHALLENGE.km;
@@ -3368,7 +4581,7 @@
         } else {
           verdictEl.textContent = locale === "en"
             ? `🔥 ${ACTIVE_CHALLENGE.name} won by ${Math.abs(diff)} km (${ACTIVE_CHALLENGE.km} vs ${totalKm} km) — rematch tomorrow!`
-            : `🔥 ${ACTIVE_CHALLENGE.name} ganó por ${Math.abs(diff)} km (${ACTIVE_CHALLENGE.km} vs ${totalKm} km) — ¡pide revancha!`;
+            : `🔥 ${ACTIVE_CHALLENGE.name} ganó por ${Math.abs(diff)} km (${ACTIVE_CHALLENGE.km} vs ${totalKm} km) — ¡pide revancha mañana!`;
         }
       } else {
         verdictEl.classList.add("hidden");
@@ -3381,52 +4594,65 @@
         const m = TIERS[r.tier];
         return `
           <div class="summary-tile">
-            ${m.badge ? `<img src="${m.badge}" alt="${m.nameEs}" />` : `<span style="font-size:28px">${m.emoji}</span>`}
+            <img src="${m.badge}" alt="${m.nameEs}" />
             <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--co-yellow);margin-top:4px">+${r.km}</div>
             <div style="font-size:10px;color:#f7eedb">#${i + 1}</div>
           </div>`;
       }).join("");
 
-      playMarimbaChord(6);
-      setTimeout(() => burstParticles(6, $("viewSummary")), 120);
+      renderSuggestionsSummary();
+      syncDailyLockAndTestUi();
+      updateMap(totalKm);
+      if (!isRestored) {
+        playMarimbaChord(6);
+        setTimeout(() => burstParticles(6, $("viewSummary")), 120);
+      }
     }
 
     function applyLocaleUi() {
+      const activeDay = getActiveDailyNum();
+      QUESTIONS = getQuestionsForDay(activeDay);
       $("langEs").classList.toggle("active", locale === "es");
       $("langEn").classList.toggle("active", locale === "en");
-      $("headerDayBadge").textContent = `🇨🇴 TROCHA #${DAILY_NUM}`;
-      $("summaryDayTitle").textContent = locale === "en" ? `Trocha #${DAILY_NUM} · Andes to the Caribbean` : `Trocha #${DAILY_NUM} · De los Andes al Caribe`;
+      $("headerDayBadge").textContent = `🇨🇴 TROCHA #${activeDay}`;
+      $("summaryDayTitle").textContent = locale === "en" ? `Trocha #${activeDay} · Andes to the Caribbean` : `Trocha #${activeDay} · De los Andes al Caribe`;
       $("taglineText").textContent = locale === "en" ? "Andes, Coffee Axis & Caribbean" : "Andes, Eje Cafetero & Caribe";
-      $("heroDayPill").textContent = locale === "en" ? `Trocha #${DAILY_NUM} · Today` : `Trocha #${DAILY_NUM} · Hoy`;
+      $("heroDayPill").textContent = locale === "en" ? `Trocha #${activeDay} · Today` : `Trocha #${activeDay} · Hoy`;
       const st = loadPlayerState();
       const streakTxt = st.streak > 1 ? ` · 🔥 ${st.streak}` : "";
       $("rankText").textContent = (locale === "en" ? "Coffee-Trail Hiker" : "Caminante Cafetero") + streakTxt;
       $("heroDesc").textContent = locale === "en"
-        ? "7 authentic Colombian stages — mecato, telenovelas, regional soups, legends & street slang. Find the rarest answer and challenge your friends!"
-        : "7 etapas bien colombianas — mecato, novelas, sopas regionales, leyendas y jerga callejera. ¡Encuentra la respuesta más rara y reta a tus amigos!";
+        ? "7 unique daily Colombian stages — mecato, telenovelas, regional soups, anthems, brands & street slang. One play per day — challenge your friends!"
+        : "7 etapas diarias únicas de Colombia — mecato, novelas, sopas, himnos, marcas y jerga callejera. Un reto único cada día — ¡reta a tus amigos!";
       $("modeLabel").textContent = relaxed
         ? (locale === "en" ? "Relaxed mode (no timer)" : "Modo relajado (sin reloj)")
         : (locale === "en" ? "25-second mode active" : "Modo 25 segundos activo");
-      $("startLabel").textContent = locale === "en" ? "Start Trocha (7 Stages)" : "Empezar Trocha (7 Etapas)";
+      $("startLabel").textContent = locale === "en" ? "Start Today's Trocha (7 Stages)" : "Empezar Trocha de Hoy (7 Etapas)";
       $("ladderTitle").textContent = locale === "en" ? "Colombian wildlife & distance per stage" : "Fauna colombiana por etapa (más rara = más kilómetros)";
       $("ladderTap").textContent = locale === "en" ? "Tap any medallion to hear the marimba!" : "¡Toca un medallón para escuchar la marimba!";
       $("challengeNameLabel").textContent = locale === "en" ? "🏆 Your name to challenge friends:" : "🏆 Tu nombre para retar a tus amigos:";
       $("whatsappLabel").textContent = locale === "en" ? "Challenge on WhatsApp" : "Retar por WhatsApp";
       $("copyShareLabel").textContent = locale === "en" ? "Copy result + link" : "Copiar resultado + link";
-      $("replayLabel").textContent = locale === "en" ? "Play again" : "Jugar otra vez";
+      $("summaryCountdownLabel").textContent = locale === "en" ? "Next Trocha:" : "Próxima Trocha:";
+      $("replayLabel").textContent = locale === "en" ? "Play again (Test)" : "Jugar otra vez (Pruebas)";
+      $("footerCopy").innerHTML = locale === "en"
+        ? `<strong>Trocha</strong> · Unique daily Colombia puzzle (Bogotá time)`
+        : `<strong>Trocha</strong> · Reto diario único (hora Colombia) · Hecho con cariño para Colombia`;
       renderChallengeBanner();
       renderWildlifeGrid();
+      syncDailyLockAndTestUi();
       updateMap(totalKm);
       if (phase === "playing") renderStage();
     }
 
-    $("btnModeToggle").onclick = () => {
-      relaxed = !relaxed;
-      $("btnModeToggle").classList.toggle("relaxed", relaxed);
-      applyLocaleUi();
-    };
-    $("btnStart").onclick = () => {
+    function startFreshRun() {
+      if (getTodayCompletion() && !testMode) {
+        showToast(locale === "en" ? "⏳ You already played today's Trocha!" : "⏳ ¡Ya jugaste la Trocha de hoy! Vuelve mañana.");
+        return;
+      }
+      QUESTIONS = getQuestionsForDay(getActiveDailyNum());
       results = [];
+      roundSuggestions = [];
       totalKm = 0;
       displayedKm = 0;
       mapRenderedKm = 0;
@@ -3437,6 +4663,21 @@
       phase = "playing";
       $("viewStageCard").style.borderColor = "";
       renderStage();
+    }
+
+    $("btnModeToggle").onclick = () => {
+      relaxed = !relaxed;
+      $("btnModeToggle").classList.toggle("relaxed", relaxed);
+      applyLocaleUi();
+    };
+    $("btnStart").onclick = startFreshRun;
+    $("btnViewTodayResult").onclick = () => {
+      const done = getTodayCompletion();
+      if (!done) return;
+      results = done.results || [];
+      totalKm = done.totalKm || 0;
+      roundSuggestions = done.suggestions || [];
+      showSummary(true);
     };
     $("btnHome").onclick = () => {
       stopTimer();
@@ -3445,6 +4686,7 @@
       $("viewStageCard").classList.add("hidden");
       $("viewSummary").classList.add("hidden");
       $("viewLanding").classList.remove("hidden");
+      syncDailyLockAndTestUi();
     };
     $("btnMarimba").onclick = () => {
       playMarimbaChord(6);
@@ -3461,6 +4703,88 @@
     };
     $("langEs").onclick = () => { locale = "es"; applyLocaleUi(); };
     $("langEn").onclick = () => { locale = "en"; applyLocaleUi(); };
+
+    // Testing Mode controls (infinite replay + day switcher + clear today's lock + inspect suggestions)
+    $("btnToggleTestMode").onclick = () => {
+      testMode = !testMode;
+      if (!testMode) dayOffset = 0;
+      applyLocaleUi();
+      showToast(testMode
+        ? (locale === "en" ? "🧪 Test Mode ON — unlimited replays & day switcher!" : "🧪 Modo Pruebas ACTIVO — ¡repite cuantas veces quieras!")
+        : (locale === "en" ? "✓ Back to Daily Mode (1 play/day)" : "✓ Modo Diario restaurado (1 partida por día)"));
+    };
+    $("btnTestPrevDay").onclick = () => {
+      if (REAL_DAILY_NUM + dayOffset > 1) dayOffset--;
+      applyLocaleUi();
+      if (phase !== "landing") startFreshRun();
+    };
+    $("btnTestNextDay").onclick = () => {
+      dayOffset++;
+      applyLocaleUi();
+      if (phase !== "landing") startFreshRun();
+    };
+    $("btnTestReplay").onclick = startFreshRun;
+    $("btnTestResetDay").onclick = () => {
+      const st = loadPlayerState();
+      if (st.completions && st.completions[TODAY_STR]) {
+        delete st.completions[TODAY_STR];
+        savePlayerState({ completions: st.completions });
+      }
+      syncDailyLockAndTestUi();
+      showToast(locale === "en" ? "🗑️ Today's lock cleared!" : "🗑️ ¡Intento de hoy reiniciado!");
+    };
+    $("btnTestSuggestions").onclick = async () => {
+      const all = loadAllSuggestions();
+      if (!all.length) {
+        showToast(locale === "en" ? "No suggestions logged yet" : "Aún no hay sugerencias guardadas");
+        return;
+      }
+      const txt = buildSuggestionsText(all);
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      showToast(locale === "en" ? `📋 Copied ${all.length} suggestions!` : `📋 ¡${all.length} sugerencias copiadas al portapapeles!`);
+    };
+
+    // "That should count!" ("¡Eso debería valer!") click handler
+    $("btnSuggestCount").onclick = () => {
+      if (!lastWrongGuess) return;
+      const q = QUESTIONS[stageIdx];
+      const item = {
+        guess: lastWrongGuess,
+        stageId: q.id,
+        category: locale === "en" ? q.catEn : q.catEs,
+        day: getActiveDailyNum(),
+        date: TODAY_STR,
+      };
+      recordSuggestion(item);
+      if (!roundSuggestions.some((x) => x.stageId === item.stageId && norm(x.guess) === norm(item.guess))) {
+        roundSuggestions.push(item);
+      }
+      const b = $("btnSuggestCount");
+      b.classList.add("sent");
+      b.disabled = true;
+      $("suggestCountLabel").textContent = locale === "en" ? `Noted “${lastWrongGuess}” ✓` : `¡Anotado «${lastWrongGuess}»! ✓`;
+      $("testSugCount").textContent = String(loadAllSuggestions().length);
+      playMarimbaNote(659.25, 0, 0.06);
+      showToast(locale === "en"
+        ? `🙋 Noted “${lastWrongGuess}” — you can send it at the end!`
+        : `🙋 ¡Anotado «${lastWrongGuess}»! Al final podrás enviarlo a los creadores.`);
+      $("answerInput").focus({ preventScroll: true });
+    };
+
+    $("btnSendSuggestionsWa").onclick = () => {
+      const txt = buildSuggestionsText(roundSuggestions);
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+      showToast(locale === "en" ? "💬 Opening WhatsApp…" : "💬 Abriendo WhatsApp…");
+    };
+    $("btnSendSuggestionsGh").onclick = () => {
+      const title = `Sugerencia de respuestas — Trocha #${getActiveDailyNum()}`;
+      const body = buildSuggestionsText(roundSuggestions);
+      window.open(
+        `https://github.com/DaveJ91/trocha/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,
+        "_blank",
+        "noopener"
+      );
+    };
 
     $("btnBoost").onclick = () => {
       if (boostsLeft <= 0) return;
@@ -3498,6 +4822,7 @@
       const q = QUESTIONS[stageIdx];
       const match = matchGuess(val, q.answers);
       if (match) {
+        resetSuggestBtn();
         lockStage(match, false, false);
       } else {
         playWrongKnock();
@@ -3508,8 +4833,14 @@
         const msg = $("helperMsg");
         msg.className = "wrong-pill anim-swap";
         msg.textContent = locale === "en"
-          ? `“${val}” isn't on the list — free retry, keep going!`
-          : `«${val}» no está en la lista — ¡no cuesta nada, sigue intentando!`;
+          ? `“${val}” isn't on the list — free retry!`
+          : `«${val}» no está en la lista — ¡sigue intentando!`;
+        // Reveal "That should count!" button for this guess
+        lastWrongGuess = val;
+        const sb = $("btnSuggestCount");
+        sb.classList.remove("hidden", "sent");
+        sb.disabled = false;
+        $("suggestCountLabel").textContent = locale === "en" ? "That should count!" : "¡Eso debería valer!";
         $("answerInput").value = "";
         $("answerInput").focus({ preventScroll: true });
       }
@@ -3522,11 +4853,11 @@
         $("viewStageCard").style.borderColor = "";
         renderStage();
       } else {
-        showSummary();
+        showSummary(false);
       }
     };
 
-    $("btnReplay").onclick = () => $("btnStart").click();
+    $("btnReplay").onclick = startFreshRun;
 
     $("btnWhatsappShare").onclick = () => {
       const { text } = buildSharePayload();
@@ -3549,6 +4880,9 @@
 
     Object.values(SCENES).forEach((s) => { const im = new Image(); im.src = s.src; });
     Object.values(TIERS).forEach((t) => { if (t.badge) { const im = new Image(); im.src = t.badge; } });
+    ["art/chiva-mini.webp", "art/cafe-finca-icon.webp", "art/trophy-eldorado.webp", "art/colombia-route-map.webp"].forEach((src) => {
+      const im = new Image(); im.src = src;
+    });
     applyLocaleUi();
   </script>
 </body>

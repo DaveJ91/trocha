@@ -50,19 +50,18 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 
 ---
 
-## Las 7 Etapas Bien Colombianas (`ES | EN` · 778+ respuestas / 1.500+ variantes)
+## 14 Etapas Diarias Rotativas (`ES | EN` · 1.555 entradas / 3.115 variantes)
 
-1. **Pueblos, Barrios & Maravillas** — Pueblos Patrimonio, barrios famosos, monumentos y maravillas *(rarezas: Chiribiquete, Cerros de Mavecure, Playa de Belén, Páramo de Ocetá, Cañón del Güejar)*
-2. **Sopas, Amasijos & Sobremesa** — Sopas regionales, amasijos, bebidas y platos típicos *(rarezas: Caldo de Pajarilla, Viudo de Capaz, Rondón, Boronía, Cayeye, Cocido Boyacense)*
-3. **Música, Ferias & Parranda** — Carnavales, festivales, ritmos folclóricos e íconos musicales *(rarezas: Totó la Momposina, Petrona Martínez, Lucho Bermúdez, Chirimía, Fiestas de San Pacho)*
-4. **Tienda de Barrio & Mecato** — Dulces de recreo, mecatos, gaseosas y helados clásicos *(rarezas: Chupiplum, Pin Pop, Súper Hiper Ácido, Galletas Muuu, Kola Hipinto, Gelatina de Pata)*
-5. **Novelas, TV & Infancia** — Telenovelas, programas clásicos y personajes icónicos *(rarezas: Godofredo Cínico Caspa, N.N., Caballo Viejo, Tal Cual, Los Puros Criollos)*
-6. **Fútbol, Ciclismo & Deporte** — Equipos del FPC y leyendas del deporte colombiano *(rarezas: Cochise Rodríguez, Happy Lora, Ximena Restrepo, Helmut Bellingrodt, Marcos Coll)*
-7. **Dichos & Jerga Colombiana** — Expresiones callejeras y jerga regional *(rarezas: Achicopalado, Culebrero, Mandar cáscara, Zumbambico, Dar lora, Colgar los guayos)*
+Cada medianoche (hora de Bogotá, `America/Bogota`) **Trocha** genera un tablero diario único de 7 etapas (una por cada ilustración colombiana) combinando dos colecciones completas:
 
-### Retar a tus amigos por WhatsApp (`?reto=`)
+- **Colección A:** *Pueblos, Barrios & Maravillas* · *Sopas, Amasijos & Sobremesa* · *Música, Ferias & Parranda* · *Tienda de Barrio & Mecato* · *Novelas, TV & Infancia* · *Fútbol, Ciclismo & Deporte* · *Dichos & Jerga Colombiana*
+- **Colección B:** *Departamentos & Ciudades* · *Desayunos, Bebidas & Postres* · *Himnos & Canciones de Fiesta* · *Frutas & Plaza de Mercado* · *Marcas & Empresas de Colombia* · *Fauna, Flores & Biodiversidad* · *Tradiciones & Vida Cotidiana*
 
-Al terminar las 7 etapas, escribe tu nombre y toca **«Retar por WhatsApp»** para enviar tu tarjeta de emojis sin spoilers con un enlace personalizado (`?reto=Camila-248-2`). Cuando tus amigos abran el link, verán tu reto arriba y una comparación cara a cara al terminar.
+### Reto Diario Único, «¡Eso debería valer!» & Modo Pruebas
+
+- **Una partida única por día:** Cada jugador completa la Trocha del día una vez (con cuenta regresiva en vivo hasta la medianoche de Bogotá) y comparte su reto cara a cara por WhatsApp (`?reto=Camila-248-2`).
+- **Botón `🙋 ¡Eso debería valer!`:** Si una respuesta no está en la lista, cualquier jugador puede nominarla en un toque y enviar todas sus sugerencias al final por WhatsApp o GitHub Issue.
+- **Modo Pruebas (`?test=1` o botón `🧪 Modo Pruebas` en el pie):** Permite repetir partidas ilimitadamente, cambiar entre días (`◀ Día anterior` / `Siguiente día ▶`), borrar el bloqueo del día y copiar todas las sugerencias registradas.
 
 ---
 
