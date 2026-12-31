@@ -35,10 +35,10 @@ Cada una de las **7 etapas** tiene decenas de respuestas válidas (en **español
 - **Barra Superior *Ruta de la Chiva*:** Encabezado en índigo colonial de Cartagena (`#12355B`) con el clásico **Poste de Kilometraje vial colombiano** (`KM 50 / 350`), barra empedrada de avance y **7 baldosas cuadradas tipo *Zócalo*** con los pueblos de la ruta (`Popayán`, `Salento`, `Medellín`, `Villa de Leyva`, `Barichara`, `Santa Marta`, `Parque Tayrona`).
 - **Entrada *Placa de Finca Cafetera* + Reloj *Sombrero Vueltiao*:** Caja de respuesta biselada en terracota de Barichara y oro de El Dorado con emblema cafetero, botón **Esmeralda de Muzo** (`Probar →`), y un reloj circular tejido de *Sombrero Vueltiao* integrado que reproduce acordes sintetizados de **Marimba de Chonta del Pacífico** en Web Audio API.
 - **7 Medallones Ilustrados de Fauna & Neblina + 14 Acuarelas Únicas (cero repeticiones):** Medallones pintados a mano (*Perdido en la Neblina, Copetón, Iguana Verde, Guacamaya, Oso de Anteojos, Jaguar, Cóndor de los Andes* + trofeo *Leyenda El Dorado*), iconos ilustrados (*Chiva*, taza de *tinto* de Carmen de Viboral) y **14 acuarelas exclusivas** — una diferente para cada una de las 14 etapas diarias.
-- **Atlas de 3 Rutas Panorámicas Ilustradas (350 km cada una):** Cambia de ruta diariamente (o explora las 3 desde el selector del mapa):
-  1. 🏔️ **Ruta de los Andes al Caribe:** *Popayán → Salento → Medellín → Barichara → Villa de Leyva → Santa Marta → Parque Tayrona*
-  2. 🐋 **Ruta del Pacífico al Amazonas:** *Nuquí → Cali → San Agustín → Tatacoa → Caño Cristales → Chiribiquete → Leticia*
-  3. 💎 **Ruta de las Esmeraldas a La Guajira:** *Bogotá → Guatavita → Cartagena → El Cocuy → Mompox → Cabo de la Vela → Punta Gallinas*
+- **Atlas de 3 Rutas Panorámicas Ilustradas (Norte real · 350 km cada una):** Cambia de ruta diariamente (o explora las 3 desde el selector del mapa):
+  1. 🏔️ **Ruta de los Andes al Caribe:** *Popayán → Salento → Medellín → Barichara → Cartagena → Santa Marta → Parque Tayrona*
+  2. 🐋 **Ruta del Pacífico al Amazonas:** *Isla Gorgona → Cali → Tatacoa → Caño Cristales → Guaviare → Chiribiquete → Leticia*
+  3. 💎 **Ruta de las Esmeraldas a La Guajira:** *Bogotá → Guatavita → Villa de Leyva → El Cocuy → Mompox → Cabo de la Vela → Punta Gallinas*
 
 ---
 
